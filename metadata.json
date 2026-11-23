@@ -1,0 +1,8 @@
+{
+  "name": "APKVerde — Diretório de APKs Android, TV Box e Fire Stick Brasil",
+  "description": "Baixe APKs atualizados e verificados para Android, TV Box e Fire Stick no Brasil. Códigos Downloader 2026 para Spotify Premium, UniTV, YouCine, TV Express, RedPlay, MFC, Eppi Cinema e Futemax.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

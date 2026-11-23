@@ -1,0 +1,103 @@
+export type Language = 'pt-BR' | 'es' | 'en';
+
+export type CategoryId =
+  | 'streaming-tv'
+  | 'musica-audio'
+  | 'tvbox-smarttv'
+  | 'ferramentas';
+
+export type DeviceType = 'Android' | 'TV Box' | 'Fire Stick' | 'Android TV';
+
+export interface LocalizedText {
+  'pt-BR': string;
+  es: string;
+  en: string;
+}
+
+export interface LocalizedList {
+  'pt-BR': string[];
+  es: string[];
+  en: string[];
+}
+
+export interface AppFAQ {
+  question: LocalizedText;
+  answer: LocalizedText;
+}
+
+export interface PreviousVersion {
+  version: string;
+  date: string; // ISO YYYY-MM-DD
+  size: string;
+  architecture: string;
+  notes: LocalizedText;
+}
+
+export interface MirrorServer {
+  id: 'primary' | 'mediafire';
+  name: LocalizedText;
+  hostLabel: string;
+  region: LocalizedText;
+  speedLabel: LocalizedText;
+}
+
+export interface AppEntry {
+  slug: string;
+  name: string;
+  shortName: string;
+  language?: Language;
+  primaryLanguage?: Language;
+  lastUpdatedLabel?: string;
+  dateModified?: string; // ISO YYYY-MM-DD
+  seoTitle?: LocalizedText;
+  metaDescription?: LocalizedText;
+  relatedSlugs?: string[];
+  version: string;
+  size: string;
+  sizeBytes: number;
+  rating: number;
+  ratingCount: number;
+  downloadsCount: string;
+  category: CategoryId;
+  developer: string;
+  packageName: string;
+  minAndroid: string;
+  architecture: string;
+  lastUpdated: string; // ISO YYYY-MM-DD
+  license: LocalizedText;
+  verified: boolean;
+  devices: DeviceType[];
+  downloaderCode: string;
+  shortUrl: string;
+  sha256: string;
+  iconStyle: {
+    bgFrom: string;
+    bgTo: string;
+    accent: string;
+    glyph:
+      | 'spotify'
+      | 'unitv'
+      | 'youcine'
+      | 'tvexpress'
+      | 'redplay'
+      | 'mfc'
+      | 'eppi'
+      | 'futemax'
+      | 'magistv'
+      | 'xupertv';
+  };
+  summary: LocalizedText;
+  description: LocalizedText;
+  highlights: LocalizedList;
+  changelog: LocalizedList;
+  previousVersions: PreviousVersion[];
+  faqs: AppFAQ[];
+  mirrors: MirrorServer[];
+}
+
+export interface CategoryInfo {
+  id: CategoryId;
+  slug: CategoryId;
+  label: LocalizedText;
+  description: LocalizedText;
+}
