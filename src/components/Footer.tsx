@@ -21,7 +21,7 @@ export function Footer() {
                 <ShieldCheck className="w-5 h-5" aria-hidden="true" />
               </span>
               <span className="font-display">
-                APK<span className="text-emerald-600 dark:text-emerald-400">Verde</span>
+                My<span className="text-emerald-600 dark:text-emerald-400">APK4U</span>
               </span>
             </Link>
             <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
@@ -108,7 +108,7 @@ export function Footer() {
         <div className="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
           <p className="max-w-2xl leading-relaxed">{t.footer.disclaimer}</p>
           <p className="whitespace-nowrap shrink-0">
-            © {currentYear} APKVerde. {t.footer.rights}
+            © {currentYear} MyAPK4U (myapk4u.com). {t.footer.rights}
           </p>
         </div>
       </div>

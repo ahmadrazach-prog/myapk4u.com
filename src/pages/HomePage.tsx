@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Download, Hash, ShieldCheck, Star, Tv } from 'lucide-react';
+import { CheckCircle2, Download, Hash, ShieldCheck, Star, Tv, X } from 'lucide-react';
 import { APPS, CATEGORIES, getCategoryById } from '../data/apps.ts';
 import { useAppContext } from '../context/AppContext.tsx';
 import type { CategoryId, DeviceType } from '../types/app.ts';
-import { formatIsoDate } from '../i18n/translations.ts';
-import { buildWebsiteSchema, useSEO } from '../utils/seo.ts';
+import { formatIsoDate } from '../data/translations.ts';
+import { buildWebsiteSchema, SITE_URL, useSEO } from '../utils/seo.ts';
+import { findMatchedFeature, matchesAppQuery } from '../utils/search.ts';
 import { AppIcon } from '../components/AppIcon.tsx';
 import { SearchBar } from '../components/SearchBar.tsx';
 import { DownloaderCodesTable } from '../components/DownloaderCodesTable.tsx';
@@ -33,6 +34,8 @@ export function HomePage() {
 
   const urlCat = searchParams.get('categoria') as CategoryId | null;
   const urlLangFilter = searchParams.get('idioma') as LangFilter | null;
+  const urlQuery = searchParams.get('q') || '';
+  const [searchQuery, setSearchQuery] = useState(urlQuery);
   const [selectedCategory, setSelectedCategory] = useState<'all' | CategoryId>(
     urlCat && CATEGORIES.some((c) => c.id === urlCat) ? urlCat : 'all'
   );
@@ -40,6 +43,10 @@ export function HomePage() {
   const [selectedLangFilter, setSelectedLangFilter] = useState<LangFilter>(
     urlLangFilter === 'es' || urlLangFilter === 'pt-BR' ? urlLangFilter : 'all'
   );
+
+  useEffect(() => {
+    setSearchQuery(urlQuery);
+  }, [urlQuery]);
 
   useEffect(() => {
     if (urlCat && CATEGORIES.some((c) => c.id === urlCat)) {
@@ -57,20 +64,18 @@ export function HomePage() {
     }
   }, [urlLangFilter]);
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : '';
-
   const seoJsonLd = useMemo(
-    () => [buildWebsiteSchema(origin, t.hero.subtitle)],
-    [origin, t.hero.subtitle]
+    () => [buildWebsiteSchema(SITE_URL, t.hero.subtitle)],
+    [t.hero.subtitle]
   );
 
   useSEO({
     title:
       lang === 'pt-BR'
-        ? 'APKVerde — Baixar APKs Atualizados 2026 para Android, TV Box e Fire Stick'
+        ? 'MyAPK4U — Baixar APKs Atualizados 2026 para Android, TV Box e Fire Stick'
         : lang === 'es'
-        ? 'APKVerde — Descargar APKs Actualizados 2026 para Android, TV Box y Fire Stick'
-        : 'APKVerde — Download Verified 2026 APKs for Android, TV Box & Fire Stick',
+        ? 'MyAPK4U — Descargar APKs Actualizados 2026 para Android, TV Box y Fire Stick'
+        : 'MyAPK4U — Download Verified 2026 APKs for Android, TV Box & Fire Stick',
     description: t.hero.subtitle,
     path: '/',
     lang,
@@ -99,15 +104,43 @@ export function HomePage() {
     setSearchParams(nextParams, { replace: true });
   };
 
+  const handleSearchChange = (nextQuery: string) => {
+    setSearchQuery(nextQuery);
+    const nextParams = new URLSearchParams(searchParams);
+    if (nextQuery.trim()) {
+      nextParams.set('q', nextQuery);
+    } else {
+      nextParams.delete('q');
+    }
+    setSearchParams(nextParams, { replace: true });
+  };
+
+  const handleResetFilters = () => {
+    setSearchQuery('');
+    setSelectedCategory('all');
+    setSelectedLangFilter('all');
+    setSelectedDevice('all');
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete('q');
+    nextParams.delete('categoria');
+    nextParams.delete('idioma');
+    setSearchParams(nextParams, { replace: true });
+  };
+
+  const handleSubmitHeroSearch = () => {
+    document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   const filteredApps = useMemo(() => {
     return APPS.filter((app) => {
       const catMatch = selectedCategory === 'all' || app.category === selectedCategory;
       const devMatch = selectedDevice === 'all' || app.devices.includes(selectedDevice);
       const appLang = app.language || app.primaryLanguage || 'pt-BR';
       const langMatch = selectedLangFilter === 'all' || appLang === selectedLangFilter;
-      return catMatch && devMatch && langMatch;
+      const queryMatch = matchesAppQuery(app, searchQuery, lang);
+      return catMatch && devMatch && langMatch && queryMatch;
     });
-  }, [selectedCategory, selectedDevice, selectedLangFilter]);
+  }, [selectedCategory, selectedDevice, selectedLangFilter, searchQuery, lang]);
 
   return (
     <main>
@@ -125,9 +158,14 @@ export function HomePage() {
               {t.hero.subtitle}
             </p>
 
-            {/* Instant Search Bar */}
+            {/* Real-Time Search Bar (Filters APK list live by name, description & features) */}
             <div className="mt-8 max-w-2xl mx-auto text-left">
-              <SearchBar variant="hero" />
+              <SearchBar
+                variant="hero"
+                value={searchQuery}
+                onQueryChange={handleSearchChange}
+                onSubmitQuery={handleSubmitHeroSearch}
+              />
             </div>
 
             {/* Trending Quick-Tags (Standard Crawl-Friendly <a> Links) */}
@@ -272,8 +310,22 @@ export function HomePage() {
               })}
             </div>
 
-            <div className="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
-              {filteredApps.length} {t.catalog.appsCount}
+            <div className="flex items-center gap-3 text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+              {searchQuery.trim() && (
+                <button
+                  type="button"
+                  onClick={() => handleSearchChange('')}
+                  className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 hover:underline cursor-pointer"
+                >
+                  <span>
+                    “{searchQuery.trim()}”
+                  </span>
+                  <X className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              )}
+              <span>
+                {filteredApps.length} {t.catalog.appsCount}
+              </span>
             </div>
           </div>
 
@@ -283,6 +335,9 @@ export function HomePage() {
               {filteredApps.map((app) => {
                 const cat = getCategoryById(app.category);
                 const cardLang = app.primaryLanguage === 'es' && selectedLangFilter === 'es' ? 'es' : lang;
+                const matchedFeature = searchQuery.trim()
+                  ? findMatchedFeature(app, searchQuery, lang)
+                  : null;
                 return (
                   <article
                     key={app.slug}
@@ -357,6 +412,13 @@ export function HomePage() {
                       <p className="mt-3 text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2">
                         {app.summary[cardLang]}
                       </p>
+
+                      {matchedFeature && (
+                        <div className="mt-2.5 flex items-start gap-1.5 text-[11px] text-emerald-700 dark:text-emerald-400">
+                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+                          <span className="line-clamp-2">{matchedFeature}</span>
+                        </div>
+                      )}
                     </div>
 
                     {/* Direct Action Footer */}
@@ -386,11 +448,7 @@ export function HomePage() {
               </p>
               <button
                 type="button"
-                onClick={() => {
-                  handleCategoryChange('all');
-                  handleLangFilterChange('all');
-                  setSelectedDevice('all');
-                }}
+                onClick={handleResetFilters}
                 className="mt-4 px-4 py-2 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors cursor-pointer"
               >
                 {t.catalog.clearFilters}

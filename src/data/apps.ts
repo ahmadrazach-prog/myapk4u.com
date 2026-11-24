@@ -11,7 +11,7 @@ const DEFAULT_MIRRORS: MirrorServer[] = [
       es: 'Servidor Principal (CDN Sudamérica)',
       en: 'Primary Server (Fast CDN)',
     },
-    hostLabel: 'cdn-br.apkverde.com',
+    hostLabel: 'cdn-br.myapk4u.com',
     region: {
       'pt-BR': 'São Paulo, BR · Latência Baixa',
       es: 'São Paulo, BR · Baja Latencia',
@@ -30,7 +30,7 @@ const DEFAULT_MIRRORS: MirrorServer[] = [
       es: 'MediaFire Mirror (Alternativo)',
       en: 'MediaFire Mirror (Backup)',
     },
-    hostLabel: 'mirror.mediafire.apkverde.com',
+    hostLabel: 'mirror.mediafire.myapk4u.com',
     region: {
       'pt-BR': 'Servidor Global · Estável',
       es: 'Servidor Global · Estable',
@@ -234,9 +234,9 @@ export const APPS: AppEntry[] = [
           en: 'Is Spotify Premium APK v9.2.2.2599 safe to install on Android?',
         },
         answer: {
-          'pt-BR': 'Sim. Todos os pacotes publicados no APKVerde passam por verificação de assinatura digital e hash SHA-256 antes de serem disponibilizados no servidor principal.',
-          es: 'Sí. Todos los paquetes publicados en APKVerde pasan por verificación de firma digital y checksum SHA-256 antes de subirse al servidor principal.',
-          en: 'Yes. Every package listed on APKVerde is verified with SHA-256 checksum validation and clean signature checks before hosting.',
+          'pt-BR': 'Sim. Todos os pacotes publicados no MyAPK4U passam por verificação de assinatura digital e hash SHA-256 antes de serem disponibilizados no servidor principal.',
+          es: 'Sí. Todos los paquetes publicados en MyAPK4U pasan por verificación de firma digital y checksum SHA-256 antes de subirse al servidor principal.',
+          en: 'Yes. Every package listed on MyAPK4U is verified with SHA-256 checksum validation and clean signature checks before hosting.',
         },
       },
       {
@@ -282,9 +282,9 @@ export const APPS: AppEntry[] = [
           en: 'How do I update when a newer Spotify APK version is released?',
         },
         answer: {
-          'pt-BR': 'Basta baixar a nova compilação aqui no APKVerde e instalar por cima da versão atual; suas playlists e favoritos permanecem salvos na nuvem da sua conta.',
-          es: 'Solo descarga la nueva versión aquí en APKVerde e instálala encima; tus playlists y favoritos permanecen guardados en tu cuenta.',
-          en: 'Simply download the newer APK build from APKVerde and install over your existing copy—your playlists stay synced to your account.',
+          'pt-BR': 'Basta baixar a nova compilação aqui no MyAPK4U e instalar por cima da versão atual; suas playlists e favoritos permanecem salvos na nuvem da sua conta.',
+          es: 'Solo descarga la nueva versión aquí en MyAPK4U e instálala encima; tus playlists y favoritos permanecen guardados en tu cuenta.',
+          en: 'Simply download the newer APK build from MyAPK4U and install over your existing copy—your playlists stay synced to your account.',
         },
       },
     ],
@@ -982,9 +982,9 @@ export const APPS: AppEntry[] = [
           en: 'How can I verify the integrity of the RedPlay APK file?',
         },
         answer: {
-          'pt-BR': 'Na página de download do APKVerde exibimos o código SHA-256 completo do arquivo para que você possa validar sua autenticidade antes de instalar.',
-          es: 'En la página de descarga de APKVerde mostramos el checksum SHA-256 completo para validar la autenticidad del paquete.',
-          en: 'On the APKVerde download page, we publish the full SHA-256 checksum so you can verify file integrity before installing.',
+          'pt-BR': 'Na página de download do MyAPK4U exibimos o código SHA-256 completo do arquivo para que você possa validar sua autenticidade antes de instalar.',
+          es: 'En la página de descarga de MyAPK4U mostramos el checksum SHA-256 completo para validar la autenticidad del paquete.',
+          en: 'On the MyAPK4U download page, we publish the full SHA-256 checksum so you can verify file integrity before installing.',
         },
       },
       {
@@ -994,9 +994,9 @@ export const APPS: AppEntry[] = [
           en: 'Does the app update automatically?',
         },
         answer: {
-          'pt-BR': 'O app avisa quando há nova versão, mas você também pode baixar o APK atualizado manualmente aqui no APKVerde sempre que quiser garantir a compilação mais recente.',
-          es: 'La app notifica nuevas versiones, aunque siempre puedes descargar el APK actualizado aquí en APKVerde.',
-          en: 'The app prompts on major updates, and you can also download verified updates manually right here on APKVerde.',
+          'pt-BR': 'O app avisa quando há nova versão, mas você também pode baixar o APK atualizado manualmente aqui no MyAPK4U sempre que quiser garantir a compilação mais recente.',
+          es: 'La app notifica nuevas versiones, aunque siempre puedes descargar el APK actualizado aquí en MyAPK4U.',
+          en: 'The app prompts on major updates, and you can also download verified updates manually right here on MyAPK4U.',
         },
       },
     ],
@@ -1345,9 +1345,9 @@ export const APPS: AppEntry[] = [
       },
       {
         question: {
-          'pt-BR': 'O arquivo do Eppi Cinema no APKVerde é livre de vírus?',
-          es: '¿El archivo de Eppi Cinema en APKVerde está libre de virus?',
-          en: 'Is the Eppi Cinema APK on APKVerde verified clean?',
+          'pt-BR': 'O arquivo do Eppi Cinema no MyAPK4U é livre de vírus?',
+          es: '¿El archivo de Eppi Cinema en MyAPK4U está libre de virus?',
+          en: 'Is the Eppi Cinema APK on MyAPK4U verified clean?',
         },
         answer: {
           'pt-BR': 'Sim. Validamos cada APK com verificação de assinatura e hash SHA-256 exibido transparentemente na página de download.',
@@ -1528,9 +1528,9 @@ export const APPS: AppEntry[] = [
           en: 'Is Futemax TV APK free to download?',
         },
         answer: {
-          'pt-BR': 'Sim, o download e o uso do aplicativo são totalmente gratuitos pelo APKVerde.',
-          es: 'Sí, la descarga y el uso de la aplicación son totalmente gratuitos en APKVerde.',
-          en: 'Yes, both downloading and using the app are completely free on APKVerde.',
+          'pt-BR': 'Sim, o download e o uso do aplicativo são totalmente gratuitos pelo MyAPK4U.',
+          es: 'Sí, la descarga y el uso de la aplicación son totalmente gratuitos en MyAPK4U.',
+          en: 'Yes, both downloading and using the app are completely free on MyAPK4U.',
         },
       },
     ],

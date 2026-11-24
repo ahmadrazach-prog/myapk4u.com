@@ -13,11 +13,11 @@ const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 const SITEMAP_LASTMOD = '2026-11-22';
 
 function resolveSiteOrigin(): string {
-  const raw = process.env.APP_URL?.trim();
+  const raw = process.env.SITE_URL?.trim();
   if (raw && /^https?:\/\//i.test(raw)) {
     return raw.replace(/\/+$/, '');
   }
-  return 'https://apkverde.com.br';
+  return 'https://myapk4u.com';
 }
 
 function escapeXml(value: string): string {

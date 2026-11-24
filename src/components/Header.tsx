@@ -56,7 +56,7 @@ export function Header() {
             <ShieldCheck className="w-5 h-5" aria-hidden="true" />
           </span>
           <span className="font-display">
-            APK<span className="text-emerald-600 dark:text-emerald-400">Verde</span>
+            My<span className="text-emerald-600 dark:text-emerald-400">APK4U</span>
           </span>
         </Link>
 

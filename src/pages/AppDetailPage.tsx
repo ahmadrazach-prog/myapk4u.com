@@ -15,11 +15,13 @@ import {
 } from 'lucide-react';
 import { APPS, getAppBySlug, getCategoryById } from '../data/apps.ts';
 import { useAppContext } from '../context/AppContext.tsx';
-import { formatIsoDate, getCurrentMonthYear, TRANSLATIONS } from '../i18n/translations.ts';
+import { formatIsoDate, getCurrentMonthYear } from '../data/translations.ts';
 import {
   buildBreadcrumbSchema,
   buildFAQSchema,
   buildSoftwareAppSchema,
+  SITE_NAME,
+  SITE_URL,
   useSEO,
 } from '../utils/seo.ts';
 import { AppIcon } from '../components/AppIcon.tsx';
@@ -107,13 +109,13 @@ function getInstallSteps(app: AppEntry, device: DeviceTab, lang: Language): stri
 
 export function AppDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const { lang: globalLang } = useAppContext();
+  const { lang: globalLang, getTranslationsFor } = useAppContext();
   const app = slug ? getAppBySlug(slug) : undefined;
 
   // Apps marked with language === 'es' render all labels and UI controls in Spanish
   const lang: Language =
     (app?.language || app?.primaryLanguage) === 'es' ? 'es' : globalLang;
-  const t = TRANSLATIONS[lang];
+  const t = getTranslationsFor(lang);
 
   const [activeDeviceTab, setActiveDeviceTab] = useState<DeviceTab>('android');
   const [copiedCode, setCopiedCode] = useState(false);
@@ -129,7 +131,7 @@ export function AppDetailPage() {
 
   const { month, year } = getCurrentMonthYear(lang);
   const category = app ? getCategoryById(app.category) : undefined;
-  const origin = typeof window !== 'undefined' ? window.location.origin : '';
+  const origin = SITE_URL;
 
   const dynamicH1 = app
     ? app.seoTitle?.[lang] ||
@@ -137,8 +139,8 @@ export function AppDetailPage() {
     : t.appDetail.notFoundTitle;
 
   const seoTitle = app
-    ? app.seoTitle?.[lang] || `${dynamicH1} | APKVerde`
-    : `${t.appDetail.notFoundTitle} | APKVerde`;
+    ? app.seoTitle?.[lang] || `${dynamicH1} | ${SITE_NAME}`
+    : `${t.appDetail.notFoundTitle} | ${SITE_NAME}`;
 
   const seoDescription = app
     ? app.metaDescription?.[lang] || app.summary[lang]

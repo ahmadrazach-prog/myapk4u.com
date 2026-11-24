@@ -1,6 +1,12 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import type { Language } from '../types/app.ts';
-import { TRANSLATIONS, type UIStrings } from '../i18n/translations.ts';
+import {
+  COMMON_TRANSLATIONS,
+  getCommonTranslation,
+  getTranslations,
+  type CommonTranslations,
+  type UIStrings,
+} from '../data/translations.ts';
 
 type Theme = 'light' | 'dark';
 
@@ -10,6 +16,9 @@ interface AppContextValue {
   theme: Theme;
   toggleTheme: () => void;
   t: UIStrings;
+  common: CommonTranslations;
+  getTranslationsFor: (targetLang: Language) => UIStrings;
+  translate: (key: keyof CommonTranslations, overrideLang?: Language) => string;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -20,7 +29,7 @@ interface AppProviderProps {
 }
 
 export function AppProvider({ children, initialLang = 'pt-BR' }: AppProviderProps) {
-  // Always start with initialLang ('pt-BR') during SSR and initial hydration pass
+  // Always start with initialLang during SSR and initial hydration pass
   // to avoid hydration mismatches, then sync URL query / localStorage on mount.
   const [lang, setLangState] = useState<Language>(initialLang);
   const [theme, setTheme] = useState<Theme>('light');
@@ -32,7 +41,7 @@ export function AppProvider({ children, initialLang = 'pt-BR' }: AppProviderProp
       if (paramLang === 'pt-BR' || paramLang === 'es' || paramLang === 'en') {
         setLangState(paramLang);
       } else {
-        const storedLang = localStorage.getItem('apkverde_lang');
+        const storedLang = localStorage.getItem('myapk4u_lang');
         if (storedLang === 'pt-BR' || storedLang === 'es' || storedLang === 'en') {
           setLangState(storedLang);
         }
@@ -41,7 +50,7 @@ export function AppProvider({ children, initialLang = 'pt-BR' }: AppProviderProp
       if (document.documentElement.classList.contains('dark')) {
         setTheme('dark');
       } else {
-        const storedTheme = localStorage.getItem('apkverde_theme');
+        const storedTheme = localStorage.getItem('myapk4u_theme');
         if (storedTheme === 'dark' || storedTheme === 'light') {
           setTheme(storedTheme);
         }
@@ -54,7 +63,7 @@ export function AppProvider({ children, initialLang = 'pt-BR' }: AppProviderProp
   const setLang = (nextLang: Language) => {
     setLangState(nextLang);
     try {
-      localStorage.setItem('apkverde_lang', nextLang);
+      localStorage.setItem('myapk4u_lang', nextLang);
     } catch {
       // Ignore storage access restrictions
     }
@@ -64,7 +73,7 @@ export function AppProvider({ children, initialLang = 'pt-BR' }: AppProviderProp
     setTheme((prev) => {
       const next: Theme = prev === 'dark' ? 'light' : 'dark';
       try {
-        localStorage.setItem('apkverde_theme', next);
+        localStorage.setItem('myapk4u_theme', next);
       } catch {
         // Ignore storage access restrictions
       }
@@ -85,19 +94,23 @@ export function AppProvider({ children, initialLang = 'pt-BR' }: AppProviderProp
     document.documentElement.lang = lang;
   }, [lang]);
 
-  return (
-    <AppContext.Provider
-      value={{
-        lang,
-        setLang,
-        theme,
-        toggleTheme,
-        t: TRANSLATIONS[lang],
-      }}
-    >
-      {children}
-    </AppContext.Provider>
-  );
+  const contextValue = useMemo<AppContextValue>(() => {
+    const activeTranslations = getTranslations(lang);
+    const activeCommon = COMMON_TRANSLATIONS[lang] ?? COMMON_TRANSLATIONS['pt-BR'];
+    return {
+      lang,
+      setLang,
+      theme,
+      toggleTheme,
+      t: activeTranslations,
+      common: activeCommon,
+      getTranslationsFor: getTranslations,
+      translate: (key: keyof CommonTranslations, overrideLang?: Language) =>
+        getCommonTranslation(key, overrideLang ?? lang),
+    };
+  }, [lang, theme]);
+
+  return <AppContext.Provider value={contextValue}>{children}</AppContext.Provider>;
 }
 
 export function useAppContext(): AppContextValue {
@@ -106,4 +119,9 @@ export function useAppContext(): AppContextValue {
     throw new Error('useAppContext must be used inside AppProvider');
   }
   return ctx;
+}
+
+export function useTranslations() {
+  const { lang, setLang, t, common, getTranslationsFor, translate } = useAppContext();
+  return { lang, setLang, t, common, getTranslationsFor, translate };
 }

@@ -1,51 +1,57 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search, X, ArrowUpRight, Hash } from 'lucide-react';
-import { APPS, getCategoryById } from '../data/apps.ts';
+import { APPS } from '../data/apps.ts';
 import { useAppContext } from '../context/AppContext.tsx';
+import { matchesAppQuery } from '../utils/search.ts';
 import { AppIcon } from './AppIcon.tsx';
 
 interface SearchBarProps {
   variant?: 'header' | 'hero';
   onSelectComplete?: () => void;
   initialQuery?: string;
+  value?: string;
+  onQueryChange?: (nextQuery: string) => void;
+  onSubmitQuery?: (query: string) => void;
 }
 
 /**
- * Instant client-side autocomplete search bar matching app name, version,
- * category, package name, or numeric Downloader code.
+ * Instant client-side search bar with live autocomplete suggestions matching
+ * app name, description, features (highlights), version, or Downloader code
+ * in the active language context (pt-BR, es, or en).
  */
 export function SearchBar({
   variant = 'header',
   onSelectComplete,
   initialQuery = '',
+  value,
+  onQueryChange,
+  onSubmitQuery,
 }: SearchBarProps) {
   const { lang, t } = useAppContext();
   const navigate = useNavigate();
-  const [query, setQuery] = useState(initialQuery);
+  const [internalQuery, setInternalQuery] = useState(initialQuery);
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const normalized = query.trim().toLowerCase();
+  const isControlled = value !== undefined;
+  const query = isControlled ? value : internalQuery;
+
+  const updateQuery = (next: string) => {
+    if (!isControlled) {
+      setInternalQuery(next);
+    }
+    onQueryChange?.(next);
+  };
+
+  const trimmed = query.trim();
 
   const results = useMemo(() => {
-    if (!normalized) return [];
-    return APPS.filter((app) => {
-      const cat = getCategoryById(app.category);
-      const catLabel = cat ? cat.label[lang].toLowerCase() : '';
-      return (
-        app.name.toLowerCase().includes(normalized) ||
-        app.shortName.toLowerCase().includes(normalized) ||
-        app.version.toLowerCase().includes(normalized) ||
-        app.downloaderCode.includes(normalized) ||
-        app.packageName.toLowerCase().includes(normalized) ||
-        catLabel.includes(normalized) ||
-        app.devices.some((d) => d.toLowerCase().includes(normalized))
-      );
-    }).slice(0, 6);
-  }, [normalized, lang]);
+    if (!trimmed) return [];
+    return APPS.filter((app) => matchesAppQuery(app, trimmed, lang)).slice(0, 6);
+  }, [trimmed, lang]);
 
   useEffect(() => {
     const handleOutsideClick = (event: MouseEvent) => {
@@ -59,7 +65,9 @@ export function SearchBar({
 
   const handleSelectApp = (slug: string) => {
     setIsOpen(false);
-    setQuery('');
+    if (!isControlled) {
+      setInternalQuery('');
+    }
     setActiveIndex(-1);
     onSelectComplete?.();
     navigate(`/app/${slug}`);
@@ -79,6 +87,10 @@ export function SearchBar({
       if (activeIndex >= 0 && results[activeIndex]) {
         e.preventDefault();
         handleSelectApp(results[activeIndex].slug);
+      } else if (onSubmitQuery) {
+        e.preventDefault();
+        setIsOpen(false);
+        onSubmitQuery(query);
       } else if (results.length > 0) {
         e.preventDefault();
         handleSelectApp(results[0].slug);
@@ -111,7 +123,7 @@ export function SearchBar({
           type="search"
           value={query}
           onChange={(e) => {
-            setQuery(e.target.value);
+            updateQuery(e.target.value);
             setIsOpen(true);
             setActiveIndex(-1);
           }}
@@ -120,7 +132,7 @@ export function SearchBar({
           placeholder={isHero ? t.hero.searchPlaceholder : t.nav.searchShortPlaceholder}
           aria-label={t.nav.searchPlaceholder}
           aria-autocomplete="list"
-          aria-expanded={isOpen && normalized.length > 0}
+          aria-expanded={isOpen && trimmed.length > 0}
           className={`w-full bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none ${
             isHero ? 'py-3.5 px-3 text-base' : 'py-2 px-2.5 text-sm'
           }`}
@@ -130,12 +142,12 @@ export function SearchBar({
           <button
             type="button"
             onClick={() => {
-              setQuery('');
+              updateQuery('');
               setActiveIndex(-1);
               inputRef.current?.focus();
             }}
             aria-label="Clear search"
-            className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors shrink-0"
+            className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors shrink-0 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -145,7 +157,10 @@ export function SearchBar({
           <button
             type="button"
             onClick={() => {
-              if (results.length > 0) {
+              if (onSubmitQuery) {
+                setIsOpen(false);
+                onSubmitQuery(query);
+              } else if (results.length > 0) {
                 handleSelectApp(results[0].slug);
               } else {
                 inputRef.current?.focus();
@@ -159,7 +174,7 @@ export function SearchBar({
       </div>
 
       {/* Live Autocomplete Results Dropdown */}
-      {isOpen && normalized.length > 0 && (
+      {isOpen && trimmed.length > 0 && (
         <div
           role="listbox"
           className="absolute left-0 right-0 top-full mt-2 z-50 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl overflow-hidden"
@@ -174,7 +189,9 @@ export function SearchBar({
                       to={`/app/${app.slug}`}
                       onClick={() => {
                         setIsOpen(false);
-                        setQuery('');
+                        if (!isControlled) {
+                          setInternalQuery('');
+                        }
                         setActiveIndex(-1);
                         onSelectComplete?.();
                       }}
@@ -203,7 +220,7 @@ export function SearchBar({
                           <span aria-hidden="true">·</span>
                           <span className="tabular-nums">{app.size}</span>
                           <span aria-hidden="true">·</span>
-                          <span className="truncate">{app.devices.slice(0, 3).join(', ')}</span>
+                          <span className="truncate">{app.summary[lang]}</span>
                         </div>
                       </div>
                       <ArrowUpRight className="w-4 h-4 text-slate-400 shrink-0" />

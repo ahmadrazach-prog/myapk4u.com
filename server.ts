@@ -9,15 +9,14 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const SITEMAP_LASTMOD = '2026-11-22';
 
-function getBaseUrl(req: express.Request): string {
-  const envUrl = process.env.APP_URL?.trim();
+const CANONICAL_SITE_URL = 'https://myapk4u.com';
+
+function getBaseUrl(): string {
+  const envUrl = process.env.SITE_URL?.trim();
   if (envUrl && /^https?:\/\//i.test(envUrl)) {
     return envUrl.replace(/\/+$/, '');
   }
-  const proto =
-    (req.headers['x-forwarded-proto'] as string)?.split(',')[0]?.trim() || req.protocol || 'https';
-  const host = req.get('host') || 'localhost:3000';
-  return `${proto}://${host}`;
+  return CANONICAL_SITE_URL;
 }
 
 function resolveLang(req: express.Request): Language | undefined {
@@ -59,8 +58,8 @@ async function createServer() {
   const isProd = process.env.NODE_ENV === 'production';
 
   // Automatic /robots.txt (Allow: / and block /download/ countdown pages)
-  app.get('/robots.txt', (req, res) => {
-    const baseUrl = getBaseUrl(req);
+  app.get('/robots.txt', (_req, res) => {
+    const baseUrl = getBaseUrl();
     const content = [
       'User-agent: *',
       'Allow: /',
@@ -75,8 +74,8 @@ async function createServer() {
   });
 
   // Automatic /sitemap.xml listing homepage, categories, and all app pages with lastmod=2026-11-22
-  app.get('/sitemap.xml', (req, res) => {
-    const baseUrl = getBaseUrl(req);
+  app.get('/sitemap.xml', (_req, res) => {
+    const baseUrl = getBaseUrl();
 
     const urls: string[] = [
       buildUrlEntry(`${baseUrl}/`, 'daily', '1.0'),
@@ -119,8 +118,8 @@ async function createServer() {
     const mirrorInfo = entry.mirrors.find((m) => m.id === mirrorParam) || entry.mirrors[0];
 
     const payload = [
-      'APKVERDE VERIFIED PACKAGE METADATA',
-      '==================================',
+      'MYAPK4U (MYAPK4U.COM) VERIFIED PACKAGE METADATA',
+      '===============================================',
       `App Name: ${entry.name}`,
       `Package: ${entry.packageName}`,
       `Version: ${version}`,
@@ -151,7 +150,7 @@ async function createServer() {
     app.use('*', async (req, res, next) => {
       try {
         const url = req.originalUrl;
-        const baseUrl = getBaseUrl(req);
+        const baseUrl = getBaseUrl();
         const lang = resolveLang(req);
         const rawTemplate = fs.readFileSync(path.resolve(__dirname, 'index.html'), 'utf-8');
         const template = await vite.transformIndexHtml(url, rawTemplate);
@@ -205,11 +204,11 @@ async function createServer() {
 
   const port = Number(process.env.PORT) || 3000;
   app.listen(port, '0.0.0.0', () => {
-    console.log(`APKVerde server running on http://0.0.0.0:${port}`);
+    console.log(`MyAPK4U server running on http://0.0.0.0:${port}`);
   });
 }
 
 createServer().catch((err) => {
-  console.error('Failed to start APKVerde server:', err);
+  console.error('Failed to start MyAPK4U server:', err);
   process.exit(1);
 });

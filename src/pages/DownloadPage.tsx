@@ -13,7 +13,6 @@ import {
 } from 'lucide-react';
 import { getAppBySlug } from '../data/apps.ts';
 import { useAppContext } from '../context/AppContext.tsx';
-import { TRANSLATIONS } from '../i18n/translations.ts';
 import type { Language } from '../types/app.ts';
 import { useSEO } from '../utils/seo.ts';
 import { AppIcon } from '../components/AppIcon.tsx';
@@ -23,12 +22,12 @@ const COUNTDOWN_SECONDS = 5;
 export function DownloadPage() {
   const { slug } = useParams<{ slug: string }>();
   const [searchParams] = useSearchParams();
-  const { lang: globalLang } = useAppContext();
+  const { lang: globalLang, getTranslationsFor } = useAppContext();
 
   const app = slug ? getAppBySlug(slug) : undefined;
   const lang: Language =
     (app?.language || app?.primaryLanguage) === 'es' ? 'es' : globalLang;
-  const t = TRANSLATIONS[lang];
+  const t = getTranslationsFor(lang);
   const requestedVersion = searchParams.get('v');
 
   const resolvedRelease = useMemo(() => {
@@ -63,8 +62,8 @@ export function DownloadPage() {
 
   useSEO({
     title: app
-      ? `${t.downloadPage.breadcrumbDownload} ${app.name} v${resolvedRelease?.version} | APKVerde`
-      : `${t.appDetail.notFoundTitle} | APKVerde`,
+      ? `${t.downloadPage.breadcrumbDownload} ${app.name} v${resolvedRelease?.version} | MyAPK4U`
+      : `${t.appDetail.notFoundTitle} | MyAPK4U`,
     description: app ? app.summary[lang] : t.appDetail.notFoundDesc,
     path: app ? `/download/${app.slug}` : `/download/${slug || ''}`,
     lang,
@@ -116,7 +115,7 @@ export function DownloadPage() {
 
     // Fallback manifest package when deployed purely as static export
     const manifest = [
-      `APKVerde Verified Download Manifest`,
+      `MyAPK4U (myapk4u.com) Verified Download Manifest`,
       `Application: ${app.name}`,
       `Package: ${app.packageName}`,
       `Version: ${resolvedRelease.version}`,

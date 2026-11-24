@@ -1,7 +1,11 @@
 import { useEffect } from 'react';
 import type { AppEntry, Language } from '../types/app.ts';
 import { getAppBySlug, getCategoryById } from '../data/apps.ts';
-import { getCurrentMonthYear, TRANSLATIONS } from '../i18n/translations.ts';
+import { getCurrentMonthYear, TRANSLATIONS } from '../data/translations.ts';
+
+export const SITE_NAME = 'MyAPK4U';
+export const SITE_DOMAIN = 'myapk4u.com';
+export const SITE_URL = 'https://myapk4u.com';
 
 export interface SEOConfig {
   title: string;
@@ -56,7 +60,7 @@ function escapeJsonLd(obj: Record<string, unknown>): string {
  */
 export function useSEO(config: SEOConfig) {
   useEffect(() => {
-    const origin = window.location.origin;
+    const origin = SITE_URL;
     const cleanPath = config.path.startsWith('/') ? config.path : `/${config.path}`;
     const canonicalUrl = `${origin}${cleanPath}`;
     const ogImageUrl = `${origin}/src/assets/images/portal_og_banner_1795368253354.jpg`;
@@ -76,7 +80,7 @@ export function useSEO(config: SEOConfig) {
     upsertMeta('meta[property="og:type"]', { property: 'og:type', content: config.ogType || 'website' });
     upsertMeta('meta[property="og:url"]', { property: 'og:url', content: canonicalUrl });
     upsertMeta('meta[property="og:locale"]', { property: 'og:locale', content: OG_LOCALE_MAP[config.lang] });
-    upsertMeta('meta[property="og:site_name"]', { property: 'og:site_name', content: 'APKVerde' });
+    upsertMeta('meta[property="og:site_name"]', { property: 'og:site_name', content: SITE_NAME });
     upsertMeta('meta[property="og:image"]', { property: 'og:image', content: ogImageUrl });
 
     // Twitter Cards
@@ -105,14 +109,14 @@ export function useSEO(config: SEOConfig) {
 
     // Replace dynamically managed JSON-LD scripts
     document.head
-      .querySelectorAll('script[data-apkverde-jsonld="true"]')
+      .querySelectorAll('script[data-myapk4u-jsonld="true"]')
       .forEach((node) => node.remove());
 
     if (config.jsonLd && config.jsonLd.length > 0) {
       config.jsonLd.forEach((schema) => {
         const script = document.createElement('script');
         script.type = 'application/ld+json';
-        script.setAttribute('data-apkverde-jsonld', 'true');
+        script.setAttribute('data-myapk4u-jsonld', 'true');
         script.textContent = JSON.stringify(schema);
         document.head.appendChild(script);
       });
@@ -223,7 +227,8 @@ export function buildWebsiteSchema(origin: string, description: string): Record<
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'APKVerde',
+    name: SITE_NAME,
+    alternateName: SITE_DOMAIN,
     url: origin,
     description,
     potentialAction: {
@@ -250,7 +255,7 @@ export function buildHeadMarkupForRoute(
   const { month, year } = getCurrentMonthYear(lang);
 
   let title =
-    'APKVerde — Baixar APKs Atualizados 2026 para Android, TV Box e Fire Stick';
+    'MyAPK4U — Baixar APKs Atualizados 2026 para Android, TV Box e Fire Stick';
   let description = t.hero.subtitle;
   let ogType: 'website' | 'article' = 'website';
   let noIndex = false;
@@ -266,7 +271,7 @@ export function buildHeadMarkupForRoute(
       primaryLang = app.language || app.primaryLanguage || 'pt-BR';
       const category = getCategoryById(app.category);
       const dynamicH1 = `${t.appDetail.h1Prefix} ${app.name} v${app.version} ${t.appDetail.h1Updated} ${month} ${year}`;
-      title = app.seoTitle?.[lang] ? app.seoTitle[lang] : `${dynamicH1} | APKVerde`;
+      title = app.seoTitle?.[lang] ? app.seoTitle[lang] : `${dynamicH1} | ${SITE_NAME}`;
       description = app.metaDescription?.[lang] || app.summary[lang];
       ogType = 'article';
       const breadcrumbs = [
@@ -282,7 +287,7 @@ export function buildHeadMarkupForRoute(
         buildBreadcrumbSchema(breadcrumbs),
       ];
     } else {
-      title = `${t.appDetail.notFoundTitle} | APKVerde`;
+      title = `${t.appDetail.notFoundTitle} | ${SITE_NAME}`;
       description = t.appDetail.notFoundDesc;
       noIndex = true;
     }
@@ -292,10 +297,10 @@ export function buildHeadMarkupForRoute(
     noIndex = true;
     if (app) {
       primaryLang = app.language || app.primaryLanguage || 'pt-BR';
-      title = `${t.downloadPage.breadcrumbDownload} ${app.name} v${app.version} | APKVerde`;
+      title = `${t.downloadPage.breadcrumbDownload} ${app.name} v${app.version} | ${SITE_NAME}`;
       description = app.metaDescription?.[lang] || app.summary[lang];
     } else {
-      title = `${t.appDetail.notFoundTitle} | APKVerde`;
+      title = `${t.appDetail.notFoundTitle} | ${SITE_NAME}`;
       description = t.appDetail.notFoundDesc;
     }
   }
@@ -321,7 +326,7 @@ export function buildHeadMarkupForRoute(
     `<meta property="og:description" content="${escapeHtmlAttr(description)}" />`,
     `<meta property="og:type" content="${ogType}" />`,
     `<meta property="og:url" content="${escapeHtmlAttr(canonicalUrl)}" />`,
-    `<meta property="og:site_name" content="APKVerde" />`,
+    `<meta property="og:site_name" content="${SITE_NAME}" />`,
     `<meta property="og:locale" content="${OG_LOCALE_MAP[lang]}" />`,
     `<meta property="og:image" content="${escapeHtmlAttr(ogImageUrl)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
@@ -332,7 +337,7 @@ export function buildHeadMarkupForRoute(
 
   schemas.forEach((schema) => {
     lines.push(
-      `<script type="application/ld+json" data-apkverde-jsonld="true">${escapeJsonLd(schema)}</script>`
+      `<script type="application/ld+json" data-myapk4u-jsonld="true">${escapeJsonLd(schema)}</script>`
     );
   });
 
