@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, Menu, Moon, Search, ShieldCheck, Sun, X } from 'lucide-react';
+import { ChevronDown, Menu, Moon, Search, Smartphone, Sun, X } from 'lucide-react';
 import { CATEGORIES } from '../data/apps.ts';
 import { useAppContext } from '../context/AppContext.tsx';
 import type { Language } from '../types/app.ts';
@@ -53,7 +53,7 @@ export function Header() {
           className="inline-flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-md"
         >
           <span className="w-8 h-8 rounded-lg bg-emerald-600 dark:bg-emerald-500 text-white dark:text-slate-950 flex items-center justify-center shadow-sm">
-            <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+            <Smartphone className="w-5 h-5" aria-hidden="true" />
           </span>
           <span className="font-display">
             My<span className="text-emerald-600 dark:text-emerald-400">APK4U</span>
@@ -86,8 +86,8 @@ export function Header() {
                     <Link
                       key={category.id}
                       role="menuitem"
-                      to={`/?categoria=${category.id}#catalogo`}
-                      onClick={() => scrollToSection('catalogo')}
+                      to={`/categoria/${category.slug}/`}
+                      onClick={() => setCatOpen(false)}
                       className="block w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors"
                     >
                       <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -201,8 +201,8 @@ export function Header() {
             {CATEGORIES.map((category) => (
               <Link
                 key={category.id}
-                to={`/?categoria=${category.id}#catalogo`}
-                onClick={() => scrollToSection('catalogo')}
+                to={`/categoria/${category.slug}/`}
+                onClick={() => setMobileMenuOpen(false)}
                 className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors"
               >
                 {category.label[lang]}

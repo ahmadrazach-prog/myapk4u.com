@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ShieldCheck } from 'lucide-react';
+import { Smartphone } from 'lucide-react';
 import { APPS, CATEGORIES } from '../data/apps.ts';
+import { TRUST_PAGE_LIST } from '../data/trustPages.ts';
 import { useAppContext } from '../context/AppContext.tsx';
 
 export function Footer() {
@@ -18,7 +19,7 @@ export function Footer() {
               className="inline-flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-slate-900 dark:text-white"
             >
               <span className="w-8 h-8 rounded-lg bg-emerald-600 dark:bg-emerald-500 text-white dark:text-slate-950 flex items-center justify-center">
-                <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+                <Smartphone className="w-5 h-5" aria-hidden="true" />
               </span>
               <span className="font-display">
                 My<span className="text-emerald-600 dark:text-emerald-400">APK4U</span>
@@ -30,7 +31,7 @@ export function Footer() {
           </div>
 
           {/* Categories */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-2">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-4">
               {t.footer.categoriesTitle}
             </h3>
@@ -38,7 +39,7 @@ export function Footer() {
               {CATEGORIES.map((cat) => (
                 <li key={cat.id}>
                   <Link
-                    to={`/?categoria=${cat.id}#catalogo`}
+                    to={`/categoria/${cat.slug}/`}
                     className="text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                   >
                     {cat.label[lang]}
@@ -49,7 +50,7 @@ export function Footer() {
           </div>
 
           {/* Popular APKs */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-2">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-4">
               {t.footer.popularTitle}
             </h3>
@@ -67,7 +68,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* SEO & Resources */}
+          {/* Resources & Guides */}
           <div className="lg:col-span-2">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-4">
               {t.footer.resourcesTitle}
@@ -101,6 +102,25 @@ export function Footer() {
                   {t.footer.robotsLink}
                 </a>
               </li>
+            </ul>
+          </div>
+
+          {/* Institutional & Legal Trust Pages */}
+          <div className="lg:col-span-2">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-4">
+              {t.footer.legalTitle}
+            </h3>
+            <ul className="space-y-2.5 text-sm">
+              {TRUST_PAGE_LIST.map((trustPage) => (
+                <li key={trustPage.slug}>
+                  <Link
+                    to={trustPage.path}
+                    className="text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                  >
+                    {trustPage.navLabel}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

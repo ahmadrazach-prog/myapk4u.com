@@ -91,8 +91,8 @@ export function AppProvider({ children, initialLang = 'pt-BR' }: AppProviderProp
   }, [theme]);
 
   useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
+    document.documentElement.lang = 'pt-BR';
+  }, []);
 
   const contextValue = useMemo<AppContextValue>(() => {
     const activeTranslations = getTranslations(lang);

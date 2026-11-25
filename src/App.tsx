@@ -1,10 +1,13 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AppProvider } from './context/AppContext.tsx';
 import { Header } from './components/Header.tsx';
 import { Footer } from './components/Footer.tsx';
 import { HomePage } from './pages/HomePage.tsx';
+import { CategoryPage } from './pages/CategoryPage.tsx';
 import { AppDetailPage } from './pages/AppDetailPage.tsx';
 import { DownloadPage } from './pages/DownloadPage.tsx';
+import { TrustPage } from './pages/TrustPage.tsx';
+import { NotFoundPage } from './pages/NotFoundPage.tsx';
 import type { Language } from './types/app.ts';
 
 /**
@@ -19,9 +22,16 @@ export function AppShell({ initialLang = 'pt-BR' }: { initialLang?: Language }) 
         <div className="flex-1">
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/categoria/:slug" element={<CategoryPage />} />
+            <Route path="/categoria/:slug/" element={<CategoryPage />} />
             <Route path="/app/:slug" element={<AppDetailPage />} />
             <Route path="/download/:slug" element={<DownloadPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="/sobre" element={<TrustPage slug="sobre" />} />
+            <Route path="/contato" element={<TrustPage slug="contato" />} />
+            <Route path="/privacidade" element={<TrustPage slug="privacidade" />} />
+            <Route path="/termos" element={<TrustPage slug="termos" />} />
+            <Route path="/dmca" element={<TrustPage slug="dmca" />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </div>
         <Footer />

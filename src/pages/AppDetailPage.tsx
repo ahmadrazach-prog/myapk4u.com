@@ -8,9 +8,7 @@ import {
   Download,
   Flame,
   History,
-  ShieldCheck,
   Smartphone,
-  Star,
   Tv,
 } from 'lucide-react';
 import { APPS, getAppBySlug, getCategoryById } from '../data/apps.ts';
@@ -25,6 +23,7 @@ import {
   useSEO,
 } from '../utils/seo.ts';
 import { AppIcon } from '../components/AppIcon.tsx';
+import { NotFoundPage } from './NotFoundPage.tsx';
 import type { AppEntry, Language } from '../types/app.ts';
 
 type DeviceTab = 'android' | 'tvbox' | 'firestick';
@@ -35,7 +34,7 @@ function getInstallSteps(app: AppEntry, device: DeviceTab, lang: Language): stri
   if (lang === 'pt-BR') {
     if (device === 'android') {
       return [
-        `Toque no botão verde "Baixar APK Direto" acima para acessar a página segura e baixar o arquivo ${filename} (${app.size}).`,
+        `Toque no botão verde "Baixar APK Direto" acima para abrir a página de download e salvar o arquivo ${filename} (${app.size}).`,
         'No seu celular Android, abra Configurações > Segurança (ou Privacidade) e habilite "Instalar apps desconhecidos" para o navegador utilizado (Chrome, Samsung Internet ou Firefox).',
         `Abra o gerenciador de arquivos ou a pasta Downloads do celular e toque sobre o arquivo ${filename}.`,
         `Confirme tocando em "Instalar" e aguarde alguns segundos até o ${app.shortName} aparecer na tela inicial.`,
@@ -60,7 +59,7 @@ function getInstallSteps(app: AppEntry, device: DeviceTab, lang: Language): stri
   if (lang === 'es') {
     if (device === 'android') {
       return [
-        `Pulsa el botón verde "Descargar APK" arriba para obtener el archivo verificado ${filename} (${app.size}).`,
+        `Pulsa el botón verde "Descargar APK" arriba para obtener el archivo ${filename} (${app.size}).`,
         'En tu celular Android, entra a Ajustes > Seguridad y activa "Instalar apps desconocidas" para tu navegador.',
         `Abre la carpeta Descargas y toca el archivo ${filename}.`,
         `Pulsa "Instalar" y espera unos segundos para abrir ${app.shortName} v${app.version}.`,
@@ -85,7 +84,7 @@ function getInstallSteps(app: AppEntry, device: DeviceTab, lang: Language): stri
   // English
   if (device === 'android') {
     return [
-      `Tap the green "Direct APK Download" button above to fetch the verified ${filename} (${app.size}) package.`,
+      `Tap the green "Direct APK Download" button above to fetch the ${filename} (${app.size}) package.`,
       'On your Android phone, open Settings > Security & Privacy and enable "Install unknown apps" for your browser.',
       `Open your Downloads folder and tap ${filename}.`,
       `Tap "Install" and wait a few seconds for ${app.shortName} v${app.version} to appear on your home screen.`,
@@ -151,7 +150,7 @@ export function AppDetailPage() {
     const breadcrumbs = [
       { name: t.appDetail.breadcrumbHome, url: `${origin}/` },
       ...(category
-        ? [{ name: category.label[lang], url: `${origin}/?categoria=${category.id}` }]
+        ? [{ name: category.label[lang], url: `${origin}/categoria/${category.slug}/` }]
         : []),
       { name: app.name, url: `${origin}/app/${app.slug}` },
     ];
@@ -166,27 +165,14 @@ export function AppDetailPage() {
     title: seoTitle,
     description: seoDescription,
     path: app ? `/app/${app.slug}` : `/app/${slug || ''}`,
-    lang,
+    lang: 'pt-BR',
     ogType: 'article',
     jsonLd: seoJsonLd,
     noIndex: !app,
   });
 
   if (!app) {
-    return (
-      <main className="max-w-3xl mx-auto px-4 sm:px-6 py-20 text-center">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-          {t.appDetail.notFoundTitle}
-        </h1>
-        <p className="mt-2 text-slate-600 dark:text-slate-400">{t.appDetail.notFoundDesc}</p>
-        <Link
-          to="/"
-          className="mt-6 inline-flex items-center px-5 py-2.5 rounded-lg bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 transition-colors"
-        >
-          {t.appDetail.backHome}
-        </Link>
-      </main>
-    );
+    return <NotFoundPage />;
   }
 
   const handleCopyDownloader = async () => {
@@ -243,7 +229,7 @@ export function AppDetailPage() {
             <>
               <li>
                 <Link
-                  to={`/?categoria=${category.id}#catalogo`}
+                  to={`/categoria/${category.slug}/`}
                   className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                 >
                   {category.label[lang]}
@@ -270,7 +256,7 @@ export function AppDetailPage() {
                 {dynamicH1}
               </h1>
 
-              {/* Unboxed Clean Metadata Row */}
+              {/* Factual Developer & Distribution Metadata Row */}
               <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-slate-600 dark:text-slate-400">
                 <span>
                   {t.appDetail.developerBy}{' '}
@@ -281,20 +267,15 @@ export function AppDetailPage() {
                 <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">
                   ·
                 </span>
-                <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 dark:text-emerald-400">
-                  <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-                  {t.appDetail.verifiedSafe}
+                <span className="font-medium text-slate-700 dark:text-slate-300">
+                  {app.license[lang]}
                 </span>
               </div>
 
               {/* Technical Key Stats Strip */}
               <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 tabular-nums">
-                <span className="inline-flex items-center gap-1 font-semibold text-slate-900 dark:text-slate-100">
-                  <Star className="w-4 h-4 text-amber-500 fill-amber-500" aria-hidden="true" />
-                  {app.rating.toFixed(1)}
-                  <span className="font-normal text-slate-500 dark:text-slate-400">
-                    ({app.ratingCount.toLocaleString(lang === 'en' ? 'en-US' : 'pt-BR')})
-                  </span>
+                <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
+                  v{app.version}
                 </span>
                 <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">
                   ·
@@ -310,16 +291,13 @@ export function AppDetailPage() {
                   ·
                 </span>
                 <span>{app.devices.join(', ')}</span>
-                {app.lastUpdatedLabel && (
-                  <>
-                    <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">
-                      ·
-                    </span>
-                    <span className="font-medium text-emerald-700 dark:text-emerald-400">
-                      {app.lastUpdatedLabel}
-                    </span>
-                  </>
-                )}
+                <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">
+                  ·
+                </span>
+                <span className="font-medium text-emerald-700 dark:text-emerald-400">
+                  {app.lastUpdatedLabel ||
+                    `${t.catalog.updatedLabel}: ${formatIsoDate(app.dateModified || app.lastUpdated, lang)}`}
+                </span>
               </div>
             </div>
           </div>

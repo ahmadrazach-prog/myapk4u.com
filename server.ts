@@ -2,21 +2,20 @@ import express from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { APPS, CATEGORIES, getAppBySlug } from './src/data/apps.ts';
+import { APPS, CATEGORIES, getAppBySlug, getCategoryById } from './src/data/apps.ts';
+import { TRUST_PAGE_LIST, getTrustPageBySlug } from './src/data/trustPages.ts';
+import { SITE_LASTMOD, SITE_URL } from './src/utils/seo.ts';
 import type { Language } from './src/types/app.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const SITEMAP_LASTMOD = '2026-11-22';
-
-const CANONICAL_SITE_URL = 'https://myapk4u.com';
 
 function getBaseUrl(): string {
   const envUrl = process.env.SITE_URL?.trim();
   if (envUrl && /^https?:\/\//i.test(envUrl)) {
     return envUrl.replace(/\/+$/, '');
   }
-  return CANONICAL_SITE_URL;
+  return SITE_URL;
 }
 
 function resolveLang(req: express.Request): Language | undefined {
@@ -38,19 +37,34 @@ function escapeXml(value: string): string {
 
 function buildUrlEntry(loc: string, changefreq: string, priority: string): string {
   const safeLoc = escapeXml(loc);
-  const sep = loc.includes('?') ? '&amp;' : '?';
   return [
     '  <url>',
     `    <loc>${safeLoc}</loc>`,
-    `    <lastmod>${SITEMAP_LASTMOD}</lastmod>`,
+    `    <lastmod>${SITE_LASTMOD}</lastmod>`,
     `    <changefreq>${changefreq}</changefreq>`,
     `    <priority>${priority}</priority>`,
-    `    <xhtml:link rel="alternate" hreflang="pt-BR" href="${safeLoc}${sep}lang=pt-BR" />`,
-    `    <xhtml:link rel="alternate" hreflang="es" href="${safeLoc}${sep}lang=es" />`,
-    `    <xhtml:link rel="alternate" hreflang="en" href="${safeLoc}${sep}lang=en" />`,
-    `    <xhtml:link rel="alternate" hreflang="x-default" href="${safeLoc}" />`,
     '  </url>',
   ].join('\n');
+}
+
+function isKnownHtmlRoute(rawPath: string): boolean {
+  const clean = (rawPath.split('?')[0] || '/').replace(/\/+$/, '') || '/';
+  if (clean === '/') return true;
+  if (clean.startsWith('/categoria/')) {
+    const slug = decodeURIComponent(clean.slice('/categoria/'.length));
+    return Boolean(getCategoryById(slug));
+  }
+  if (clean.startsWith('/app/')) {
+    const slug = decodeURIComponent(clean.slice('/app/'.length));
+    return Boolean(getAppBySlug(slug));
+  }
+  if (clean.startsWith('/download/')) {
+    const slug = decodeURIComponent(clean.slice('/download/'.length));
+    return Boolean(getAppBySlug(slug));
+  }
+  const singleSegment = clean.replace(/^\//, '');
+  if (getTrustPageBySlug(singleSegment)) return true;
+  return false;
 }
 
 async function createServer() {
@@ -73,23 +87,26 @@ async function createServer() {
     res.send(content);
   });
 
-  // Automatic /sitemap.xml listing homepage, categories, and all app pages with lastmod=2026-11-22
+  // Clean /sitemap.xml with lastmod=2026-11-25 and zero hreflang tags
   app.get('/sitemap.xml', (_req, res) => {
     const baseUrl = getBaseUrl();
 
     const urls: string[] = [
       buildUrlEntry(`${baseUrl}/`, 'daily', '1.0'),
       ...CATEGORIES.map((cat) =>
-        buildUrlEntry(`${baseUrl}/?categoria=${encodeURIComponent(cat.id)}`, 'weekly', '0.8')
+        buildUrlEntry(`${baseUrl}/categoria/${encodeURIComponent(cat.slug)}/`, 'weekly', '0.8')
       ),
       ...APPS.map((entry) =>
         buildUrlEntry(`${baseUrl}/app/${encodeURIComponent(entry.slug)}`, 'weekly', '0.9')
+      ),
+      ...TRUST_PAGE_LIST.map((page) =>
+        buildUrlEntry(`${baseUrl}${page.path}`, 'monthly', '0.5')
       ),
     ];
 
     const xml = [
       '<?xml version="1.0" encoding="UTF-8"?>',
-      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
       ...urls,
       '</urlset>',
     ].join('\n');
@@ -99,7 +116,7 @@ async function createServer() {
     res.send(xml);
   });
 
-  // Safe verified APK package manifest download route
+  // APK package metadata download route
   app.get('/api/download/:slug', (req, res) => {
     const slug = String(req.params.slug || '').trim();
     const entry = getAppBySlug(slug);
@@ -118,8 +135,8 @@ async function createServer() {
     const mirrorInfo = entry.mirrors.find((m) => m.id === mirrorParam) || entry.mirrors[0];
 
     const payload = [
-      'MYAPK4U (MYAPK4U.COM) VERIFIED PACKAGE METADATA',
-      '===============================================',
+      'MYAPK4U (MYAPK4U.COM) PACKAGE METADATA',
+      '======================================',
       `App Name: ${entry.name}`,
       `Package: ${entry.packageName}`,
       `Version: ${version}`,
@@ -129,13 +146,23 @@ async function createServer() {
       `Downloader Code: ${entry.downloaderCode} (${entry.shortUrl})`,
       `Mirror Host: ${mirrorInfo.hostLabel}`,
       `SHA-256: ${entry.sha256}`,
-      `Verified At: ${new Date().toISOString()}`,
+      `Generated At: ${new Date().toISOString()}`,
     ].join('\n');
 
     res.setHeader('Content-Type', 'application/vnd.android.package-archive');
     res.setHeader('Content-Disposition', `attachment; filename="${safeFilename}"`);
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.send(payload);
+  });
+
+  // Redirect legacy /categoria/<slug> without trailing slash -> /categoria/<slug>/
+  app.get('/categoria/:slug', (req, res, next) => {
+    if (!req.path.endsWith('/')) {
+      const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+      res.redirect(301, `${req.path}/${qs}`);
+      return;
+    }
+    next();
   });
 
   if (!isProd) {
@@ -161,17 +188,14 @@ async function createServer() {
             b: string,
             l?: Language
           ) => { appHtml: string; headMarkup: string; lang: Language };
-          injectPrerenderedHtml: (tpl: string, head: string, html: string, l: Language) => string;
+          injectPrerenderedHtml: (tpl: string, head: string, html: string) => string;
         };
 
-        const { appHtml, headMarkup, lang: resolvedLang } = ssrModule.renderRoute(
-          url,
-          baseUrl,
-          lang
-        );
-        const html = ssrModule.injectPrerenderedHtml(template, headMarkup, appHtml, resolvedLang);
+        const { appHtml, headMarkup } = ssrModule.renderRoute(url, baseUrl, lang);
+        const html = ssrModule.injectPrerenderedHtml(template, headMarkup, appHtml);
+        const status = isKnownHtmlRoute(url) ? 200 : 404;
 
-        res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(html);
+        res.status(status).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(html);
       } catch (err) {
         vite.ssrFixStacktrace(err as Error);
         next(err);
@@ -181,7 +205,7 @@ async function createServer() {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir, { index: false }));
 
-    // Serve pre-rendered static HTML files for every route directly (zero latency, full SEO HTML)
+    // Serve pre-rendered static HTML files for every route directly; serve 404.html on unknown paths
     app.get('*', (req, res) => {
       const cleanPath = req.path.replace(/^\/+|\/+$/g, '');
       const candidate = cleanPath
@@ -193,9 +217,15 @@ async function createServer() {
         return;
       }
 
+      const notFoundFile = path.join(distDir, '404.html');
+      if (fs.existsSync(notFoundFile)) {
+        res.status(404).sendFile(notFoundFile);
+        return;
+      }
+
       const fallback = path.join(distDir, 'index.html');
       if (fs.existsSync(fallback)) {
-        res.sendFile(fallback);
+        res.status(404).sendFile(fallback);
       } else {
         res.status(404).send('Build output not found. Run npm run build first.');
       }

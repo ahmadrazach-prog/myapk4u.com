@@ -11,8 +11,8 @@ export interface RenderResult {
 }
 
 /**
- * Renders any application route to complete HTML + route-specific <head> SEO & JSON-LD.
- * Automatically resolves Spanish ('es') for Spanish-primary APKs (magis-tv-apk, xuper-tv-apk).
+ * Renders any application route to complete static/SSR HTML + route-specific <head> SEO & JSON-LD.
+ * Document <html lang="pt-BR"> is enforced across all pre-rendered pages.
  */
 export function renderRoute(
   url: string,
@@ -33,15 +33,15 @@ export function renderRoute(
 }
 
 /**
- * Replaces the head SEO block and #root placeholder inside an HTML template.
+ * Replaces the head SEO block and #root placeholder inside an HTML template,
+ * enforcing <html lang="pt-BR"> on every pre-rendered page.
  */
 export function injectPrerenderedHtml(
   template: string,
   headMarkup: string,
-  appHtml: string,
-  lang: Language = 'pt-BR'
+  appHtml: string
 ): string {
-  let output = template.replace(/<html\s+lang="[^"]*"/i, `<html lang="${lang}"`);
+  let output = template.replace(/<html\s+lang="[^"]*"/i, '<html lang="pt-BR"');
 
   const headBlockRegex = /<!--app-head-start-->[\s\S]*?<!--app-head-end-->/;
   if (headBlockRegex.test(output)) {

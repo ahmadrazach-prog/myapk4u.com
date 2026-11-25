@@ -55,9 +55,6 @@ export interface AppEntry {
   version: string;
   size: string;
   sizeBytes: number;
-  rating: number;
-  ratingCount: number;
-  downloadsCount: string;
   category: CategoryId;
   developer: string;
   packageName: string;
@@ -65,7 +62,6 @@ export interface AppEntry {
   architecture: string;
   lastUpdated: string; // ISO YYYY-MM-DD
   license: LocalizedText;
-  verified: boolean;
   devices: DeviceType[];
   downloaderCode: string;
   shortUrl: string;
@@ -100,4 +96,8 @@ export interface CategoryInfo {
   slug: CategoryId;
   label: LocalizedText;
   description: LocalizedText;
+  seoTitle: string;
+  metaDescription: string;
+  h1: string;
+  introParagraphs: [string, string];
 }

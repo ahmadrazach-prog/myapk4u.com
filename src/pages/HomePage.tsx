@@ -1,11 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { CheckCircle2, Download, Hash, ShieldCheck, Star, Tv, X } from 'lucide-react';
+import { CheckCircle2, Cpu, Download, Hash, Tv, X } from 'lucide-react';
 import { APPS, CATEGORIES, getCategoryById } from '../data/apps.ts';
 import { useAppContext } from '../context/AppContext.tsx';
 import type { CategoryId, DeviceType } from '../types/app.ts';
 import { formatIsoDate } from '../data/translations.ts';
-import { buildWebsiteSchema, SITE_URL, useSEO } from '../utils/seo.ts';
+import {
+  buildOrganizationSchema,
+  buildWebsiteSchema,
+  HOME_SEO_TITLE,
+  SITE_URL,
+  useSEO,
+} from '../utils/seo.ts';
 import { findMatchedFeature, matchesAppQuery } from '../utils/search.ts';
 import { AppIcon } from '../components/AppIcon.tsx';
 import { SearchBar } from '../components/SearchBar.tsx';
@@ -65,20 +71,15 @@ export function HomePage() {
   }, [urlLangFilter]);
 
   const seoJsonLd = useMemo(
-    () => [buildWebsiteSchema(SITE_URL, t.hero.subtitle)],
+    () => [buildOrganizationSchema(SITE_URL), buildWebsiteSchema(SITE_URL, t.hero.subtitle)],
     [t.hero.subtitle]
   );
 
   useSEO({
-    title:
-      lang === 'pt-BR'
-        ? 'MyAPK4U — Baixar APKs Atualizados 2026 para Android, TV Box e Fire Stick'
-        : lang === 'es'
-        ? 'MyAPK4U — Descargar APKs Actualizados 2026 para Android, TV Box y Fire Stick'
-        : 'MyAPK4U — Download Verified 2026 APKs for Android, TV Box & Fire Stick',
+    title: HOME_SEO_TITLE,
     description: t.hero.subtitle,
     path: '/',
-    lang,
+    lang: 'pt-BR',
     jsonLd: seoJsonLd,
   });
 
@@ -275,7 +276,7 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* Category Filter Tabs */}
+          {/* Category Navigation Links (/categoria/<slug>/) */}
           <div className="flex items-center justify-between gap-4 flex-wrap pb-6 mb-6 border-b border-slate-200 dark:border-slate-800/80">
             <div className="flex items-center gap-2 overflow-x-auto pb-1">
               <button
@@ -290,24 +291,15 @@ export function HomePage() {
               >
                 {t.catalog.allCategories}
               </button>
-              {CATEGORIES.map((cat) => {
-                const active = selectedCategory === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => handleCategoryChange(cat.id)}
-                    aria-pressed={active}
-                    className={`px-4 py-2 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                      active
-                        ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-slate-950'
-                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
-                    }`}
-                  >
-                    {cat.label[lang]}
-                  </button>
-                );
-              })}
+              {CATEGORIES.map((cat) => (
+                <Link
+                  key={cat.id}
+                  to={`/categoria/${cat.slug}/`}
+                  className="px-4 py-2 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 hover:text-emerald-700 dark:hover:text-emerald-400"
+                >
+                  {cat.label[lang]}
+                </Link>
+              ))}
             </div>
 
             <div className="flex items-center gap-3 text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
@@ -371,22 +363,15 @@ export function HomePage() {
                         </div>
                       </Link>
 
-                      {/* Rating + Verified Inline Metadata */}
-                      <div className="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
-                        <div className="inline-flex items-center gap-1 tabular-nums font-semibold text-slate-800 dark:text-slate-200">
-                          <Star
-                            className="w-3.5 h-3.5 text-amber-500 fill-amber-500"
-                            aria-hidden="true"
-                          />
-                          <span>{app.rating.toFixed(1)}</span>
-                          <span className="font-normal text-slate-400 dark:text-slate-500">
-                            ({app.downloadsCount})
-                          </span>
+                      {/* Technical Metadata Row (Android Requirement + Distribution) */}
+                      <div className="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
+                        <div className="inline-flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300 truncate">
+                          <Cpu className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
+                          <span className="truncate">{app.minAndroid}</span>
                         </div>
-                        <div className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-medium">
-                          <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>{t.catalog.verifiedLabel}</span>
-                        </div>
+                        <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                          {app.license[cardLang]}
+                        </span>
                       </div>
 
                       {/* Device Compatibility + Downloader Code Inline */}

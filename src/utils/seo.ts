@@ -1,17 +1,20 @@
 import { useEffect } from 'react';
 import type { AppEntry, Language } from '../types/app.ts';
 import { getAppBySlug, getCategoryById } from '../data/apps.ts';
+import { getTrustPageBySlug } from '../data/trustPages.ts';
 import { getCurrentMonthYear, TRANSLATIONS } from '../data/translations.ts';
 
 export const SITE_NAME = 'MyAPK4U';
 export const SITE_DOMAIN = 'myapk4u.com';
 export const SITE_URL = 'https://myapk4u.com';
+export const SITE_LASTMOD = '2026-11-25';
+export const HOME_SEO_TITLE = 'MyAPK4U — Apps Android, TV Box e Guias de Instalação';
 
 export interface SEOConfig {
   title: string;
   description: string;
   path: string;
-  lang: Language;
+  lang?: Language;
   ogType?: 'website' | 'article';
   jsonLd?: Record<string, unknown>[];
   noIndex?: boolean;
@@ -35,12 +38,6 @@ function upsertLink(selector: string, attrs: Record<string, string>) {
   Object.entries(attrs).forEach(([k, v]) => el!.setAttribute(k, v));
 }
 
-const OG_LOCALE_MAP: Record<Language, string> = {
-  'pt-BR': 'pt_BR',
-  es: 'es_ES',
-  en: 'en_US',
-};
-
 function escapeHtmlAttr(str: string): string {
   return str
     .replace(/&/g, '&amp;')
@@ -54,19 +51,36 @@ function escapeJsonLd(obj: Record<string, unknown>): string {
 }
 
 /**
- * Dynamic Technical SEO Engine (Client-side updates on SPA route / language switches):
- * Updates <title>, meta description, OpenGraph, Twitter cards, canonical link,
- * hreflang alternates (pt-BR, es, en, x-default), and injects valid JSON-LD schemas.
+ * Normalizes canonical paths:
+ * - '/' stays '/'
+ * - '/categoria/<slug>' always includes trailing slash '/categoria/<slug>/'
+ * - Other paths strip trailing slashes
+ */
+export function normalizeCanonicalPath(rawPath: string): string {
+  const pathOnly = (rawPath.split('?')[0] || '/').trim() || '/';
+  if (pathOnly === '/') return '/';
+  const withoutTrailing = pathOnly.replace(/\/+$/, '') || '/';
+  if (/^\/categoria\/[^/]+$/i.test(withoutTrailing)) {
+    return `${withoutTrailing}/`;
+  }
+  return withoutTrailing;
+}
+
+/**
+ * Dynamic Technical SEO Engine (Client-side updates on SPA navigation):
+ * Keeps <html lang="pt-BR">, self-referencing canonical URL, OpenGraph,
+ * Twitter cards, and clean JSON-LD schemas synchronized with static pre-rendered HTML.
+ * Zero hreflang tags are emitted while only pt-BR pages are maintained.
  */
 export function useSEO(config: SEOConfig) {
   useEffect(() => {
     const origin = SITE_URL;
-    const cleanPath = config.path.startsWith('/') ? config.path : `/${config.path}`;
-    const canonicalUrl = `${origin}${cleanPath}`;
+    const canonicalPath = normalizeCanonicalPath(config.path);
+    const canonicalUrl = `${origin}${canonicalPath}`;
     const ogImageUrl = `${origin}/src/assets/images/portal_og_banner_1795368253354.jpg`;
 
     document.title = config.title;
-    document.documentElement.lang = config.lang;
+    document.documentElement.lang = 'pt-BR';
 
     upsertMeta('meta[name="description"]', { name: 'description', content: config.description });
     upsertMeta('meta[name="robots"]', {
@@ -76,36 +90,35 @@ export function useSEO(config: SEOConfig) {
 
     // OpenGraph
     upsertMeta('meta[property="og:title"]', { property: 'og:title', content: config.title });
-    upsertMeta('meta[property="og:description"]', { property: 'og:description', content: config.description });
+    upsertMeta('meta[property="og:description"]', {
+      property: 'og:description',
+      content: config.description,
+    });
     upsertMeta('meta[property="og:type"]', { property: 'og:type', content: config.ogType || 'website' });
     upsertMeta('meta[property="og:url"]', { property: 'og:url', content: canonicalUrl });
-    upsertMeta('meta[property="og:locale"]', { property: 'og:locale', content: OG_LOCALE_MAP[config.lang] });
+    upsertMeta('meta[property="og:locale"]', { property: 'og:locale', content: 'pt_BR' });
     upsertMeta('meta[property="og:site_name"]', { property: 'og:site_name', content: SITE_NAME });
     upsertMeta('meta[property="og:image"]', { property: 'og:image', content: ogImageUrl });
 
     // Twitter Cards
-    upsertMeta('meta[name="twitter:card"]', { name: 'twitter:card', content: 'summary_large_image' });
+    upsertMeta('meta[name="twitter:card"]', {
+      name: 'twitter:card',
+      content: 'summary_large_image',
+    });
     upsertMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: config.title });
-    upsertMeta('meta[name="twitter:description"]', { name: 'twitter:description', content: config.description });
+    upsertMeta('meta[name="twitter:description"]', {
+      name: 'twitter:description',
+      content: config.description,
+    });
     upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: ogImageUrl });
 
-    // Canonical URL
+    // Self-referencing canonical URL (skip on 404/noindex error routes if needed)
     upsertLink('link[rel="canonical"]', { rel: 'canonical', href: canonicalUrl });
 
-    // Hreflang alternates
-    const hreflangs: Array<{ code: string; href: string }> = [
-      { code: 'pt-BR', href: config.lang === 'pt-BR' ? canonicalUrl : `${canonicalUrl}?lang=pt-BR` },
-      { code: 'es', href: config.lang === 'es' ? canonicalUrl : `${canonicalUrl}?lang=es` },
-      { code: 'en', href: `${canonicalUrl}?lang=en` },
-      { code: 'x-default', href: canonicalUrl },
-    ];
-    hreflangs.forEach(({ code, href }) => {
-      upsertLink(`link[rel="alternate"][hreflang="${code}"]`, {
-        rel: 'alternate',
-        hreflang: code,
-        href,
-      });
-    });
+    // Ensure zero stale hreflang tags remain in DOM
+    document.head
+      .querySelectorAll('link[rel="alternate"][hreflang]')
+      .forEach((node) => node.remove());
 
     // Replace dynamically managed JSON-LD scripts
     document.head
@@ -121,12 +134,12 @@ export function useSEO(config: SEOConfig) {
         document.head.appendChild(script);
       });
     }
-  }, [config.title, config.description, config.path, config.lang, config.ogType, config.noIndex, config.jsonLd]);
+  }, [config.title, config.description, config.path, config.ogType, config.noIndex, config.jsonLd]);
 }
 
 /**
- * Resolves the primary language for a given route (e.g. 'es' for Spanish-primary APKs
- * like magis-tv-apk and xuper-tv-apk, otherwise 'pt-BR').
+ * Resolves the UI language for route rendering.
+ * Document <html lang="pt-BR"> is always enforced across all pre-rendered pages.
  */
 export function resolveDefaultLangForRoute(rawUrl: string): Language {
   const pathname = (rawUrl.split('?')[0] || '/').replace(/\/+$/, '') || '/';
@@ -134,63 +147,54 @@ export function resolveDefaultLangForRoute(rawUrl: string): Language {
     const slug = decodeURIComponent(pathname.replace(/^\/(app|download)\//, ''));
     const app = getAppBySlug(slug);
     const appLang = app?.language || app?.primaryLanguage;
-    if (appLang) {
-      return appLang;
-    }
+    if (appLang) return appLang;
   }
   return 'pt-BR';
 }
 
 /**
- * Builds valid Schema.org SoftwareApplication JSON-LD for an APK Detail page.
+ * Builds clean Schema.org SoftwareApplication JSON-LD for app detail pages.
+ * Contains name, operatingSystem, applicationCategory, softwareVersion,
+ * dateModified (2026-11-25), and offers (BRL 0) — with ZERO aggregateRating fields.
  */
-export function buildSoftwareAppSchema(app: AppEntry, lang: Language, origin: string): Record<string, unknown> {
+export function buildSoftwareAppSchema(
+  app: AppEntry,
+  lang: Language,
+  origin: string = SITE_URL
+): Record<string, unknown> {
+  const categoryMap: Record<string, string> = {
+    'streaming-tv': 'MultimediaApplication',
+    'musica-audio': 'MusicApplication',
+    'tvbox-smarttv': 'MultimediaApplication',
+    ferramentas: 'UtilitiesApplication',
+  };
+
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: app.name,
-    inLanguage: lang,
     operatingSystem: `${app.minAndroid}, Android TV, Fire OS`,
-    applicationCategory:
-      app.category === 'musica-audio'
-        ? 'MultimediaApplication'
-        : app.category === 'ferramentas'
-        ? 'UtilitiesApplication'
-        : 'EntertainmentApplication',
+    applicationCategory: categoryMap[app.category] || 'MultimediaApplication',
     softwareVersion: app.version,
+    dateModified: SITE_LASTMOD,
     fileSize: app.size,
-    dateModified: app.dateModified || app.lastUpdated,
-    description: app.metaDescription?.[lang] || app.summary[lang],
     url: `${origin}/app/${app.slug}`,
-    downloadUrl: `${origin}/download/${app.slug}`,
-    author: {
-      '@type': 'Organization',
-      name: app.developer,
-    },
+    description: app.metaDescription?.[lang] || app.summary[lang],
     offers: {
       '@type': 'Offer',
       price: '0',
-      priceCurrency: lang === 'pt-BR' ? 'BRL' : 'USD',
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: app.rating.toFixed(1),
-      ratingCount: app.ratingCount,
-      bestRating: '5',
-      worstRating: '1',
+      priceCurrency: 'BRL',
     },
   };
 }
 
 /**
- * Builds valid Schema.org FAQPage JSON-LD matching the app's visible FAQ accordion.
+ * Builds Schema.org FAQPage JSON-LD for app detail pages.
  */
 export function buildFAQSchema(app: AppEntry, lang: Language): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    inLanguage: lang,
-    dateModified: app.dateModified || app.lastUpdated,
     mainEntity: app.faqs.map((faq) => ({
       '@type': 'Question',
       name: faq.question[lang],
@@ -203,7 +207,7 @@ export function buildFAQSchema(app: AppEntry, lang: Language): Record<string, un
 }
 
 /**
- * Builds Schema.org BreadcrumbList JSON-LD for clean search breadcrumb trails.
+ * Builds Schema.org BreadcrumbList JSON-LD matching the visible breadcrumb path.
  */
 export function buildBreadcrumbSchema(
   items: Array<{ name: string; url: string }>
@@ -221,15 +225,40 @@ export function buildBreadcrumbSchema(
 }
 
 /**
- * Builds Schema.org WebSite JSON-LD with SearchAction for homepage.
+ * Builds Schema.org Organization JSON-LD for the homepage.
  */
-export function buildWebsiteSchema(origin: string, description: string): Record<string, unknown> {
+export function buildOrganizationSchema(origin: string = SITE_URL): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE_NAME,
+    alternateName: SITE_DOMAIN,
+    url: origin,
+    logo: `${origin}/favicon.ico`,
+    email: 'contato@myapk4u.com',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      email: 'contato@myapk4u.com',
+      availableLanguage: ['Portuguese'],
+    },
+  };
+}
+
+/**
+ * Builds Schema.org WebSite JSON-LD with SearchAction for the homepage.
+ */
+export function buildWebsiteSchema(
+  origin: string = SITE_URL,
+  description: string = TRANSLATIONS['pt-BR'].hero.subtitle
+): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: SITE_NAME,
     alternateName: SITE_DOMAIN,
     url: origin,
+    inLanguage: 'pt-BR',
     description,
     potentialAction: {
       '@type': 'SearchAction',
@@ -241,34 +270,55 @@ export function buildWebsiteSchema(origin: string, description: string): Record<
 
 /**
  * Generates complete static/SSR <head> SEO HTML markup (title, meta description,
- * robots, OpenGraph, Twitter, canonical, hreflang, and JSON-LD scripts) for any route.
+ * robots, self-referencing canonical, OpenGraph, Twitter, and JSON-LD scripts) for any route.
+ * Zero hreflang tags are emitted; all pages use pt-BR HTML metadata conventions.
  */
 export function buildHeadMarkupForRoute(
   rawUrl: string,
-  baseUrl: string,
+  baseUrl: string = SITE_URL,
   explicitLang?: Language
 ): string {
   const cleanOrigin = baseUrl.replace(/\/+$/, '');
-  const pathname = (rawUrl.split('?')[0] || '/').replace(/\/+$/, '') || '/';
+  const canonicalPath = normalizeCanonicalPath(rawUrl);
+  const pathNoTrailing = canonicalPath === '/' ? '/' : canonicalPath.replace(/\/+$/, '');
   const lang: Language = explicitLang ?? resolveDefaultLangForRoute(rawUrl);
   const t = TRANSLATIONS[lang];
   const { month, year } = getCurrentMonthYear(lang);
 
-  let title =
-    'MyAPK4U — Baixar APKs Atualizados 2026 para Android, TV Box e Fire Stick';
-  let description = t.hero.subtitle;
+  let title = HOME_SEO_TITLE;
+  let description = TRANSLATIONS['pt-BR'].hero.subtitle;
   let ogType: 'website' | 'article' = 'website';
   let noIndex = false;
-  let primaryLang: Language = 'pt-BR';
   let schemas: Record<string, unknown>[] = [];
 
-  if (pathname === '/') {
-    schemas = [buildWebsiteSchema(cleanOrigin, description)];
-  } else if (pathname.startsWith('/app/')) {
-    const slug = decodeURIComponent(pathname.slice('/app/'.length));
+  if (pathNoTrailing === '/') {
+    title = HOME_SEO_TITLE;
+    description = TRANSLATIONS['pt-BR'].hero.subtitle;
+    schemas = [
+      buildOrganizationSchema(cleanOrigin),
+      buildWebsiteSchema(cleanOrigin, description),
+    ];
+  } else if (pathNoTrailing.startsWith('/categoria/')) {
+    const catSlug = decodeURIComponent(pathNoTrailing.slice('/categoria/'.length));
+    const category = getCategoryById(catSlug);
+    if (category) {
+      title = category.seoTitle;
+      description = category.metaDescription;
+      schemas = [
+        buildBreadcrumbSchema([
+          { name: 'Início', url: `${cleanOrigin}/` },
+          { name: category.label['pt-BR'], url: `${cleanOrigin}/categoria/${category.slug}/` },
+        ]),
+      ];
+    } else {
+      title = `Página Não Encontrada (404) | ${SITE_NAME}`;
+      description = 'A categoria solicitada não foi encontrada no MyAPK4U.';
+      noIndex = true;
+    }
+  } else if (pathNoTrailing.startsWith('/app/')) {
+    const slug = decodeURIComponent(pathNoTrailing.slice('/app/'.length));
     const app = getAppBySlug(slug);
     if (app) {
-      primaryLang = app.language || app.primaryLanguage || 'pt-BR';
       const category = getCategoryById(app.category);
       const dynamicH1 = `${t.appDetail.h1Prefix} ${app.name} v${app.version} ${t.appDetail.h1Updated} ${month} ${year}`;
       title = app.seoTitle?.[lang] ? app.seoTitle[lang] : `${dynamicH1} | ${SITE_NAME}`;
@@ -277,7 +327,12 @@ export function buildHeadMarkupForRoute(
       const breadcrumbs = [
         { name: t.appDetail.breadcrumbHome, url: `${cleanOrigin}/` },
         ...(category
-          ? [{ name: category.label[lang], url: `${cleanOrigin}/?categoria=${category.id}` }]
+          ? [
+              {
+                name: category.label[lang],
+                url: `${cleanOrigin}/categoria/${category.slug}/`,
+              },
+            ]
           : []),
         { name: app.name, url: `${cleanOrigin}/app/${app.slug}` },
       ];
@@ -287,47 +342,67 @@ export function buildHeadMarkupForRoute(
         buildBreadcrumbSchema(breadcrumbs),
       ];
     } else {
-      title = `${t.appDetail.notFoundTitle} | ${SITE_NAME}`;
+      title = `Página Não Encontrada (404) | ${SITE_NAME}`;
       description = t.appDetail.notFoundDesc;
       noIndex = true;
     }
-  } else if (pathname.startsWith('/download/')) {
-    const slug = decodeURIComponent(pathname.slice('/download/'.length));
+  } else if (pathNoTrailing.startsWith('/download/')) {
+    const slug = decodeURIComponent(pathNoTrailing.slice('/download/'.length));
     const app = getAppBySlug(slug);
     noIndex = true;
     if (app) {
-      primaryLang = app.language || app.primaryLanguage || 'pt-BR';
+      const category = getCategoryById(app.category);
       title = `${t.downloadPage.breadcrumbDownload} ${app.name} v${app.version} | ${SITE_NAME}`;
       description = app.metaDescription?.[lang] || app.summary[lang];
+      const breadcrumbs = [
+        { name: t.appDetail.breadcrumbHome, url: `${cleanOrigin}/` },
+        ...(category
+          ? [{ name: category.label[lang], url: `${cleanOrigin}/categoria/${category.slug}/` }]
+          : []),
+        { name: app.name, url: `${cleanOrigin}/app/${app.slug}` },
+        { name: t.downloadPage.breadcrumbDownload, url: `${cleanOrigin}/download/${app.slug}` },
+      ];
+      schemas = [buildBreadcrumbSchema(breadcrumbs)];
     } else {
-      title = `${t.appDetail.notFoundTitle} | ${SITE_NAME}`;
+      title = `Página Não Encontrada (404) | ${SITE_NAME}`;
       description = t.appDetail.notFoundDesc;
+    }
+  } else {
+    const trustSlug = pathNoTrailing.replace(/^\//, '');
+    const trustPage = getTrustPageBySlug(trustSlug);
+    if (trustPage) {
+      title = trustPage.seoTitle;
+      description = trustPage.metaDescription;
+      schemas = [
+        buildBreadcrumbSchema([
+          { name: 'Início', url: `${cleanOrigin}/` },
+          { name: trustPage.breadcrumbLabel, url: `${cleanOrigin}${trustPage.path}` },
+        ]),
+      ];
+    } else {
+      title = `Página Não Encontrada (404) | ${SITE_NAME}`;
+      description =
+        'A página solicitada não existe ou foi movida. Volte para o catálogo principal do MyAPK4U.';
+      noIndex = true;
     }
   }
 
-  const canonicalUrl = `${cleanOrigin}${pathname}`;
+  const canonicalUrl = `${cleanOrigin}${canonicalPath}`;
   const ogImageUrl = `${cleanOrigin}/src/assets/images/portal_og_banner_1795368253354.jpg`;
   const robotsValue = noIndex ? 'noindex, follow' : 'index, follow';
-
-  const esHref = primaryLang === 'es' ? canonicalUrl : `${canonicalUrl}?lang=es`;
-  const ptHref = primaryLang === 'pt-BR' ? canonicalUrl : `${canonicalUrl}?lang=pt-BR`;
 
   const lines: string[] = [
     `<title>${escapeHtmlAttr(title)}</title>`,
     `<meta name="description" content="${escapeHtmlAttr(description)}" />`,
     `<meta name="robots" content="${robotsValue}" />`,
-    `<meta http-equiv="content-language" content="${lang}" />`,
+    `<meta http-equiv="content-language" content="pt-BR" />`,
     `<link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}" />`,
-    `<link rel="alternate" hreflang="pt-BR" href="${escapeHtmlAttr(ptHref)}" />`,
-    `<link rel="alternate" hreflang="es" href="${escapeHtmlAttr(esHref)}" />`,
-    `<link rel="alternate" hreflang="en" href="${escapeHtmlAttr(`${canonicalUrl}?lang=en`)}" />`,
-    `<link rel="alternate" hreflang="x-default" href="${escapeHtmlAttr(canonicalUrl)}" />`,
     `<meta property="og:title" content="${escapeHtmlAttr(title)}" />`,
     `<meta property="og:description" content="${escapeHtmlAttr(description)}" />`,
     `<meta property="og:type" content="${ogType}" />`,
     `<meta property="og:url" content="${escapeHtmlAttr(canonicalUrl)}" />`,
     `<meta property="og:site_name" content="${SITE_NAME}" />`,
-    `<meta property="og:locale" content="${OG_LOCALE_MAP[lang]}" />`,
+    `<meta property="og:locale" content="pt_BR" />`,
     `<meta property="og:image" content="${escapeHtmlAttr(ogImageUrl)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtmlAttr(title)}" />`,

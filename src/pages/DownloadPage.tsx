@@ -7,15 +7,16 @@ import {
   Clock,
   Copy,
   Download,
+  FileCheck2,
   HardDrive,
   Server,
-  ShieldCheck,
 } from 'lucide-react';
-import { getAppBySlug } from '../data/apps.ts';
+import { getAppBySlug, getCategoryById } from '../data/apps.ts';
 import { useAppContext } from '../context/AppContext.tsx';
 import type { Language } from '../types/app.ts';
-import { useSEO } from '../utils/seo.ts';
+import { buildBreadcrumbSchema, SITE_URL, useSEO } from '../utils/seo.ts';
 import { AppIcon } from '../components/AppIcon.tsx';
+import { NotFoundPage } from './NotFoundPage.tsx';
 
 const COUNTDOWN_SECONDS = 5;
 
@@ -60,31 +61,34 @@ export function DownloadPage() {
     return () => window.clearInterval(timer);
   }, [app, secondsLeft]);
 
+  const category = app ? getCategoryById(app.category) : undefined;
+
+  const seoJsonLd = useMemo(() => {
+    if (!app) return [];
+    const breadcrumbs = [
+      { name: t.appDetail.breadcrumbHome, url: `${SITE_URL}/` },
+      ...(category
+        ? [{ name: category.label[lang], url: `${SITE_URL}/categoria/${category.slug}/` }]
+        : []),
+      { name: app.name, url: `${SITE_URL}/app/${app.slug}` },
+      { name: t.downloadPage.breadcrumbDownload, url: `${SITE_URL}/download/${app.slug}` },
+    ];
+    return [buildBreadcrumbSchema(breadcrumbs)];
+  }, [app, category, lang, t.appDetail.breadcrumbHome, t.downloadPage.breadcrumbDownload]);
+
   useSEO({
     title: app
       ? `${t.downloadPage.breadcrumbDownload} ${app.name} v${resolvedRelease?.version} | MyAPK4U`
       : `${t.appDetail.notFoundTitle} | MyAPK4U`,
     description: app ? app.summary[lang] : t.appDetail.notFoundDesc,
     path: app ? `/download/${app.slug}` : `/download/${slug || ''}`,
-    lang,
-    noIndex: true, // Best SEO practice: keep download timer pages noindex, follow to concentrate link equity on /app/[slug]
+    lang: 'pt-BR',
+    jsonLd: seoJsonLd,
+    noIndex: true, // Keep download countdown pages noindex, follow to concentrate crawl equity on /app/[slug]
   });
 
   if (!app || !resolvedRelease) {
-    return (
-      <main className="max-w-3xl mx-auto px-4 sm:px-6 py-20 text-center">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-          {t.appDetail.notFoundTitle}
-        </h1>
-        <p className="mt-2 text-slate-600 dark:text-slate-400">{t.appDetail.notFoundDesc}</p>
-        <Link
-          to="/"
-          className="mt-6 inline-flex items-center px-5 py-2.5 rounded-lg bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 transition-colors"
-        >
-          {t.appDetail.backHome}
-        </Link>
-      </main>
-    );
+    return <NotFoundPage />;
   }
 
   const progressRatio = (COUNTDOWN_SECONDS - secondsLeft) / COUNTDOWN_SECONDS;
@@ -115,7 +119,7 @@ export function DownloadPage() {
 
     // Fallback manifest package when deployed purely as static export
     const manifest = [
-      `MyAPK4U (myapk4u.com) Verified Download Manifest`,
+      `MyAPK4U (myapk4u.com) APK Package Manifest`,
       `Application: ${app.name}`,
       `Package: ${app.packageName}`,
       `Version: ${resolvedRelease.version}`,
@@ -164,6 +168,21 @@ export function DownloadPage() {
           <li aria-hidden="true">
             <ChevronRight className="w-3.5 h-3.5" />
           </li>
+          {category && (
+            <>
+              <li>
+                <Link
+                  to={`/categoria/${category.slug}/`}
+                  className="hover:text-emerald-600 dark:hover:text-emerald-400"
+                >
+                  {category.label[lang]}
+                </Link>
+              </li>
+              <li aria-hidden="true">
+                <ChevronRight className="w-3.5 h-3.5" />
+              </li>
+            </>
+          )}
           <li>
             <Link
               to={`/app/${app.slug}`}
@@ -225,7 +244,7 @@ export function DownloadPage() {
               <div className="flex items-center justify-between gap-4 mb-3">
                 <span className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   {isReady ? (
-                    <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <FileCheck2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                   ) : (
                     <Clock className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                   )}
@@ -411,11 +430,11 @@ export function DownloadPage() {
             </div>
           </div>
 
-          {/* Security Trust Box */}
+          {/* Package Technical Info Box */}
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-3">
             <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-sm">
-              <ShieldCheck className="w-5 h-5 shrink-0" aria-hidden="true" />
-              <span>{t.appDetail.verifiedSafe}</span>
+              <FileCheck2 className="w-5 h-5 shrink-0" aria-hidden="true" />
+              <span>{t.downloadPage.checksumTitle}</span>
             </div>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
               {t.downloadPage.securityNote}
