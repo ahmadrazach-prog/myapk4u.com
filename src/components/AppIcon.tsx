@@ -131,6 +131,107 @@ export function AppIcon({ app, size = 'md', className = '' }: AppIconProps) {
             <path d="M34 40L24 49L34 58" />
           </g>
         )}
+
+        {glyph === 'nova' && (
+          <g>
+            <path
+              d="M22 57V23L52 57V23"
+              stroke={accent}
+              strokeWidth="5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path d="M56 33L66 40L56 47V33Z" fill={accent} />
+          </g>
+        )}
+
+        {glyph === 'jellyfin' && (
+          <g>
+            <path
+              d="M40 16C31 16 18 45 22 55C26 64 54 64 58 55C62 45 49 16 40 16Z"
+              stroke={accent}
+              strokeWidth="4.2"
+              fill="white"
+              fillOpacity="0.12"
+            />
+            <path
+              d="M40 31C35.5 31 30 45 32 50C34 54.5 46 54.5 48 50C50 45 44.5 31 40 31Z"
+              fill={accent}
+            />
+          </g>
+        )}
+
+        {glyph === 'tvbro' && (
+          <g>
+            <circle cx="40" cy="39" r="19" stroke={accent} strokeWidth="4" />
+            <ellipse cx="40" cy="39" rx="9" ry="19" stroke={accent} strokeWidth="3.2" />
+            <path d="M22 39H58" stroke={accent} strokeWidth="3.2" />
+            <path d="M29 63H51" stroke={accent} strokeWidth="4" strokeLinecap="round" />
+          </g>
+        )}
+
+        {glyph === 'localsend' && (
+          <g>
+            <circle cx="40" cy="40" r="6" fill={accent} />
+            <circle cx="40" cy="40" r="14" stroke={accent} strokeWidth="3.6" strokeDasharray="6 5" />
+            <circle cx="40" cy="40" r="22" stroke={accent} strokeWidth="3.2" strokeOpacity="0.7" />
+            <path d="M52 24L60 20L56 29" stroke={accent} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+        )}
+
+        {glyph === 'retroarch' && (
+          <g>
+            <path
+              d="M23 32H57L62 49H50L53 56H44L41 49H39L36 56H27L30 49H18L23 32Z"
+              fill={accent}
+              fillOpacity="0.92"
+            />
+            <path d="M29 24L33 32M51 24L47 32" stroke={accent} strokeWidth="4" strokeLinecap="round" />
+            <rect x="30" y="38" width="5" height="5" rx="1" fill="#0F172A" />
+            <rect x="45" y="38" width="5" height="5" rx="1" fill="#0F172A" />
+          </g>
+        )}
+
+        {glyph === 'obtainium' && (
+          <g>
+            <path
+              d="M40 16L60 27.5V52.5L40 64L20 52.5V27.5L40 16Z"
+              stroke={accent}
+              strokeWidth="4.2"
+              fill="white"
+              fillOpacity="0.1"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M40 28V49M31 41L40 50L49 41"
+              stroke={accent}
+              strokeWidth="4.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </g>
+        )}
+
+        {glyph === 'tubi' && (
+          <g>
+            <path
+              d="M23 27H57M40 27V56"
+              stroke={accent}
+              strokeWidth="6.5"
+              strokeLinecap="round"
+            />
+            <circle cx="57" cy="52" r="5" fill={accent} />
+          </g>
+        )}
+
+        {glyph === 'plex' && (
+          <g>
+            <path
+              d="M28 20H43L56 40L43 60H28L41 40L28 20Z"
+              fill={accent}
+            />
+          </g>
+        )}
       </svg>
     </div>
   );

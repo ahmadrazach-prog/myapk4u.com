@@ -7,6 +7,7 @@ import {
   Clock,
   Copy,
   Download,
+  ExternalLink,
   FileCheck2,
   HardDrive,
   Server,
@@ -445,6 +446,32 @@ export function DownloadPage() {
               <div>Min OS: {app.minAndroid}</div>
             </div>
           </div>
+
+          {app.officialLinks && app.officialLinks.length > 0 && (
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-3">
+              <div className="font-bold text-sm text-slate-900 dark:text-white">
+                Fontes Oficiais do Desenvolvedor
+              </div>
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Baixe diretamente dos repositórios ou lojas oficiais de {app.developer}:
+              </p>
+              <ul className="space-y-2">
+                {app.officialLinks.map((source) => (
+                  <li key={source.url}>
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50/70 dark:bg-slate-950 dark:hover:bg-emerald-950/40 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors"
+                    >
+                      <span className="truncate">{source.label}</span>
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-75" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </aside>
       </div>
     </main>

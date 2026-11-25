@@ -6,6 +6,7 @@ import {
   ChevronRight,
   Copy,
   Download,
+  ExternalLink,
   Flame,
   HardDrive,
   History,
@@ -643,6 +644,17 @@ adb install -r ${app.slug}-v${app.version}.apk`}
               <div className="mt-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-xs text-slate-800 dark:text-slate-200 break-all select-all">
                 {app.sha256}
               </div>
+              <div className="mt-3 p-3.5 rounded-xl bg-slate-50/70 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800/80 text-xs text-slate-600 dark:text-slate-400 space-y-1.5">
+                <div className="font-semibold text-slate-800 dark:text-slate-200">
+                  Como conferir o hash SHA-256 no computador antes de instalar:
+                </div>
+                <div className="font-mono text-[11px] text-slate-700 dark:text-slate-300 break-all">
+                  Linux / macOS: <span className="text-emerald-700 dark:text-emerald-400">sha256sum {app.slug}-v{app.version}.apk</span>
+                </div>
+                <div className="font-mono text-[11px] text-slate-700 dark:text-slate-300 break-all">
+                  Windows (CMD/PowerShell): <span className="text-emerald-700 dark:text-emerald-400">certutil -hashfile {app.slug}-v{app.version}.apk SHA256</span>
+                </div>
+              </div>
             </div>
           </section>
 
@@ -857,6 +869,36 @@ adb install -r ${app.slug}-v${app.version}.apk`}
               </Link>
             </div>
           </div>
+
+          {app.officialLinks && app.officialLinks.length > 0 && (
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+              <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/80">
+                <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                  Fontes Oficiais e Repositórios
+                </h2>
+              </div>
+              <div className="p-5 space-y-2.5">
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Obtenha o {app.name} diretamente nos canais oficiais mantidos por {app.developer}. O MyAPK4U não hospeda binários proprietários com direitos autorais.
+                </p>
+                <ul className="space-y-2 pt-1">
+                  {app.officialLinks.map((source) => (
+                    <li key={source.url}>
+                      <a
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50/70 dark:bg-slate-950 dark:hover:bg-emerald-950/40 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors"
+                      >
+                        <span className="truncate">{source.label}</span>
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-75" aria-hidden="true" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
         </aside>
       </div>
 

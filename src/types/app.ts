@@ -41,6 +41,12 @@ export interface MirrorServer {
   speedLabel: LocalizedText;
 }
 
+export interface OfficialSourceLink {
+  label: string;
+  url: string;
+  kind: 'github' | 'fdroid' | 'play' | 'amazon' | 'website';
+}
+
 export type AppGlyph =
   | 'downloader'
   | 'vlc'
@@ -49,7 +55,15 @@ export type AppGlyph =
   | 'newpipe'
   | 'smarttube'
   | 'plutotv'
-  | 'sendfiles';
+  | 'sendfiles'
+  | 'nova'
+  | 'jellyfin'
+  | 'tvbro'
+  | 'localsend'
+  | 'retroarch'
+  | 'obtainium'
+  | 'tubi'
+  | 'plex';
 
 export interface AppEntry {
   slug: string;
@@ -77,6 +91,7 @@ export interface AppEntry {
   downloaderCode: string;
   shortUrl: string;
   sha256: string;
+  officialLinks?: OfficialSourceLink[];
   iconStyle: {
     bgFrom: string;
     bgTo: string;
