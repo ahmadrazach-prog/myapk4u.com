@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
+  ArrowRight,
+  BookOpen,
   Check,
   ChevronDown,
   ChevronRight,
+  Clock,
   Copy,
   Download,
   ExternalLink,
@@ -17,6 +20,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { APPS, getAppBySlug, getCategoryById } from '../data/apps.ts';
+import { getComplementaryCategoryApps, getGuidesForApp } from '../data/guides.ts';
 import { useAppContext } from '../context/AppContext.tsx';
 import { formatIsoDate, getCurrentMonthYear } from '../data/translations.ts';
 import {
@@ -902,40 +906,93 @@ adb install -r ${app.slug}-v${app.version}.apk`}
         </aside>
       </div>
 
-      {/* Related Apps Internal Linking */}
-      <section className="mt-14 pt-10 border-t border-slate-200 dark:border-slate-800/80">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-5">
-          {t.appDetail.relatedTitle}
-        </h2>
-        <div
-          className={
-            isSpanishApp
-              ? 'grid grid-cols-1 sm:grid-cols-2 gap-4'
-              : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'
-          }
-        >
-          {relatedApps.map((rel) => (
-            <Link
-              key={rel.slug}
-              to={`/app/${rel.slug}`}
-              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 rounded-xl p-4 sm:p-5 flex items-center gap-4 transition-colors"
+      {/* Guias Relacionados & Alternativas (Contextual Internal Linking) */}
+      <section
+        aria-labelledby="related-guides-alternatives-heading"
+        className="mt-14 pt-10 border-t border-slate-200 dark:border-slate-800/80 space-y-8"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2
+              id="related-guides-alternatives-heading"
+              className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white"
             >
-              <AppIcon app={rel} size="sm" />
-              <div className="min-w-0 flex-1">
-                <div className="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">
-                  {rel.name}
+              Guias Relacionados &amp; Alternativas
+            </h2>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              Tutoriais recomendados para instalar ou otimizar o {app.name} e aplicativos
+              complementares da mesma categoria.
+            </p>
+          </div>
+          <Link
+            to="/guias/"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline whitespace-nowrap shrink-0"
+          >
+            <BookOpen className="w-4 h-4" aria-hidden="true" />
+            <span>Todos os guias técnicos</span>
+          </Link>
+        </div>
+
+        {/* 2 Relevant Technical Guides */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {getGuidesForApp(app, 2).map((relGuide) => (
+            <Link
+              key={relGuide.slug}
+              to={`/guias/${relGuide.slug}`}
+              className="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 rounded-xl p-5 flex flex-col justify-between transition-colors"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                    Guia · {relGuide.categoryLabel}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400 font-mono tabular-nums">
+                    <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{relGuide.readingTimeMinutes} min</span>
+                  </span>
                 </div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums mt-0.5">
-                  v{rel.version} · {rel.size} · Código {rel.downloaderCode}
-                </div>
-                {isSpanishApp && (
-                  <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400 line-clamp-2">
-                    {rel.summary.es}
-                  </p>
-                )}
+                <h3 className="mt-2 font-bold text-base text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-snug transition-colors">
+                  {relGuide.title}
+                </h3>
+                <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                  {relGuide.summary}
+                </p>
+              </div>
+              <div className="mt-3.5 inline-flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                <span>Ler tutorial passo a passo</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </div>
             </Link>
           ))}
+        </div>
+
+        {/* 3 Complementary Apps in the Same Category */}
+        <div>
+          <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3.5">
+            Aplicativos Complementares em {category?.label[lang] || 'MyAPK4U'}
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {getComplementaryCategoryApps(app, 3).map((rel) => (
+              <Link
+                key={rel.slug}
+                to={`/app/${rel.slug}`}
+                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 rounded-xl p-4 sm:p-5 flex items-center gap-4 transition-colors"
+              >
+                <AppIcon app={rel} size="sm" />
+                <div className="min-w-0 flex-1">
+                  <div className="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">
+                    {rel.name}
+                  </div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums mt-0.5">
+                    v{rel.version} · {rel.size} · Código {rel.downloaderCode}
+                  </div>
+                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 line-clamp-1">
+                    {rel.summary[lang]}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
     </main>

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { CheckCircle2, Cpu, Download, Hash, Tv, X } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, Clock, Cpu, Download, Hash, Tv, X } from 'lucide-react';
 import { APPS, CATEGORIES, getCategoryById } from '../data/apps.ts';
+import { GUIDES } from '../data/guides.ts';
 import { useAppContext } from '../context/AppContext.tsx';
 import type { CategoryId, DeviceType } from '../types/app.ts';
 import { formatIsoDate } from '../data/translations.ts';
@@ -402,6 +403,81 @@ export function HomePage() {
               </button>
             </div>
           )}
+        </div>
+      </section>
+
+      {/* Guias de Instalação & Solução de Problemas */}
+      <section
+        id="guias-instalacao"
+        aria-labelledby="home-guides-heading"
+        className="py-14 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800/80"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 tracking-wide">
+                Tutoriais Passo a Passo · Android &amp; TV Box
+              </p>
+              <h2
+                id="home-guides-heading"
+                className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white"
+              >
+                Guias de Instalação &amp; Solução de Problemas
+              </h2>
+              <p className="mt-1.5 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl">
+                Tutoriais técnicos em português para configurar Fire TV Stick, TV Box sem Play
+                Store, conferir SHA-256 e resolver erros comuns de pacotes APK.
+              </p>
+            </div>
+            <Link
+              to="/guias/"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-emerald-50 dark:bg-slate-900 dark:hover:bg-emerald-950/60 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors whitespace-nowrap shrink-0"
+            >
+              <BookOpen className="w-4 h-4" aria-hidden="true" />
+              <span>Ver central de guias</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {GUIDES.map((guide) => (
+              <article
+                key={guide.slug}
+                className="group bg-slate-50/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 rounded-2xl p-5 flex flex-col justify-between transition-colors"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                      {guide.categoryLabel}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400 font-mono tabular-nums">
+                      <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{guide.readingTimeMinutes} min</span>
+                    </span>
+                  </div>
+                  <h3 className="mt-2.5 text-base font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-snug transition-colors">
+                    <Link to={`/guias/${guide.slug}`}>{guide.title}</Link>
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">
+                    {guide.summary}
+                  </p>
+                </div>
+
+                <div className="mt-4 pt-3.5 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between text-xs">
+                  <span className="text-slate-500 dark:text-slate-400">
+                    {guide.steps.length} passos · {guide.faqs.length} FAQs
+                  </span>
+                  <Link
+                    to={`/guias/${guide.slug}`}
+                    className="inline-flex items-center gap-1 font-bold text-emerald-700 dark:text-emerald-400 hover:underline"
+                  >
+                    <span>Ler guia</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

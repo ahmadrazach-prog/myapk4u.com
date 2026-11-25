@@ -6,6 +6,8 @@ import { HomePage } from './pages/HomePage.tsx';
 import { CategoryPage } from './pages/CategoryPage.tsx';
 import { AppDetailPage } from './pages/AppDetailPage.tsx';
 import { DownloadPage } from './pages/DownloadPage.tsx';
+import { GuidesHubPage } from './pages/GuidesHubPage.tsx';
+import { GuideDetailPage } from './pages/GuideDetailPage.tsx';
 import { TrustPage } from './pages/TrustPage.tsx';
 import { NotFoundPage } from './pages/NotFoundPage.tsx';
 import type { Language } from './types/app.ts';
@@ -24,6 +26,9 @@ export function AppShell({ initialLang = 'pt-BR' }: { initialLang?: Language }) 
             <Route path="/" element={<HomePage />} />
             <Route path="/categoria/:slug" element={<CategoryPage />} />
             <Route path="/categoria/:slug/" element={<CategoryPage />} />
+            <Route path="/guias" element={<GuidesHubPage />} />
+            <Route path="/guias/" element={<GuidesHubPage />} />
+            <Route path="/guias/:slug" element={<GuideDetailPage />} />
             <Route path="/app/:slug" element={<AppDetailPage />} />
             <Route path="/download/:slug" element={<DownloadPage />} />
             <Route path="/sobre" element={<TrustPage slug="sobre" />} />

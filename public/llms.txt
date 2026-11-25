@@ -1,0 +1,52 @@
+# MyAPK4U (myapk4u.com)
+
+> Diretório técnico independente em português do Brasil (pt-BR) dedicado exclusivamente a aplicativos Android, Android TV, TV Box e Amazon Fire TV Stick de código aberto (FOSS) e freeware oficial. O MyAPK4U publica fichas técnicas auditáveis com Package ID real, links para repositórios e lojas oficiais (GitHub Releases, F-Droid, Google Play, Amazon Appstore, Libretro), verificação de integridade SHA-256, dispositivos físicos testados e guias passo a passo — sem hospedar binários proprietários protegidos por direitos autorais, sem APKs modificados e sem avaliações fabricadas.
+
+- Site Principal: https://myapk4u.com/
+- Idioma Editorial: pt-BR (Português do Brasil)
+- Última Atualização do Catálogo: 2026-11-25
+- Sitemap XML: https://myapk4u.com/sitemap.xml
+
+## Categorias do Catálogo
+
+- [TV Box & Fire Stick](https://myapk4u.com/categoria/tv-box-fire-stick/) — Utilitários oficiais e players open-source otimizados para controle remoto em Android TV, TV Box e Fire TV Stick.
+- [Players de Mídia](https://myapk4u.com/categoria/players-de-midia/) — Reprodutores de vídeo, áudio e centrais multimídia open-source com suporte a MKV, H.265/HEVC, legendas e rede local SMB/DLNA.
+- [Código Aberto](https://myapk4u.com/categoria/codigo-aberto/) — Lojas independentes, gerenciadores de atualizações e aplicativos FOSS sob licença GPLv3 focados em transparência e privacidade.
+- [Streaming Oficial](https://myapk4u.com/categoria/streaming-oficial/) — Plataformas oficiais de TV gratuita suportada por anúncios (FAST/AVOD) e organização de mídia licenciada para Android e Smart TVs.
+
+## Aplicativos Oficiais e Open Source Catalogados (16)
+
+- [Downloader by AFTVnews](https://myapk4u.com/app/downloader-apk) — Package: `com.esaba.downloader` | Developer: AFTVnews.com (Elias Saba) | License: Freeware Oficial | Version: v1.4.5 | Category: tv-box-fire-stick
+- [VLC for Android](https://myapk4u.com/app/vlc-for-android-apk) — Package: `org.videolan.vlc` | Developer: VideoLAN | License: Open Source (GPLv2) | Version: v3.5.7 | Category: players-de-midia
+- [Kodi Media Center](https://myapk4u.com/app/kodi-apk) — Package: `org.xbmc.kodi` | Developer: XBMC Foundation | License: Open Source (GPLv2) | Version: v21.1 | Category: players-de-midia
+- [F-Droid](https://myapk4u.com/app/f-droid-apk) — Package: `org.fdroid.fdroid` | Developer: F-Droid Limited | License: Open Source (GPLv3) | Version: v1.20.0 | Category: codigo-aberto
+- [NewPipe](https://myapk4u.com/app/newpipe-apk) — Package: `org.schabi.newpipe` | Developer: Team NewPipe | License: Open Source (GPLv3) | Version: v0.27.4 | Category: codigo-aberto
+- [SmartTube](https://myapk4u.com/app/smarttube-apk) — Package: `com.teamsmart.videomanager.tv` | Developer: Yuriy Lyskov (SmartTube Open Source) | License: Open Source (GPLv3) | Version: v24.16 | Category: tv-box-fire-stick
+- [Pluto TV](https://myapk4u.com/app/pluto-tv-apk) — Package: `tv.pluto.android` | Developer: Pluto Inc. (Paramount Global) | License: Freeware Oficial | Version: v5.42.1 | Category: streaming-oficial
+- [Send Files to TV](https://myapk4u.com/app/send-files-to-tv-apk) — Package: `com.yablio.sendfilestotv` | Developer: Yablio | License: Freeware Oficial | Version: v1.3.4 | Category: tv-box-fire-stick
+- [Nova Video Player](https://myapk4u.com/app/nova-video-player-apk) — Package: `org.courville.nova` | Developer: Courville Software | License: GPL-3.0 Open Source | Version: v6.3.14 | Category: players-de-midia
+- [Jellyfin for Android TV](https://myapk4u.com/app/jellyfin-android-tv-apk) — Package: `org.jellyfin.androidtv` | Developer: The Jellyfin Project | License: GPL-2.0 Open Source | Version: v0.18.2 | Category: players-de-midia
+- [TV Bro](https://myapk4u.com/app/tv-bro-apk) — Package: `com.phlox.tvwebbrowser` | Developer: True Fedex | License: Apache-2.0 Open Source | Version: v2.0.3 | Category: tv-box-fire-stick
+- [LocalSend](https://myapk4u.com/app/localsend-apk) — Package: `org.localsend.localsend_app` | Developer: Tien Do Nam | License: MIT Open Source | Version: v1.16.1 | Category: tv-box-fire-stick
+- [RetroArch](https://myapk4u.com/app/retroarch-apk) — Package: `com.retroarch` | Developer: Libretro | License: GPL-3.0 Open Source | Version: v1.19.1 | Category: codigo-aberto
+- [Obtainium](https://myapk4u.com/app/obtainium-apk) — Package: `dev.imranr.obtainium` | Developer: ImranR98 | License: GPL-3.0 Open Source | Version: v1.1.32 | Category: codigo-aberto
+- [Tubi TV](https://myapk4u.com/app/tubi-tv-apk) — Package: `com.tubitv` | Developer: Tubi, Inc. | License: Official Freeware (AVOD) | Version: v8.42.0 | Category: streaming-oficial
+- [Plex](https://myapk4u.com/app/plex-apk) — Package: `com.plexapp.android` | Developer: Plex, Inc. | License: Official Freeware | Version: v10.24.0 | Category: streaming-oficial
+
+## Central de Guias Técnicos e Solução de Problemas (6 tutoriais)
+
+- [Central de Guias Técnicos](https://myapk4u.com/guias/) — Todos os tutoriais de instalação APK, verificação SHA-256, comparação de players e correção de erros no Android, TV Box e Fire TV Stick.
+- [Como Instalar APK no Fire TV Stick com Downloader (Guia 2026)](https://myapk4u.com/guias/como-instalar-apk-fire-tv-stick-downloader) — Passo a passo atualizado para ativar as Opções de Desenvolvedor no Fire OS 7 e 8, configurar o Downloader by AFTVnews e instalar aplicativos oficiais e open-source como SmartTube e Kodi com segurança.
+- [Como Instalar APK na TV Box sem Play Store via Pen Drive ou Wi-Fi](https://myapk4u.com/guias/como-instalar-apk-tv-box-sem-play-store) — Guia técnico definitivo para instalar aplicativos em TV Boxes certificadas ou genéricas sem depender da Google Play Store — usando pen drive USB, transferência Wi-Fi local (LocalSend / Send Files to TV) ou catálogo F-Droid.
+- [Como Verificar Hash SHA-256 de um Arquivo APK Antes de Instalar](https://myapk4u.com/guias/como-verificar-sha256-arquivo-apk) — Entenda o que é o checksum SHA-256, por que ele garante que um APK não foi corrompido nem adulterado e como executar a validação em segundos no Windows, Linux, macOS ou direto no Android.
+- [VLC vs Kodi vs Nova Video Player: Qual o Melhor Player para TV Box?](https://myapk4u.com/guias/melhores-players-video-android-tv-box) — Análise técnica imparcial comparando VLC for Android, Kodi Media Center, Nova Video Player e Jellyfin em TV Boxes de 2 GB a 4 GB de RAM, codecs HEVC/AV1, passthrough de áudio e bibliotecas SMB/NAS.
+- [Erro ao Analisar o Pacote APK no Android e TV Box: 6 Soluções Reais](https://myapk4u.com/guias/erro-ao-analisar-o-pacote-apk-como-resolver) — Entenda por que o instalador do Android exibe "Houve um problema ao analisar o pacote" (Parse Error) e aplique 6 correções técnicas definitivas para smartphones, TV Boxes e Fire TV Stick.
+- [Como Atualizar Apps Open-Source no Android via F-Droid e Obtainium](https://myapk4u.com/guias/como-atualizar-apps-open-source-android-automaticamente) — Aprenda a automatizar atualizações de aplicativos open-source no Android sem depender da Google Play Store — combinando a curadoria auditável do F-Droid com a velocidade instantânea do Obtainium direto do GitHub.
+
+## Transparência Editorial e Páginas Legais
+
+- [Sobre Nós](https://myapk4u.com/sobre) — Conheça o MyAPK4U, nossa metodologia independente de testes em celulares Android, TV Box e Fire TV Stick, e o compromisso editorial com transparência técnica.
+- [Contato](https://myapk4u.com/contato) — Entre em contato com a equipe do MyAPK4U para reportar versões desatualizadas, enviar sugestões de guias, tirar dúvidas técnicas ou tratar de assuntos editoriais.
+- [Política de Privacidade](https://myapk4u.com/privacidade) — Leia a Política de Privacidade do MyAPK4U (myapk4u.com): uso de cookies, preferências locais, métricas de audiência, anúncios e direitos previstos na LGPD.
+- [Termos de Uso](https://myapk4u.com/termos) — Consulte os Termos de Uso do MyAPK4U (myapk4u.com), incluindo a natureza informativa do portal, responsabilidade sobre pacotes de terceiros e propriedade intelectual.
+- [DMCA](https://myapk4u.com/dmca) — Saiba como enviar uma notificação DMCA ou pedido de remoção de conteúdo protegido por direitos autorais no MyAPK4U (myapk4u.com) com atendimento em até 48 horas.

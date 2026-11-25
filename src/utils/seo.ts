@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import type { AppEntry, Language } from '../types/app.ts';
+import type { GuideEntry } from '../types/guide.ts';
 import { getAppBySlug, getCategoryById } from '../data/apps.ts';
+import { getGuideBySlug, GUIDES } from '../data/guides.ts';
 import { getTrustPageBySlug } from '../data/trustPages.ts';
 import { getCurrentMonthYear, TRANSLATIONS } from '../data/translations.ts';
 
@@ -9,6 +11,9 @@ export const SITE_DOMAIN = 'myapk4u.com';
 export const SITE_URL = 'https://myapk4u.com';
 export const SITE_LASTMOD = '2026-11-25';
 export const HOME_SEO_TITLE = 'MyAPK4U — Apps Android, TV Box e Guias de Instalação';
+export const GUIDES_HUB_TITLE = 'Guias Técnicos de APK, TV Box e Fire TV Stick | MyAPK4U';
+export const GUIDES_HUB_DESCRIPTION =
+  'Tutoriais práticos em português para instalar APKs no Fire TV Stick e TV Box sem Play Store, conferir hash SHA-256, resolver erro ao analisar pacote e atualizar apps open-source.';
 
 export interface SEOConfig {
   title: string;
@@ -60,6 +65,9 @@ export function normalizeCanonicalPath(rawPath: string): string {
   const pathOnly = (rawPath.split('?')[0] || '/').trim() || '/';
   if (pathOnly === '/') return '/';
   const withoutTrailing = pathOnly.replace(/\/+$/, '') || '/';
+  if (withoutTrailing === '/guias') {
+    return '/guias/';
+  }
   if (/^\/categoria\/[^/]+$/i.test(withoutTrailing)) {
     return `${withoutTrailing}/`;
   }
@@ -269,6 +277,74 @@ export function buildWebsiteSchema(
 }
 
 /**
+ * Builds Schema.org CollectionPage JSON-LD for the /guias/ tutorial hub.
+ */
+export function buildGuidesHubSchema(origin: string = SITE_URL): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: GUIDES_HUB_TITLE,
+    description: GUIDES_HUB_DESCRIPTION,
+    url: `${origin}/guias/`,
+    inLanguage: 'pt-BR',
+    dateModified: SITE_LASTMOD,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: GUIDES.map((guide, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: guide.title,
+        url: `${origin}/guias/${guide.slug}`,
+      })),
+    },
+  };
+}
+
+/**
+ * Builds Schema.org HowTo JSON-LD for technical tutorial pages (/guias/<slug>).
+ */
+export function buildHowToSchema(
+  guide: GuideEntry,
+  origin: string = SITE_URL
+): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: guide.title,
+    description: guide.metaDescription,
+    inLanguage: 'pt-BR',
+    totalTime: guide.totalTimeIso,
+    dateModified: SITE_LASTMOD,
+    url: `${origin}/guias/${guide.slug}`,
+    step: guide.steps.map((step, idx) => ({
+      '@type': 'HowToStep',
+      position: idx + 1,
+      name: step.name,
+      text: step.text,
+      url: `${origin}/guias/${guide.slug}#passo-a-passo`,
+    })),
+  };
+}
+
+/**
+ * Builds Schema.org FAQPage JSON-LD for technical tutorial pages (/guias/<slug>).
+ */
+export function buildGuideFAQSchema(guide: GuideEntry): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: guide.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  };
+}
+
+/**
  * Generates complete static/SSR <head> SEO HTML markup (title, meta description,
  * robots, self-referencing canonical, OpenGraph, Twitter, and JSON-LD scripts) for any route.
  * Zero hreflang tags are emitted; all pages use pt-BR HTML metadata conventions.
@@ -344,6 +420,37 @@ export function buildHeadMarkupForRoute(
     } else {
       title = `Página Não Encontrada (404) | ${SITE_NAME}`;
       description = t.appDetail.notFoundDesc;
+      noIndex = true;
+    }
+  } else if (pathNoTrailing === '/guias') {
+    title = GUIDES_HUB_TITLE;
+    description = GUIDES_HUB_DESCRIPTION;
+    schemas = [
+      buildGuidesHubSchema(cleanOrigin),
+      buildBreadcrumbSchema([
+        { name: 'Início', url: `${cleanOrigin}/` },
+        { name: 'Guias Técnicos', url: `${cleanOrigin}/guias/` },
+      ]),
+    ];
+  } else if (pathNoTrailing.startsWith('/guias/')) {
+    const guideSlug = decodeURIComponent(pathNoTrailing.slice('/guias/'.length));
+    const guide = getGuideBySlug(guideSlug);
+    if (guide) {
+      title = guide.seoTitle;
+      description = guide.metaDescription;
+      ogType = 'article';
+      schemas = [
+        buildHowToSchema(guide, cleanOrigin),
+        buildGuideFAQSchema(guide),
+        buildBreadcrumbSchema([
+          { name: 'Início', url: `${cleanOrigin}/` },
+          { name: 'Guias Técnicos', url: `${cleanOrigin}/guias/` },
+          { name: guide.shortTitle, url: `${cleanOrigin}/guias/${guide.slug}` },
+        ]),
+      ];
+    } else {
+      title = `Página Não Encontrada (404) | ${SITE_NAME}`;
+      description = 'O guia técnico solicitado não foi encontrado no MyAPK4U.';
       noIndex = true;
     }
   } else if (pathNoTrailing.startsWith('/download/')) {

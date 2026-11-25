@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { APPS, CATEGORIES, getAppBySlug, getCategoryById } from './src/data/apps.ts';
+import { GUIDES, getGuideBySlug } from './src/data/guides.ts';
 import { TRUST_PAGE_LIST, getTrustPageBySlug } from './src/data/trustPages.ts';
 import { SITE_LASTMOD, SITE_URL } from './src/utils/seo.ts';
 import type { Language } from './src/types/app.ts';
@@ -58,6 +59,11 @@ function isKnownHtmlRoute(rawPath: string): boolean {
     const slug = decodeURIComponent(clean.slice('/app/'.length));
     return Boolean(getAppBySlug(slug));
   }
+  if (clean === '/guias') return true;
+  if (clean.startsWith('/guias/')) {
+    const slug = decodeURIComponent(clean.slice('/guias/'.length));
+    return Boolean(getGuideBySlug(slug));
+  }
   if (clean.startsWith('/download/')) {
     const slug = decodeURIComponent(clean.slice('/download/'.length));
     return Boolean(getAppBySlug(slug));
@@ -99,6 +105,10 @@ async function createServer() {
       ...APPS.map((entry) =>
         buildUrlEntry(`${baseUrl}/app/${encodeURIComponent(entry.slug)}`, 'weekly', '0.9')
       ),
+      buildUrlEntry(`${baseUrl}/guias/`, 'weekly', '0.85'),
+      ...GUIDES.map((guide) =>
+        buildUrlEntry(`${baseUrl}/guias/${encodeURIComponent(guide.slug)}`, 'monthly', '0.85')
+      ),
       ...TRUST_PAGE_LIST.map((page) =>
         buildUrlEntry(`${baseUrl}${page.path}`, 'monthly', '0.5')
       ),
@@ -114,6 +124,18 @@ async function createServer() {
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=3600');
     res.send(xml);
+  });
+
+  // Serve /llms.txt for AI search engines and crawler discovery
+  app.get('/llms.txt', (_req, res) => {
+    const llmsPath = path.resolve(__dirname, isProd ? 'dist/llms.txt' : 'public/llms.txt');
+    if (fs.existsSync(llmsPath)) {
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.sendFile(llmsPath);
+      return;
+    }
+    res.status(404).type('text/plain').send('llms.txt not generated yet.');
   });
 
   // APK package metadata download route
@@ -157,6 +179,16 @@ async function createServer() {
 
   // Redirect legacy /categoria/<slug> without trailing slash -> /categoria/<slug>/
   app.get('/categoria/:slug', (req, res, next) => {
+    if (!req.path.endsWith('/')) {
+      const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+      res.redirect(301, `${req.path}/${qs}`);
+      return;
+    }
+    next();
+  });
+
+  // Redirect /guias without trailing slash -> /guias/
+  app.get('/guias', (req, res, next) => {
     if (!req.path.endsWith('/')) {
       const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
       res.redirect(301, `${req.path}/${qs}`);

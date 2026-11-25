@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /download/
 
-Sitemap: /sitemap.xml
+Sitemap: https://myapk4u.com/sitemap.xml

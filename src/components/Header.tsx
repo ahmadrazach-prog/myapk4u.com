@@ -103,6 +103,13 @@ export function Header() {
             </div>
 
             <Link
+              to="/guias/"
+              className="text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors whitespace-nowrap shrink-0 py-2"
+            >
+              Guias
+            </Link>
+
+            <Link
               to="/#codigos-downloader"
               onClick={() => scrollToSection('codigos-downloader')}
               className="text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors whitespace-nowrap shrink-0 py-2"
@@ -209,7 +216,14 @@ export function Header() {
               </Link>
             ))}
           </div>
-          <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
+          <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1">
+            <Link
+              to="/guias/"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors"
+            >
+              Guias Técnicos
+            </Link>
             <Link
               to="/#codigos-downloader"
               onClick={() => scrollToSection('codigos-downloader')}
