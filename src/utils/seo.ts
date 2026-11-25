@@ -77,7 +77,7 @@ export function useSEO(config: SEOConfig) {
     const origin = SITE_URL;
     const canonicalPath = normalizeCanonicalPath(config.path);
     const canonicalUrl = `${origin}${canonicalPath}`;
-    const ogImageUrl = `${origin}/src/assets/images/portal_og_banner_1795368253354.jpg`;
+    const ogImageUrl = `${origin}/images/og-banner.jpg`;
 
     document.title = config.title;
     document.documentElement.lang = 'pt-BR';
@@ -388,7 +388,7 @@ export function buildHeadMarkupForRoute(
   }
 
   const canonicalUrl = `${cleanOrigin}${canonicalPath}`;
-  const ogImageUrl = `${cleanOrigin}/src/assets/images/portal_og_banner_1795368253354.jpg`;
+  const ogImageUrl = `${cleanOrigin}/images/og-banner.jpg`;
   const robotsValue = noIndex ? 'noindex, follow' : 'index, follow';
 
   const lines: string[] = [
@@ -397,6 +397,11 @@ export function buildHeadMarkupForRoute(
     `<meta name="robots" content="${robotsValue}" />`,
     `<meta http-equiv="content-language" content="pt-BR" />`,
     `<link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}" />`,
+    ...(pathNoTrailing === '/'
+      ? [
+          `<link rel="preload" as="image" href="/images/hero-tvbox.webp" type="image/webp" fetchpriority="high" />`,
+        ]
+      : []),
     `<meta property="og:title" content="${escapeHtmlAttr(title)}" />`,
     `<meta property="og:description" content="${escapeHtmlAttr(description)}" />`,
     `<meta property="og:type" content="${ogType}" />`,

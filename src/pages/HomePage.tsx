@@ -119,52 +119,75 @@ export function HomePage() {
     <main>
       {/* Hero Section */}
       <section className="relative bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
-          <div className="max-w-3xl mx-auto text-center">
-            <p className="text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 tracking-wide">
-              {t.hero.kicker}
-            </p>
-            <h1 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
-              {t.hero.title}
-            </h1>
-            <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto">
-              {t.hero.subtitle}
-            </p>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 lg:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-7 text-left">
+              <p className="text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 tracking-wide">
+                {t.hero.kicker}
+              </p>
+              <h1 className="mt-2.5 text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+                {t.hero.title}
+              </h1>
+              <p className="mt-3.5 text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+                {t.hero.subtitle}
+              </p>
 
-            {/* Real-Time Search Bar (Filters APK list live by name, description & features) */}
-            <div className="mt-8 max-w-2xl mx-auto text-left">
-              <SearchBar
-                variant="hero"
-                value={searchQuery}
-                onQueryChange={handleSearchChange}
-                onSubmitQuery={handleSubmitHeroSearch}
-              />
+              {/* Real-Time Search Bar (Filters APK list live by name, description & features) */}
+              <div className="mt-6 max-w-2xl">
+                <SearchBar
+                  variant="hero"
+                  value={searchQuery}
+                  onQueryChange={handleSearchChange}
+                  onSubmitQuery={handleSubmitHeroSearch}
+                />
+              </div>
+
+              {/* Trending Quick-Tags (Standard Crawl-Friendly <a> Links) */}
+              <div className="mt-4 flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+                <span className="text-slate-500 dark:text-slate-400 font-medium mr-1">
+                  {t.hero.trendingLabel}
+                </span>
+                {TRENDING_TAGS.map((tag) =>
+                  tag.type === 'app' ? (
+                    <Link
+                      key={tag.label}
+                      to={tag.target}
+                      className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 dark:bg-slate-900 dark:hover:bg-emerald-950/60 dark:text-slate-300 dark:hover:text-emerald-300 border border-slate-200 dark:border-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700 font-medium transition-colors whitespace-nowrap shrink-0"
+                    >
+                      {tag.label}
+                    </Link>
+                  ) : (
+                    <a
+                      key={tag.label}
+                      href={`#${tag.target}`}
+                      className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 dark:bg-slate-900 dark:hover:bg-emerald-950/60 dark:text-slate-300 dark:hover:text-emerald-300 border border-slate-200 dark:border-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700 font-medium transition-colors whitespace-nowrap shrink-0"
+                    >
+                      {tag.label}
+                    </a>
+                  )
+                )}
+              </div>
             </div>
 
-            {/* Trending Quick-Tags (Standard Crawl-Friendly <a> Links) */}
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm">
-              <span className="text-slate-500 dark:text-slate-400 font-medium mr-1">
-                {t.hero.trendingLabel}
-              </span>
-              {TRENDING_TAGS.map((tag) =>
-                tag.type === 'app' ? (
-                  <Link
-                    key={tag.label}
-                    to={tag.target}
-                    className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 dark:bg-slate-900 dark:hover:bg-emerald-950/60 dark:text-slate-300 dark:hover:text-emerald-300 border border-slate-200 dark:border-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700 font-medium transition-colors whitespace-nowrap shrink-0"
-                  >
-                    {tag.label}
-                  </Link>
-                ) : (
-                  <a
-                    key={tag.label}
-                    href={`#${tag.target}`}
-                    className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 dark:bg-slate-900 dark:hover:bg-emerald-950/60 dark:text-slate-300 dark:hover:text-emerald-300 border border-slate-200 dark:border-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700 font-medium transition-colors whitespace-nowrap shrink-0"
-                  >
-                    {tag.label}
-                  </a>
-                )
-              )}
+            {/* Above-the-Fold Hero Visual (Explicit dimensions + fetchPriority="high" for instant LCP & CLS = 0) */}
+            <div className="lg:col-span-5">
+              <div className="relative aspect-[800/446] w-full overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-900 shadow-sm">
+                <img
+                  src="/images/hero-tvbox.webp"
+                  alt="Interface Android TV e TV Box configurada com utilitários open-source e controle remoto"
+                  width={800}
+                  height={446}
+                  fetchPriority="high"
+                  loading="eager"
+                  decoding="async"
+                  className="w-full h-full object-cover block"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent pointer-events-none" />
+                <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-2 text-xs font-medium text-slate-100">
+                  <span>Android · TV Box · Amazon Fire TV Stick</span>
+                  <span className="font-mono text-emerald-300">Open Source &amp; Oficial</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>

@@ -168,14 +168,15 @@ export function DownloaderCodesTable() {
             <div className="relative aspect-video w-full bg-slate-900 overflow-hidden shrink-0">
               {!imgError ? (
                 <img
-                  src="/src/assets/images/tvbox_living_room_1795368254508.jpg"
+                  src="/images/tvbox-guide.webp"
                   alt="Configuração de Android TV Box e controle remoto para códigos Downloader"
                   referrerPolicy="no-referrer"
                   loading="lazy"
+                  decoding="async"
                   width={640}
                   height={360}
                   onError={() => setImgError(true)}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover block"
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 to-emerald-950 text-emerald-400 p-6">

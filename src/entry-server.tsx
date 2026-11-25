@@ -25,7 +25,9 @@ export function renderRoute(
     <StaticRouter location={url}>
       <AppShell initialLang={lang} />
     </StaticRouter>
-  );
+  )
+    .replace(/\bfetchPriority=/g, 'fetchpriority=')
+    .replace(/\breferrerPolicy=/g, 'referrerpolicy=');
 
   const headMarkup = buildHeadMarkupForRoute(url, baseUrl, lang);
 
