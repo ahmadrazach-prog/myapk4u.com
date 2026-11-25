@@ -7,9 +7,13 @@ import {
   Copy,
   Download,
   Flame,
+  HardDrive,
   History,
+  MonitorCheck,
   Smartphone,
+  Terminal,
   Tv,
+  UserCheck,
 } from 'lucide-react';
 import { APPS, getAppBySlug, getCategoryById } from '../data/apps.ts';
 import { useAppContext } from '../context/AppContext.tsx';
@@ -35,31 +39,31 @@ function getInstallSteps(app: AppEntry, device: DeviceTab, lang: Language): stri
     if (device === 'android') {
       return [
         `Toque no botão verde "Baixar APK Direto" acima para abrir a página de download e salvar o arquivo ${filename} (${app.size}).`,
-        'No seu celular Android, abra Configurações > Segurança (ou Privacidade) e habilite "Instalar apps desconhecidos" para o navegador utilizado (Chrome, Samsung Internet ou Firefox).',
-        `Abra o gerenciador de arquivos ou a pasta Downloads do celular e toque sobre o arquivo ${filename}.`,
-        `Confirme tocando em "Instalar" e aguarde alguns segundos até o ${app.shortName} aparecer na tela inicial.`,
+        'Confira a assinatura SHA-256 exibida abaixo antes de instalar para garantir a integridade do pacote.',
+        'No seu smartphone Android, acesse Configurações > Segurança (ou Privacidade) e ative "Instalar apps desconhecidos" para o navegador ou gerenciador de arquivos utilizado.',
+        `Abra a pasta Downloads, toque sobre ${filename} e confirme em "Instalar" para concluir a configuração do ${app.shortName} v${app.version}.`,
       ];
     }
     if (device === 'tvbox') {
       return [
-        'Na sua TV Box ou Android TV, abra a Google Play Store e instale gratuitamente o aplicativo "Downloader by AFTVnews".',
-        'Vá em Configurações > Preferências do Dispositivo > Segurança e Restrições > Fontes Desconhecidas e ative a permissão para o app Downloader.',
-        `Abra o Downloader, digite o código numérico ${app.downloaderCode} no campo central de URL e pressione "Go" no controle remoto.`,
-        `Aguarde o download concluir automaticamente, clique em "Instalar" e aproveite o ${app.shortName} v${app.version} otimizado para controle remoto.`,
+        `Método 1 (Código Downloader): na TV Box ou Android TV, instale o app gratuito "Downloader by AFTVnews", ative "Instalar apps desconhecidos" para ele em Configurações > Segurança e Restrições, digite o código ${app.downloaderCode} no campo URL e pressione "Go".`,
+        `Método 2 (Pen Drive USB ou Wi-Fi local): copie ${filename} para um pen drive FAT32 (ou envie do celular usando o app Send Files to TV) e abra o instalador pelo gerenciador de arquivos da TV Box.`,
+        `Método 3 (ADB via PC): ative a Depuração USB/Rede nas Opções do Desenvolvedor da TV Box, conecte via terminal com \`adb connect IP_DA_TV:5555\` e execute \`adb install ${filename}\`.`,
+        `Conclua a instalação e abra o ${app.shortName} v${app.version} diretamente na tela inicial da sua TV Box com suporte ao controle remoto.`,
       ];
     }
     return [
-      'No menu inicial do Amazon Fire TV Stick, vá em Pesquisar e instale o app gratuito "Downloader" na Amazon Appstore.',
-      'Acesse Configurações (ícone de engrenagem) > Meu Fire TV > Opções para desenvolvedores. (Se não aparecer, vá em "Informações" e clique 7 vezes no nome do Fire TV Stick).',
-      'Dentro de "Instalar aplicativos desconhecidos", mude o status do aplicativo Downloader para "ATIVADO".',
-      `Abra o Downloader, insira o código ${app.downloaderCode} (ou ${app.shortUrl}), clique em "Go" e confirme a instalação do ${app.shortName}.`,
+      'No Amazon Fire TV Stick, vá em Configurações > Meu Fire TV > Opções para desenvolvedores (se não aparecer, abra "Informações" e clique 7 vezes no nome do Fire TV Stick) e ative "Depuração ADB" e "Instalar aplicativos desconhecidos".',
+      `Método 1 (Código Downloader): instale o app gratuito "Downloader" na Amazon Appstore, ative a permissão de apps desconhecidos para ele, digite o código ${app.downloaderCode} (ou ${app.shortUrl}) e clique em "Go".`,
+      `Método 2 (ADB pelo computador): descubra o endereço IP em Configurações > Meu Fire TV > Informações > Rede, conecte-se com \`adb connect IP_DO_FIRESTICK:5555\` e envie o pacote com \`adb install ${filename}\`.`,
+      `Método 3 (Cabo USB OTG): com um adaptador OTG e pen drive FAT32, transfira ${filename} para o armazenamento interno e instale pelo gerenciador de arquivos.`,
     ];
   }
 
   if (lang === 'es') {
     if (device === 'android') {
       return [
-        `Pulsa el botón verde "Descargar APK" arriba para obtener el archivo ${filename} (${app.size}).`,
+        `Pulsa el botón verde "Descargar APK" arriba para obtener el archivo ${filename} (${app.size}) y comprueba el hash SHA-256.`,
         'En tu celular Android, entra a Ajustes > Seguridad y activa "Instalar apps desconocidas" para tu navegador.',
         `Abre la carpeta Descargas y toca el archivo ${filename}.`,
         `Pulsa "Instalar" y espera unos segundos para abrir ${app.shortName} v${app.version}.`,
@@ -67,42 +71,38 @@ function getInstallSteps(app: AppEntry, device: DeviceTab, lang: Language): stri
     }
     if (device === 'tvbox') {
       return [
-        'En tu TV Box o Android TV, instala gratis "Downloader by AFTVnews" desde Google Play Store.',
-        'Activa "Fuentes desconocidas" para Downloader en Ajustes > Seguridad y restricciones.',
-        `Abre Downloader, escribe el código ${app.downloaderCode} en el campo URL y selecciona "Go".`,
-        `Espera a que finalice la descarga y pulsa "Instalar" para usar ${app.shortName} con tu control remoto.`,
+        `Método 1 (Código Downloader): instala "Downloader by AFTVnews", habilita fuentes desconocidas en Ajustes, escribe el código ${app.downloaderCode} y selecciona "Go".`,
+        `Método 2 (USB / Wi-Fi local): copia ${filename} en una memoria USB FAT32 o envíalo con Send Files to TV e instálalo desde el gestor de archivos.`,
+        `Método 3 (ADB): activa la depuración ADB en tu TV Box y ejecuta \`adb connect IP:5555\` seguido de \`adb install ${filename}\`.`,
       ];
     }
     return [
-      'Desde la pantalla principal del Amazon Fire TV Stick, busca e instala la app gratuita "Downloader".',
-      'Ve a Configuración > Mi Fire TV > Opciones para desarrolladores (si no aparece, pulsa 7 veces en Acerca de > Fire TV Stick).',
-      'Entra a "Instalar apps desconocidas" y activa el permiso para Downloader.',
-      `Abre Downloader, ingresa el código ${app.downloaderCode} y confirma la instalación de ${app.shortName}.`,
+      'En Fire TV Stick entra en Configuración > Mi Fire TV > Opciones para desarrolladores y activa "Depuración ADB" e "Instalar apps desconocidas".',
+      `Método 1 (Downloader): ingresa el código ${app.downloaderCode} en la app Downloader y confirma la instalación de ${app.shortName}.`,
+      `Método 2 (ADB / USB OTG): conecta desde tu PC con \`adb connect IP:5555\` y ejecuta \`adb install ${filename}\`, o usa un adaptador USB OTG.`,
     ];
   }
 
   // English
   if (device === 'android') {
     return [
-      `Tap the green "Direct APK Download" button above to fetch the ${filename} (${app.size}) package.`,
+      `Tap the green "Direct APK Download" button above to save ${filename} (${app.size}) and verify its SHA-256 checksum.`,
       'On your Android phone, open Settings > Security & Privacy and enable "Install unknown apps" for your browser.',
       `Open your Downloads folder and tap ${filename}.`,
-      `Tap "Install" and wait a few seconds for ${app.shortName} v${app.version} to appear on your home screen.`,
+      `Tap "Install" and launch ${app.shortName} v${app.version} from your app drawer.`,
     ];
   }
   if (device === 'tvbox') {
     return [
-      'On your TV Box or Android TV, install the free "Downloader by AFTVnews" app from Google Play.',
-      'Open Settings > Device Preferences > Security & Restrictions and enable "Unknown Sources" for Downloader.',
-      `Launch Downloader, type numeric code ${app.downloaderCode} into the URL field, and select "Go".`,
-      `Once downloaded, press "Install" to launch ${app.shortName} with full D-pad remote support.`,
+      `Method 1 (Downloader Code): install "Downloader by AFTVnews", grant Install Unknown Apps in Settings, type code ${app.downloaderCode}, and select "Go".`,
+      `Method 2 (USB Drive / Local Wi-Fi): copy ${filename} onto a FAT32 USB drive (or send it via Send Files to TV) and open it with your TV Box file manager.`,
+      `Method 3 (ADB): enable ADB Debugging in Developer Options, connect with \`adb connect TV_IP:5555\`, and run \`adb install ${filename}\`.`,
     ];
   }
   return [
-    'On your Amazon Fire TV Stick home screen, search for and install "Downloader" from the Amazon Appstore.',
-    'Go to Settings > My Fire TV > Developer Options (if hidden, open About and click your Fire TV Stick name 7 times).',
-    'Select "Install unknown apps" and toggle Downloader to ON.',
-    `Open Downloader, enter code ${app.downloaderCode} (or ${app.shortUrl}), press "Go", and confirm installation of ${app.shortName}.`,
+    'On Amazon Fire TV Stick, open Settings > My Fire TV > Developer Options (click your device name 7 times under About if hidden) and enable ADB Debugging and Install Unknown Apps.',
+    `Method 1 (Downloader Code): open the free Downloader app, enter ${app.downloaderCode} (or ${app.shortUrl}), press "Go", and confirm installation.`,
+    `Method 2 (ADB / USB OTG): run \`adb connect FIRESTICK_IP:5555\` then \`adb install ${filename}\` from your PC, or sideload from a FAT32 drive using a USB OTG cable.`,
   ];
 }
 
@@ -118,12 +118,14 @@ export function AppDetailPage() {
 
   const [activeDeviceTab, setActiveDeviceTab] = useState<DeviceTab>('android');
   const [copiedCode, setCopiedCode] = useState(false);
+  const [copiedSha256, setCopiedSha256] = useState(false);
   const [versionsOpen, setVersionsOpen] = useState(false);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     setCopiedCode(false);
+    setCopiedSha256(false);
     setVersionsOpen(false);
     setOpenFaqIdx(0);
   }, [slug]);
@@ -190,6 +192,23 @@ export function AppDetailPage() {
     }
     setCopiedCode(true);
     window.setTimeout(() => setCopiedCode(false), 2400);
+  };
+
+  const handleCopySha256 = async () => {
+    try {
+      await navigator.clipboard.writeText(app.sha256);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = app.sha256;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    setCopiedSha256(true);
+    window.setTimeout(() => setCopiedSha256(false), 2400);
   };
 
   const isSpanishApp = (app.language || app.primaryLanguage) === 'es';
@@ -532,6 +551,99 @@ export function AppDetailPage() {
                 </li>
               ))}
             </ol>
+
+            {/* Quick ADB Command Reference for TV Box / Fire Stick */}
+            {(activeDeviceTab === 'tvbox' || activeDeviceTab === 'firestick') && (
+              <div className="mt-6 p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <div className="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-200">
+                  <Terminal className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
+                  <span>Referência Rápida via ADB (Windows, macOS ou Linux)</span>
+                </div>
+                <pre className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-300 overflow-x-auto leading-relaxed">
+{`adb connect 192.168.1.XX:5555
+adb install -r ${app.slug}-v${app.version}.apk`}
+                </pre>
+              </div>
+            )}
+          </section>
+
+          {/* Tested Devices & SHA-256 Integrity Verification Section */}
+          <section
+            aria-labelledby="tested-devices-heading"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6"
+          >
+            {/* Tested Devices Block */}
+            <div>
+              <div className="flex items-center gap-2.5">
+                <MonitorCheck
+                  className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0"
+                  aria-hidden="true"
+                />
+                <h2
+                  id="tested-devices-heading"
+                  className="text-xl font-bold text-slate-900 dark:text-white"
+                >
+                  Dispositivos Testados pela Equipe
+                </h2>
+              </div>
+              <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Verificamos a instalação, permissões e navegação do {app.name} v{app.version} nos
+                seguintes modelos físicos de smartphones Android, TV Box e Fire TV Stick:
+              </p>
+              <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {app.testedDevices.map((deviceName) => (
+                  <li
+                    key={deviceName}
+                    className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200"
+                  >
+                    <Check
+                      className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{deviceName}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Dedicated SHA-256 Checksum Section */}
+            <div className="pt-6 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <HardDrive
+                    className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                    Assinatura e Checksum SHA-256 ({app.packageName})
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopySha256}
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  {copiedSha256 ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <span>{t.downloadPage.copiedChecksum}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>{t.downloadPage.copyChecksum}</span>
+                    </>
+                  )}
+                </button>
+              </div>
+              <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Compare o hash criptográfico abaixo com o arquivo baixado ({app.slug}-v{app.version}.apk)
+                para confirmar que o pacote corresponde integralmente à compilação original do desenvolvedor.
+              </p>
+              <div className="mt-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-xs text-slate-800 dark:text-slate-200 break-all select-all">
+                {app.sha256}
+              </div>
+            </div>
           </section>
 
           {/* Versões Anteriores (Expandable Accordion) */}
@@ -660,6 +772,37 @@ export function AppDetailPage() {
                 );
               })}
             </div>
+          </section>
+
+          {/* Editorial Author Byline Block */}
+          <section
+            aria-label="Revisão Editorial"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
+            <div className="flex items-start gap-3.5">
+              <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <UserCheck className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <div>
+                <div className="text-sm font-bold text-slate-900 dark:text-white">
+                  Equipe Editorial MyAPK4U — Especialistas em Android &amp; TV Box
+                </div>
+                <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Ficha técnica revisada e testada em hardware Android, TV Box e Fire TV Stick em{' '}
+                  <time dateTime={app.dateModified || app.lastUpdated}>
+                    {formatIsoDate(app.dateModified || app.lastUpdated, 'pt-BR')}
+                  </time>
+                  .
+                </p>
+              </div>
+            </div>
+            <Link
+              to="/sobre"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline whitespace-nowrap shrink-0"
+            >
+              <span>Conheça nossa metodologia</span>
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
           </section>
         </div>
 

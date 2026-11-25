@@ -43,99 +43,92 @@ export function AppIcon({ app, size = 'md', className = '' }: AppIconProps) {
         <rect width="80" height="80" fill={`url(#${gradId})`} />
         <rect x="0" y="0" width="80" height="40" fill="white" fillOpacity="0.06" />
 
-        {glyph === 'spotify' && (
-          <g stroke={accent} strokeLinecap="round" strokeWidth="5.2" fill="none">
-            <path d="M21 31.5C33.5 27.2 48.5 28.4 59 34.8" />
-            <path d="M24.5 42.5C34.5 39.2 46.8 40.2 55.2 45.2" strokeWidth="4.6" />
-            <path d="M28 53C35.8 50.6 45.2 51.3 51.8 55.2" strokeWidth="4" />
+        {glyph === 'downloader' && (
+          <g stroke={accent} strokeLinecap="round" strokeLinejoin="round" strokeWidth="5.2">
+            <path d="M40 20V48" />
+            <path d="M27 37L40 50L53 37" />
+            <path d="M22 59H58" />
           </g>
         )}
 
-        {glyph === 'unitv' && (
-          <g>
-            <rect x="16" y="20" width="48" height="32" rx="7" stroke={accent} strokeWidth="4" />
-            <path d="M35 30.5L47 36L35 41.5V30.5Z" fill={accent} />
-            <path d="M29 59H51" stroke={accent} strokeWidth="4" strokeLinecap="round" />
-          </g>
-        )}
-
-        {glyph === 'youcine' && (
-          <g>
-            <rect x="15" y="21" width="50" height="38" rx="9" fill="white" fillOpacity="0.14" stroke={accent} strokeWidth="3.2" />
-            <path d="M34 31L50 40L34 49V31Z" fill={accent} />
-          </g>
-        )}
-
-        {glyph === 'tvexpress' && (
-          <g>
-            <path d="M19 26H43" stroke={accent} strokeWidth="5" strokeLinecap="round" />
-            <path d="M31 26V55" stroke={accent} strokeWidth="5" strokeLinecap="round" />
-            <path d="M47 26L59 54" stroke={accent} strokeWidth="4.5" strokeLinecap="round" />
-            <path d="M59 26L47 54" stroke={accent} strokeWidth="4.5" strokeLinecap="round" strokeOpacity="0.72" />
-          </g>
-        )}
-
-        {glyph === 'redplay' && (
-          <g>
-            <circle cx="40" cy="40" r="22" stroke={accent} strokeWidth="3.5" strokeOpacity="0.35" />
-            <path d="M34 28.5L53 40L34 51.5V28.5Z" fill={accent} />
-          </g>
-        )}
-
-        {glyph === 'mfc' && (
-          <g>
-            <rect x="17" y="22" width="46" height="36" rx="6" stroke={accent} strokeWidth="3.8" />
-            <path d="M26 22V58M54 22V58" stroke={accent} strokeWidth="3" strokeOpacity="0.6" />
-            <path d="M35 33L47 40L35 47V33Z" fill={accent} />
-          </g>
-        )}
-
-        {glyph === 'eppi' && (
+        {glyph === 'vlc' && (
           <g>
             <path
-              d="M24 25H56M24 40H48M24 55H56"
-              stroke={accent}
-              strokeWidth="5.2"
-              strokeLinecap="round"
+              d="M40 16L54 57H26L40 16Z"
+              fill={accent}
+              fillOpacity="0.95"
+              stroke="white"
+              strokeWidth="2.4"
+              strokeLinejoin="round"
             />
-            <circle cx="56" cy="40" r="4.5" fill={accent} />
+            <path d="M33.5 35H46.5" stroke="#1E293B" strokeWidth="4.4" strokeLinecap="round" />
+            <path d="M29.5 47H50.5" stroke="#1E293B" strokeWidth="4.4" strokeLinecap="round" />
+            <rect x="20" y="56" width="40" height="6" rx="3" fill="white" />
           </g>
         )}
 
-        {glyph === 'futemax' && (
+        {glyph === 'kodi' && (
           <g>
-            <circle cx="40" cy="40" r="21" stroke={accent} strokeWidth="3.8" />
-            <polygon points="40,28 49,35 45.5,46 34.5,46 31,35" fill={accent} />
-            <path
-              d="M40 19V28M59 35L49 35M53 56L45.5 46M27 56L34.5 46M21 35L31 35"
+            <rect
+              x="25"
+              y="25"
+              width="30"
+              height="30"
+              rx="6"
+              transform="rotate(45 40 40)"
               stroke={accent}
-              strokeWidth="2.8"
+              strokeWidth="4.4"
+              fill="white"
+              fillOpacity="0.12"
             />
-          </g>
-        )}
-
-        {glyph === 'magistv' && (
-          <g>
             <path
-              d="M19 55V25L40 43L61 25V55"
+              d="M35 31V49M35 40L46 31M39 38L47 49"
               stroke={accent}
-              strokeWidth="5.2"
+              strokeWidth="4.4"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            <circle cx="40" cy="24" r="4.2" fill={accent} />
           </g>
         )}
 
-        {glyph === 'xupertv' && (
+        {glyph === 'fdroid' && (
           <g>
-            <path
-              d="M23 23L57 57M57 23L23 57"
-              stroke={accent}
-              strokeWidth="5.6"
-              strokeLinecap="round"
-            />
-            <polygon points="36,33 48,40 36,47" fill="white" />
+            <rect x="20" y="29" width="40" height="30" rx="8" stroke={accent} strokeWidth="4" />
+            <path d="M29 21L34 29M51 21L46 29" stroke={accent} strokeWidth="4" strokeLinecap="round" />
+            <circle cx="33" cy="43" r="3.5" fill={accent} />
+            <circle cx="47" cy="43" r="3.5" fill={accent} />
+          </g>
+        )}
+
+        {glyph === 'newpipe' && (
+          <g>
+            <circle cx="40" cy="40" r="22" stroke={accent} strokeWidth="4" fill="white" fillOpacity="0.1" />
+            <path d="M34 29L53 40L34 51V29Z" fill={accent} />
+          </g>
+        )}
+
+        {glyph === 'smarttube' && (
+          <g>
+            <rect x="16" y="21" width="48" height="32" rx="7" stroke={accent} strokeWidth="4" />
+            <path d="M35 31L48 37L35 43V31Z" fill={accent} />
+            <path d="M28 60H52" stroke={accent} strokeWidth="4" strokeLinecap="round" />
+          </g>
+        )}
+
+        {glyph === 'plutotv' && (
+          <g>
+            <circle cx="40" cy="40" r="19" stroke={accent} strokeWidth="4.5" />
+            <circle cx="40" cy="40" r="8" fill={accent} />
+            <circle cx="57" cy="23" r="4" fill="white" />
+          </g>
+        )}
+
+        {glyph === 'sendfiles' && (
+          <g stroke={accent} strokeWidth="4.4" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M21 33H55" />
+            <path d="M46 24L56 33L46 42" />
+            <path d="M59 49H25" />
+            <path d="M34 40L24 49L34 58" />
           </g>
         )}
       </svg>

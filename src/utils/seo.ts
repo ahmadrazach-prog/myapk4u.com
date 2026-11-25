@@ -163,10 +163,10 @@ export function buildSoftwareAppSchema(
   origin: string = SITE_URL
 ): Record<string, unknown> {
   const categoryMap: Record<string, string> = {
-    'streaming-tv': 'MultimediaApplication',
-    'musica-audio': 'MusicApplication',
-    'tvbox-smarttv': 'MultimediaApplication',
-    ferramentas: 'UtilitiesApplication',
+    'tv-box-fire-stick': 'UtilitiesApplication',
+    'players-de-midia': 'MultimediaApplication',
+    'codigo-aberto': 'UtilitiesApplication',
+    'streaming-oficial': 'MultimediaApplication',
   };
 
   return {

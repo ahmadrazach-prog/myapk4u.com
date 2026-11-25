@@ -1,10 +1,10 @@
 export type Language = 'pt-BR' | 'es' | 'en';
 
 export type CategoryId =
-  | 'streaming-tv'
-  | 'musica-audio'
-  | 'tvbox-smarttv'
-  | 'ferramentas';
+  | 'tv-box-fire-stick'
+  | 'players-de-midia'
+  | 'codigo-aberto'
+  | 'streaming-oficial';
 
 export type DeviceType = 'Android' | 'TV Box' | 'Fire Stick' | 'Android TV';
 
@@ -41,6 +41,16 @@ export interface MirrorServer {
   speedLabel: LocalizedText;
 }
 
+export type AppGlyph =
+  | 'downloader'
+  | 'vlc'
+  | 'kodi'
+  | 'fdroid'
+  | 'newpipe'
+  | 'smarttube'
+  | 'plutotv'
+  | 'sendfiles';
+
 export interface AppEntry {
   slug: string;
   name: string;
@@ -63,6 +73,7 @@ export interface AppEntry {
   lastUpdated: string; // ISO YYYY-MM-DD
   license: LocalizedText;
   devices: DeviceType[];
+  testedDevices: string[];
   downloaderCode: string;
   shortUrl: string;
   sha256: string;
@@ -70,17 +81,7 @@ export interface AppEntry {
     bgFrom: string;
     bgTo: string;
     accent: string;
-    glyph:
-      | 'spotify'
-      | 'unitv'
-      | 'youcine'
-      | 'tvexpress'
-      | 'redplay'
-      | 'mfc'
-      | 'eppi'
-      | 'futemax'
-      | 'magistv'
-      | 'xupertv';
+    glyph: AppGlyph;
   };
   summary: LocalizedText;
   description: LocalizedText;

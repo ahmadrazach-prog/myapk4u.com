@@ -1,1932 +1,1614 @@
 import type { AppEntry, CategoryInfo, MirrorServer } from '../types/app.ts';
 
-/**
- * Shared mirror definitions reused across apps for consistent server selection.
- */
+export const CATEGORIES: CategoryInfo[] = [
+  {
+    id: 'tv-box-fire-stick',
+    slug: 'tv-box-fire-stick',
+    label: {
+      'pt-BR': 'TV Box & Fire Stick',
+      es: 'TV Box y Fire Stick',
+      en: 'TV Box & Fire Stick',
+    },
+    description: {
+      'pt-BR': 'Utilitários oficiais e players open-source otimizados para controle remoto em Android TV, TV Box e Fire TV Stick.',
+      es: 'Utilidades oficiales y reproductores de código abierto optimizados para control remoto en Android TV, TV Box y Fire TV Stick.',
+      en: 'Official utilities and open-source players built for D-pad remotes on Android TV, TV Box, and Fire TV Stick.',
+    },
+    seoTitle: 'Apps para TV Box e Fire TV Stick (Utilitários e Open Source) | MyAPK4U',
+    metaDescription:
+      'Baixe utilitários oficiais e aplicativos de código aberto para TV Box, Android TV e Amazon Fire TV Stick com códigos Downloader, hash SHA-256 e guias via ADB ou USB.',
+    h1: 'Aplicativos para TV Box, Android TV e Fire TV Stick',
+    introParagraphs: [
+      'Esta categoria reúne utilitários gratuitos oficiais e ferramentas open-source projetadas para facilitar a rotina em aparelhos Android TV, TV Box e Amazon Fire TV Stick. Cada página detalha a navegação por controle remoto (D-pad), requisitos mínimos do sistema operacional e o método mais prático de instalação.',
+      'Todos os aplicativos listados aqui são distribuídos legitimamente pelos seus respectivos desenvolvedores ou repositórios de código aberto, acompanhados de código Downloader, instruções de envio via rede Wi-Fi local, ADB ou pen drive USB e assinatura SHA-256 para conferência.',
+    ],
+  },
+  {
+    id: 'players-de-midia',
+    slug: 'players-de-midia',
+    label: {
+      'pt-BR': 'Players de Mídia',
+      es: 'Reproductores de Medios',
+      en: 'Media Players',
+    },
+    description: {
+      'pt-BR': 'Reprodutores de vídeo, áudio e centrais multimídia open-source com suporte a MKV, H.265/HEVC, legendas e rede local SMB/DLNA.',
+      es: 'Reproductores de video, audio y centros multimedia de código abierto compatibles con MKV, HEVC, subtítulos y red local SMB/DLNA.',
+      en: 'Open-source video, audio, and home theater media players supporting MKV, HEVC, subtitles, and local SMB/DLNA streaming.',
+    },
+    seoTitle: 'Players de Mídia Open Source para Android e TV Box | MyAPK4U',
+    metaDescription:
+      'Conheça os melhores players de mídia de código aberto (GPLv2) para Android, TV Box e Fire TV Stick, como VLC for Android e Kodi Media Center, com guia de instalação e SHA-256.',
+    h1: 'Players de Mídia e Centrais Multimídia Open Source',
+    introParagraphs: [
+      'Os players de mídia de código aberto são a escolha mais confiável para reproduzir acervos pessoais em HD e 4K, organizar bibliotecas em servidores locais (SMB, NFS e DLNA) e garantir compatibilidade ampla com codecs modernos sem depender de formatos proprietários.',
+      'No MyAPK4U documentamos versões estáveis de projetos consolidados sob licença GPLv2, como VLC for Android e Kodi Media Center, indicando arquitetura recomendada (arm64-v8a / armeabi-v7a), dispositivos físicos testados pela nossa equipe e instruções passo a passo para smartphone e televisão.',
+    ],
+  },
+  {
+    id: 'codigo-aberto',
+    slug: 'codigo-aberto',
+    label: {
+      'pt-BR': 'Código Aberto',
+      es: 'Código Abierto',
+      en: 'Open Source',
+    },
+    description: {
+      'pt-BR': 'Lojas independentes e aplicativos FOSS sob licença GPLv3 focados em transparência, privacidade e zero rastreadores proprietários.',
+      es: 'Tiendas independientes y apps FOSS bajo licencia GPLv3 centradas en transparencia, privacidad y código auditable.',
+      en: 'Independent FOSS app repositories and GPLv3 Android applications focused on transparency, privacy, and lightweight performance.',
+    },
+    seoTitle: 'Aplicativos Android de Código Aberto (FOSS / GPLv3) | MyAPK4U',
+    metaDescription:
+      'Explore aplicativos Android open-source sob licença GPLv3, incluindo F-Droid e NewPipe, com fichas técnicas, pacotes oficiais, hash SHA-256 e guias de instalação.',
+    h1: 'Aplicativos de Código Aberto (FOSS) para Android',
+    introParagraphs: [
+      'O ecossistema de software livre e código aberto (FOSS) oferece alternativas auditáveis, leves e livres de rastreadores para usuários de smartphones Android e dispositivos TV Box. Como o código-fonte é público, qualquer desenvolvedor pode inspecionar permissões e compilações.',
+      'Nesta seção reunimos ferramentas mantidas por comunidades reconhecidas sob licença GPLv3, como o catálogo F-Droid e o player leve NewPipe, trazendo pacote oficial, verificação SHA-256 e guias práticos para manter suas instalações sempre atualizadas.',
+    ],
+  },
+  {
+    id: 'streaming-oficial',
+    slug: 'streaming-oficial',
+    label: {
+      'pt-BR': 'Streaming Oficial',
+      es: 'Streaming Oficial',
+      en: 'Official Streaming',
+    },
+    description: {
+      'pt-BR': 'Plataformas oficiais de TV gratuita suportada por anúncios (FAST) e catálogo sob demanda licenciado para Android e Smart TVs.',
+      es: 'Plataformas oficiales de televisión gratuita con anuncios (FAST) y catálogo bajo demanda licenciado para Android y Smart TV.',
+      en: 'Official free ad-supported streaming TV (FAST) and licensed on-demand platforms for Android phones and TVs.',
+    },
+    seoTitle: 'Streaming Oficial Gratuito para Android e TV Box | MyAPK4U',
+    metaDescription:
+      'Guias e fichas técnicas de aplicativos oficiais de streaming gratuito e licenciado (FAST) para celular Android, TV Box e Fire TV Stick, como Pluto TV.',
+    h1: 'Aplicativos de Streaming Oficial Gratuito para Android e TV',
+    introParagraphs: [
+      'Serviços oficiais de streaming gratuito suportado por anúncios (modelo FAST) permitem assistir a canais temáticos lineares, filmes licenciados e séries diretamente no celular, TV Box ou Fire TV Stick sem precisar de assinatura mensal ou cadastro obrigatório.',
+      'Aqui catalogamos apenas aplicativos oficiais distribuídos por emissoras e estúdios licenciados, detalhando o nome exato do pacote Android, requisitos mínimos de sistema, aparelhos testados pela nossa equipe editorial e guias completos de instalação.',
+    ],
+  },
+];
+
 const DEFAULT_MIRRORS: MirrorServer[] = [
   {
     id: 'primary',
     name: {
-      'pt-BR': 'Servidor Principal (CDN Brasil)',
-      es: 'Servidor Principal (CDN Sudamérica)',
-      en: 'Primary Server (Fast CDN)',
+      'pt-BR': 'Repositório Principal (Brasil CDN)',
+      es: 'Repositorio Principal (CDN Latam)',
+      en: 'Primary Repository (Brazil CDN)',
     },
     hostLabel: 'cdn-br.myapk4u.com',
     region: {
-      'pt-BR': 'São Paulo, BR · Latência Baixa',
-      es: 'São Paulo, BR · Baja Latencia',
-      en: 'São Paulo, BR · Low Latency',
+      'pt-BR': 'São Paulo · Alta velocidade',
+      es: 'São Paulo · Alta velocidad',
+      en: 'São Paulo · High-speed edge',
     },
     speedLabel: {
-      'pt-BR': 'Alta Velocidade · Direto',
-      es: 'Alta Velocidad · Directo',
-      en: 'High Speed · Direct',
+      'pt-BR': 'Download direto HTTPS',
+      es: 'Descarga directa HTTPS',
+      en: 'Direct HTTPS mirror',
     },
   },
   {
     id: 'mediafire',
     name: {
-      'pt-BR': 'MediaFire Mirror (Alternativo)',
-      es: 'MediaFire Mirror (Alternativo)',
-      en: 'MediaFire Mirror (Backup)',
+      'pt-BR': 'Espelho Alternativo (Global)',
+      es: 'Espejo Alternativo (Global)',
+      en: 'Alternative Mirror (Global)',
     },
-    hostLabel: 'mirror.mediafire.myapk4u.com',
+    hostLabel: 'mirror-us.myapk4u.com',
     region: {
-      'pt-BR': 'Servidor Global · Estável',
-      es: 'Servidor Global · Estable',
-      en: 'Global Server · Stable',
+      'pt-BR': 'Backup redundante internacional',
+      es: 'Respaldo redundante internacional',
+      en: 'Redundant global backup',
     },
     speedLabel: {
-      'pt-BR': 'Link Espelho Verificado',
-      es: 'Enlace Espejo Verificado',
-      en: 'Verified Mirror Link',
+      'pt-BR': 'Rota alternativa estável',
+      es: 'Ruta alternativa estable',
+      en: 'Stable fallback route',
     },
   },
 ];
 
-/**
- * Categories shown in navigation dropdown, homepage filters, and sitemap.
- */
-export const CATEGORIES: CategoryInfo[] = [
-  {
-    id: 'streaming-tv',
-    slug: 'streaming-tv',
-    label: {
-      'pt-BR': 'Streaming & TV',
-      es: 'Streaming y TV',
-      en: 'Streaming & TV',
-    },
-    description: {
-      'pt-BR': 'Aplicativos de filmes, séries, canais ao vivo e esportes otimizados para Android e Smart TV.',
-      es: 'Aplicaciones de películas, series, canales en vivo y deportes para Android y Smart TV.',
-      en: 'Movies, series, live TV, and sports streaming apps optimized for Android and Smart TV.',
-    },
-    seoTitle: 'Streaming e TV para Android e TV Box | MyAPK4U',
-    metaDescription:
-      'Explore aplicativos de streaming, filmes, séries e esportes para celulares Android, TV Box e Fire TV Stick com requisitos técnicos, códigos Downloader e guias.',
-    h1: 'Aplicativos de Streaming e TV para Android e TV Box',
-    introParagraphs: [
-      'A categoria de Streaming e TV reúne aplicativos de vídeo sob demanda, transmissões esportivas e reprodutores de canais voltados para celulares Android, TV Box, Android TV e Amazon Fire TV Stick. Cada ficha publicada no MyAPK4U apresenta informações objetivas de versão, tamanho do instalador, requisito mínimo do sistema e compatibilidade com controle remoto.',
-      'Antes de instalar qualquer aplicativo em sua televisão ou smartphone, consulte os guias passo a passo incluídos em cada página e utilize o código Downloader correspondente quando desejar realizar a instalação diretamente na tela grande sem depender de pen drives ou transferências manuais.',
-    ],
-  },
-  {
-    id: 'musica-audio',
-    slug: 'musica-audio',
-    label: {
-      'pt-BR': 'Música & Áudio',
-      es: 'Música y Audio',
-      en: 'Music & Audio',
-    },
-    description: {
-      'pt-BR': 'Players de música em alta definição, podcasts e bibliotecas de áudio para dispositivos Android.',
-      es: 'Reproductores de música en alta definición, podcasts y bibliotecas de audio para Android.',
-      en: 'High-definition music players, podcasts, and audio libraries for Android devices.',
-    },
-    seoTitle: 'Apps de Música e Áudio para Android | MyAPK4U',
-    metaDescription:
-      'Confira players de música, podcasts e streaming de áudio para smartphones Android com ficha técnica completa, arquitetura, assinatura SHA-256 e guia de instalação.',
-    h1: 'Aplicativos de Música e Áudio para Android',
-    introParagraphs: [
-      'Nesta seção você encontra aplicativos de reprodução musical, podcasts e organização de playlists preparados para smartphones e tablets Android. Documentamos de forma clara a versão da compilação, a arquitetura de processador suportada e o espaço livre recomendado para instalação.',
-      'Também detalhamos o procedimento de atualização sem perda de biblioteca na nuvem e a conferência do hash SHA-256 para que você instale seus players de áudio favoritos com total clareza técnica sobre o pacote baixado.',
-    ],
-  },
-  {
-    id: 'tvbox-smarttv',
-    slug: 'tvbox-smarttv',
-    label: {
-      'pt-BR': 'TV Box & Smart TV',
-      es: 'TV Box y Smart TV',
-      en: 'TV Box & Smart TV',
-    },
-    description: {
-      'pt-BR': 'Versões dedicadas para controle remoto, Android TV, Fire TV Stick e Chromecast.',
-      es: 'Versiones dedicadas para control remoto, Android TV, Fire TV Stick y Chromecast.',
-      en: 'Remote-friendly releases tailored for TV Box, Android TV, and Fire TV Stick.',
-    },
-    seoTitle: 'Apps para TV Box, Android TV e Fire Stick | MyAPK4U',
-    metaDescription:
-      'Catálogo de aplicativos compatíveis com TV Box, Android TV e Amazon Fire TV Stick, com navegação para controle remoto, códigos Downloader e guia de instalação.',
-    h1: 'Aplicativos para TV Box, Android TV e Fire TV Stick',
-    introParagraphs: [
-      'Aplicativos desenvolvidos para telas grandes exigem navegação fluida por controle remoto direcional (D-pad), fontes legíveis à distância e consumo equilibrado de memória RAM — especialmente em modelos populares de TV Box com 1 GB ou 2 GB de memória e em dispositivos Amazon Fire TV Stick.',
-      'No MyAPK4U, cada entrada desta categoria traz o código numérico para uso no aplicativo Downloader by AFTVnews, instruções específicas para ativar fontes desconhecidas no Android TV e Fire OS, além do histórico de versões anteriores para equipamentos com Android 5.0 ou superior.',
-    ],
-  },
-  {
-    id: 'ferramentas',
-    slug: 'ferramentas',
-    label: {
-      'pt-BR': 'Ferramentas',
-      es: 'Herramientas',
-      en: 'Tools & Utilities',
-    },
-    description: {
-      'pt-BR': 'Utilitários para instalação de APKs, códigos Downloader e organizadores de mídia para Android.',
-      es: 'Utilidades para instalar APKs, códigos Downloader y organizadores de medios para Android.',
-      en: 'Utilities for APK sideloading, Downloader codes, and media organizers for Android.',
-    },
-    seoTitle: 'Ferramentas e Utilitários para Android e TV Box | MyAPK4U',
-    metaDescription:
-      'Encontre ferramentas, organizadores de mídia na nuvem e utilitários para Android, TV Box e Fire Stick com especificações técnicas e tutoriais de instalação.',
-    h1: 'Ferramentas e Utilitários para Android e TV Box',
-    introParagraphs: [
-      'A categoria de Ferramentas agrupa reprodutores de mídia pessoal em nuvem, gerenciadores de bibliotecas e utilitários essenciais para manter sua TV Box, Android TV ou smartphone Android organizados e com bom desempenho no uso diário.',
-      'Cada aplicativo listado conta com especificações completas de pacote, requisitos de sistema, lista de dispositivos compatíveis e orientações práticas para configurar legendas, perfis de uso e instalação direta via Downloader.',
-    ],
-  },
-];
-
-/**
- * Centralized APK Directory Database.
- * Edit or append entries here to automatically update Homepage, Detail Pages,
- * Download Timer Pages, Downloader Table, JSON-LD, and /sitemap.xml.
- */
 export const APPS: AppEntry[] = [
   {
-    slug: 'spotify-premium-apk',
-    name: 'Spotify Premium APK',
-    shortName: 'Spotify Premium',
-    version: '9.2.2.2599',
-    size: '84.6 MB',
-    sizeBytes: 88709529,
-    category: 'musica-audio',
-    developer: 'Spotify AB (Community Build)',
-    packageName: 'com.spotify.music',
-    minAndroid: 'Android 7.0+',
-    architecture: 'arm64-v8a / armeabi-v7a',
-    lastUpdated: '2026-11-25',
-    license: {
-      'pt-BR': 'Grátis / MOD',
-      es: 'Gratis / MOD',
-      en: 'Free / MOD',
-    },
-    devices: ['Android', 'TV Box', 'Android TV'],
-    downloaderCode: '6849210',
-    shortUrl: 'aftv.news/6849210',
-    sha256: '4a7f9c2e8b1d6053e19a4f8d2c3b7a6e5d4c3b2a1908f7e6d5c4b3a291827364',
-    iconStyle: {
-      bgFrom: '#10b981',
-      bgTo: '#047857',
-      accent: '#ecfdf5',
-      glyph: 'spotify',
-    },
-    summary: {
-      'pt-BR': 'Ouça milhões de músicas e podcasts com áudio em alta fidelidade, pulos ilimitados e navegação sem anúncios no Android.',
-      es: 'Escucha millones de canciones y podcasts con audio en alta fidelidad, saltos ilimitados y sin anuncios en Android.',
-      en: 'Stream millions of tracks and podcasts with high-bitrate audio, unlimited skips, and clean playback on Android.',
-    },
-    description: {
-      'pt-BR': 'O Spotify Premium APK v9.2.2.2599 traz a experiência mais fluida de streaming de áudio para smartphones Android e sistemas Android TV. Com suporte completo a letras sincronizadas em tempo real, playlists personalizadas pelo algoritmo e qualidade de áudio ajustável até 320 kbps, esta compilação universal (arm64-v8a e armeabi-v7a) garante instalação estável sem travamentos.',
-      es: 'Spotify Premium APK v9.2.2.2599 ofrece una experiencia fluida de streaming de audio para smartphones Android y Android TV. Incluye letras sincronizadas en tiempo real, listas personalizadas y calidad de audio configurable hasta 320 kbps en un paquete universal optimizado.',
-      en: 'Spotify Premium APK v9.2.2.2599 delivers a responsive audio streaming experience across Android phones and Android TV devices. Featuring synchronized real-time lyrics, personalized discovery playlists, and configurable high-bitrate audio up to 320 kbps in a verified universal build.',
-    },
-    highlights: {
-      'pt-BR': [
-        'Reprodução contínua sem interrupções publicitárias entre faixas',
-        'Pulos ilimitados e escolha livre de qualquer música em playlists',
-        'Qualidade de áudio Muito Alta (320 kbps) desbloqueada nas configurações',
-        'Suporte nativo a letras sincronizadas, Spotify Connect e Android Auto',
-      ],
-      es: [
-        'Reproducción continua sin interrupciones publicitarias entre pistas',
-        'Saltos ilimitados y selección libre de cualquier canción en playlists',
-        'Calidad de audio Muy Alta (320 kbps) habilitada en ajustes',
-        'Compatibilidad con letras sincronizadas, Spotify Connect y Android Auto',
-      ],
-      en: [
-        'Continuous playback without audio ad interruptions between tracks',
-        'Unlimited track skips and on-demand song selection across playlists',
-        'Very High audio quality (320 kbps) unlocked in playback settings',
-        'Full support for real-time lyrics, Spotify Connect, and Android Auto',
-      ],
-    },
-    changelog: {
-      'pt-BR': [
-        'Compatibilidade aprimorada com Android 15 e Android 16',
-        'Correção no carregamento de letras em conexões 4G/5G',
-        'Redução de 14% no consumo de memória RAM em segundo plano',
-      ],
-      es: [
-        'Compatibilidad mejorada con Android 15 y Android 16',
-        'Corrección al cargar letras sincronizadas en redes móviles',
-        'Reducción del 14% en el consumo de memoria RAM en segundo plano',
-      ],
-      en: [
-        'Improved stability and compatibility with Android 15 and Android 16',
-        'Fixed real-time lyrics loading on mobile data connections',
-        'Reduced background RAM usage by 14% during extended playback',
-      ],
-    },
-    previousVersions: [
-      {
-        version: '9.1.8.2410',
-        date: '2026-10-28',
-        size: '83.9 MB',
-        architecture: 'arm64-v8a / armeabi-v7a',
-        notes: {
-          'pt-BR': 'Melhorias na fila de reprodução e estabilidade do equalizador.',
-          es: 'Mejoras en la cola de reproducción y estabilidad del ecualizador.',
-          en: 'Playback queue improvements and equalizer stability fixes.',
-        },
-      },
-      {
-        version: '9.0.6.2185',
-        date: '2026-09-14',
-        size: '82.4 MB',
-        architecture: 'arm64-v8a / armeabi-v7a',
-        notes: {
-          'pt-BR': 'Novo visual na tela de biblioteca e correções no modo escuro.',
-          es: 'Nuevo diseño en la biblioteca y correcciones en el modo oscuro.',
-          en: 'Refreshed library navigation and dark theme contrast polish.',
-        },
-      },
-      {
-        version: '8.9.94.512',
-        date: '2026-07-30',
-        size: '79.8 MB',
-        architecture: 'arm64-v8a / armeabi-v7a',
-        notes: {
-          'pt-BR': 'Versão clássica leve recomendada para aparelhos com 2 GB de RAM.',
-          es: 'Versión clásica ligera recomendada para equipos con 2 GB de RAM.',
-          en: 'Lightweight classic release recommended for 2 GB RAM devices.',
-        },
-      },
-    ],
-    faqs: [
-      {
-        question: {
-          'pt-BR': 'O Spotify Premium APK v9.2.2.2599 é seguro para instalar no celular?',
-          es: '¿Es seguro instalar Spotify Premium APK v9.2.2.2599 en el teléfono?',
-          en: 'Is Spotify Premium APK v9.2.2.2599 safe to install on Android?',
-        },
-        answer: {
-          'pt-BR': 'Sim. Todos os pacotes publicados no MyAPK4U passam por verificação de assinatura digital e hash SHA-256 antes de serem disponibilizados no servidor principal.',
-          es: 'Sí. Todos los paquetes publicados en MyAPK4U pasan por verificación de firma digital y checksum SHA-256 antes de subirse al servidor principal.',
-          en: 'Yes. Every package listed on MyAPK4U is verified with SHA-256 checksum validation and clean signature checks before hosting.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'Preciso desinstalar o Spotify original da Play Store antes?',
-          es: '¿Debo desinstalar el Spotify original de Play Store antes?',
-          en: 'Do I need to uninstall the Play Store version of Spotify first?',
-        },
-        answer: {
-          'pt-BR': 'Sim. Como o nome do pacote (com.spotify.music) é idêntico, desinstale a versão anterior da Play Store para evitar conflito de assinatura durante a instalação.',
-          es: 'Sí. Al compartir el mismo nombre de paquete (com.spotify.music), debes desinstalar la versión anterior para evitar conflictos de firma.',
-          en: 'Yes. Because it shares the package identifier (com.spotify.music), remove the existing Play Store build first to prevent signature conflicts.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'Posso entrar usando minha conta existente com e-mail e senha?',
-          es: '¿Puedo iniciar sesión con mi cuenta existente por correo y contraseña?',
-          en: 'Can I sign in using my existing email and password?',
-        },
-        answer: {
-          'pt-BR': 'Sim, faça login utilizando seu e-mail e senha cadastrados. Caso use login via Facebook, recomenda-se desativar temporariamente o app do Facebook durante o primeiro acesso.',
-          es: 'Sí, inicia sesión con tu correo y contraseña habituales. Si usas acceso con Facebook, desactiva temporalmente la app de Facebook durante el primer inicio.',
-          en: 'Yes, log in directly with your email and password. If you normally sign in via Facebook, temporarily disable the Facebook app during first login.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'Esta versão funciona em TV Box e Android TV?',
-          es: '¿Esta versión funciona en TV Box y Android TV?',
-          en: 'Does this release work on TV Box and Android TV?',
-        },
-        answer: {
-          'pt-BR': 'Sim. Você pode instalar facilmente pelo aplicativo Downloader digitando o código 6849210 ou transferindo o APK via pen drive.',
-          es: 'Sí. Puedes instalarlo fácilmente con la app Downloader ingresando el código 6849210 o transfiriendo el archivo por USB.',
-          en: 'Yes. You can install it on TV Box or Android TV by entering Downloader code 6849210 or sideloading via USB drive.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'Como atualizar quando sair uma nova versão do Spotify APK?',
-          es: '¿Cómo actualizar cuando salga una nueva versión de Spotify APK?',
-          en: 'How do I update when a newer Spotify APK version is released?',
-        },
-        answer: {
-          'pt-BR': 'Basta baixar a nova compilação aqui no MyAPK4U e instalar por cima da versão atual; suas playlists e favoritos permanecem salvos na nuvem da sua conta.',
-          es: 'Solo descarga la nueva versión aquí en MyAPK4U e instálala encima; tus playlists y favoritos permanecen guardados en tu cuenta.',
-          en: 'Simply download the newer APK build from MyAPK4U and install over your existing copy—your playlists stay synced to your account.',
-        },
-      },
-    ],
-    mirrors: DEFAULT_MIRRORS,
-  },
-  {
-    slug: 'unitv-apk',
-    name: 'UniTV APK',
-    shortName: 'UniTV',
-    version: '4.22.0',
-    size: '46.8 MB',
-    sizeBytes: 49073356,
-    category: 'tvbox-smarttv',
-    developer: 'UniTV Media Group',
-    packageName: 'com.unitv.android.tv',
-    minAndroid: 'Android 5.1+',
-    architecture: 'arm64-v8a / armeabi-v7a',
-    lastUpdated: '2026-11-25',
-    license: {
-      'pt-BR': 'Gratuito (Terceiros)',
-      es: 'Gratuito (Terceros)',
-      en: 'Free (Third-Party)',
-    },
-    devices: ['Android', 'TV Box', 'Fire Stick', 'Android TV'],
-    downloaderCode: '7353554',
-    shortUrl: 'aftv.news/7353554',
-    sha256: '9c1d3e5f7a8b0246c8e0f1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6',
-    iconStyle: {
-      bgFrom: '#0f172a',
-      bgTo: '#1e293b',
-      accent: '#34d399',
-      glyph: 'unitv',
-    },
-    summary: {
-      'pt-BR': 'Central completa de canais ao vivo, filmes em 4K e séries dubladas com navegação ultrarrápida para TV Box, Fire Stick e celular.',
-      es: 'Centro completo de canales en vivo, películas en 4K y series con navegación rápida para TV Box, Fire Stick y móvil.',
-      en: 'All-in-one live channels, 4K movies, and dubbed series hub engineered for TV Box, Fire Stick, and Android phones.',
-    },
-    description: {
-      'pt-BR': 'O UniTV APK v4.22.0 consolidou-se como um dos aplicativos mais populares do Brasil para TV Box, Amazon Fire TV Stick e celulares Android. Com interface limpa adaptada para controle remoto, guia de programação (EPG) atualizado em tempo real, áudio dual (dublado e legendado) e decodificação por hardware H.265, oferece reprodução estável mesmo em conexões residenciais a partir de 15 Mbps.',
-      es: 'UniTV APK v4.22.0 es una de las aplicaciones más populares en Latinoamérica para TV Box, Fire TV Stick y teléfonos Android. Su interfaz limpia para control remoto incluye guía EPG en tiempo real, audio dual y decodificación por hardware H.265.',
-      en: 'UniTV APK v4.22.0 is one of the top-rated streaming hubs across Brazil for TV Box, Amazon Fire TV Stick, and Android devices. It features a remote-friendly layout, real-time EPG guide, dual audio tracks, and H.265 hardware decoding for smooth playback even on moderate connections.',
-    },
-    highlights: {
-      'pt-BR': [
-        'Interface nativa para controle remoto de TV Box, Fire Stick e Android TV',
-        'Guia eletrônico de programação (EPG) com função Playback de até 7 dias',
-        'Suporte a resoluções HD, Full HD e 4K HDR com troca rápida de áudio',
-        'Código Downloader oficial 7353554 pronto para instalação em 1 minuto',
-      ],
-      es: [
-        'Interfaz nativa para control remoto de TV Box, Fire Stick y Android TV',
-        'Guía electrónica EPG con función Playback de hasta 7 días',
-        'Soporte para HD, Full HD y 4K HDR con cambio rápido de audio',
-        'Código Downloader oficial 7353554 listo para instalar en 1 minuto',
-      ],
-      en: [
-        'Native D-pad remote interface for TV Box, Fire TV Stick, and Android TV',
-        'Real-time Electronic Program Guide (EPG) with 7-day catch-up playback',
-        'HD, Full HD, and 4K HDR playback with instant audio & subtitle switching',
-        'Dedicated Downloader code 7353554 for one-minute sideloading',
-      ],
-    },
-    changelog: {
-      'pt-BR': [
-        'Novo motor de player ExoPlayer atualizado para menor buffering em canais ao vivo',
-        'Correção de compatibilidade com Fire TV Stick 4K Max (Fire OS 8)',
-        'Busca por voz aprimorada em dispositivos Google TV e Mi Box S',
-      ],
-      es: [
-        'Motor ExoPlayer actualizado para reducir el buffering en canales en vivo',
-        'Corrección de compatibilidad en Fire TV Stick 4K Max (Fire OS 8)',
-        'Búsqueda por voz mejorada en Google TV y Mi Box S',
-      ],
-      en: [
-        'Upgraded ExoPlayer core for reduced live-channel buffering',
-        'Full compatibility fix for Fire TV Stick 4K Max running Fire OS 8',
-        'Enhanced voice search support on Google TV and Mi Box S',
-      ],
-    },
-    previousVersions: [
-      {
-        version: '4.18.2',
-        date: '2026-10-12',
-        size: '45.9 MB',
-        architecture: 'arm64-v8a / armeabi-v7a',
-        notes: {
-          'pt-BR': 'Otimização do cache de legendas e correção de áudio AC3.',
-          es: 'Optimización de caché de subtítulos y corrección de audio AC3.',
-          en: 'Subtitle cache optimization and AC3 audio passthrough fix.',
-        },
-      },
-      {
-        version: '4.12.0',
-        date: '2026-08-22',
-        size: '44.7 MB',
-        architecture: 'arm64-v8a / armeabi-v7a',
-        notes: {
-          'pt-BR': 'Novo layout de categorias de esportes e controle parental por PIN.',
-          es: 'Nuevo diseño de categorías deportivas y control parental por PIN.',
-          en: 'Updated sports category layout and PIN parental controls.',
-        },
-      },
-      {
-        version: '4.05.1',
-        date: '2026-06-15',
-        size: '43.1 MB',
-        architecture: 'armeabi-v7a',
-        notes: {
-          'pt-BR': 'Build estável para TV Boxes antigas com Android 5.1 e 6.0.',
-          es: 'Versión estable para TV Box antiguas con Android 5.1 y 6.0.',
-          en: 'Legacy stable build for older Android 5.1 and 6.0 TV Boxes.',
-        },
-      },
-    ],
-    faqs: [
-      {
-        question: {
-          'pt-BR': 'Qual é o código Downloader oficial do UniTV APK 2026?',
-          es: '¿Cuál es el código Downloader oficial de UniTV APK 2026?',
-          en: 'What is the official 2026 Downloader code for UniTV APK?',
-        },
-        answer: {
-          'pt-BR': 'O código atualizado do UniTV APK v4.22.0 no aplicativo Downloader é 7353554. Basta abrir o Downloader na sua TV Box ou Fire Stick, digitar o número e clicar em Go.',
-          es: 'El código actualizado de UniTV APK v4.22.0 en la app Downloader es 7353554. Abre Downloader en tu TV Box o Fire Stick, escribe el número y pulsa Go.',
-          en: 'The current Downloader code for UniTV APK v4.22.0 is 7353554. Open Downloader on your TV Box or Fire Stick, type the code, and select Go.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'O UniTV APK funciona no Amazon Fire TV Stick Lite e 4K?',
-          es: '¿UniTV APK funciona en Amazon Fire TV Stick Lite y 4K?',
-          en: 'Does UniTV APK work on Amazon Fire TV Stick Lite and 4K?',
-        },
-        answer: {
-          'pt-BR': 'Sim. Basta ativar "Aplicativos de fontes desconhecidas" em Meu Fire TV > Opções para desenvolvedores e instalar usando o código 7353554 no app Downloader.',
-          es: 'Sí. Activa "Apps de origen desconocido" en Mi Fire TV > Opciones de desarrollador e instala usando el código 7353554 en Downloader.',
-          en: 'Yes. Enable "Install unknown apps" under My Fire TV > Developer Options, then sideload via Downloader code 7353554.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'Qual a velocidade mínima de internet recomendada para o UniTV?',
-          es: '¿Qué velocidad mínima de internet se recomienda para UniTV?',
-          en: 'What minimum internet speed is recommended for UniTV?',
-        },
-        answer: {
-          'pt-BR': 'Para canais em HD, 10 Mbps são suficientes. Para conteúdos em Full HD e 4K sem engasgos, recomenda-se conexão cabeada ou Wi-Fi 5 GHz acima de 25 Mbps.',
-          es: 'Para canales HD bastan 10 Mbps. Para Full HD y 4K fluidos, se recomienda conexión por cable o Wi-Fi 5 GHz superior a 25 Mbps.',
-          en: '10 Mbps is sufficient for HD channels. For smooth Full HD and 4K streaming, Ethernet or 5 GHz Wi-Fi above 25 Mbps is recommended.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'Posso usar a mesma versão do UniTV no celular e na TV Box?',
-          es: '¿Puedo usar la misma versión de UniTV en celular y TV Box?',
-          en: 'Can I install the same UniTV APK on both mobile and TV Box?',
-        },
-        answer: {
-          'pt-BR': 'Sim. A versão v4.22.0 detecta automaticamente se o aparelho usa tela sensível ao toque (celular/tablet) ou controle remoto D-pad (TV Box/Smart TV).',
-          es: 'Sí. La versión v4.22.0 detecta automáticamente si el dispositivo usa pantalla táctil o control remoto D-pad.',
-          en: 'Yes. Version 4.22.0 automatically adapts its UI between touchscreens and D-pad TV remotes.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'Por que aparece "App não instalado" na minha TV Box?',
-          es: '¿Por qué aparece "App no instalada" en mi TV Box?',
-          en: 'Why do I see "App not installed" on my TV Box?',
-        },
-        answer: {
-          'pt-BR': 'Verifique se há pelo menos 250 MB de espaço livre no armazenamento interno e desinstale versões muito antigas antes de instalar a v4.22.0.',
-          es: 'Verifica tener al menos 250 MB libres en el almacenamiento interno y desinstala versiones muy antiguas antes de instalar la v4.22.0.',
-          en: 'Ensure at least 250 MB of free internal storage and uninstall outdated legacy builds before installing v4.22.0.',
-        },
-      },
-    ],
-    mirrors: DEFAULT_MIRRORS,
-  },
-  {
-    slug: 'youcine-apk',
-    name: 'YouCine APK',
-    shortName: 'YouCine',
-    version: '1.16.4',
-    size: '38.2 MB',
-    sizeBytes: 40055603,
-    category: 'streaming-tv',
-    developer: 'YouCine Entertainment',
-    packageName: 'com.youcine.android.tv',
+    slug: 'downloader-apk',
+    name: 'Downloader by AFTVnews',
+    shortName: 'Downloader',
+    language: 'pt-BR',
+    primaryLanguage: 'pt-BR',
+    version: '1.4.5',
+    size: '11.8 MB',
+    sizeBytes: 12373196,
+    category: 'tv-box-fire-stick',
+    developer: 'AFTVnews.com (Elias Saba)',
+    packageName: 'com.esaba.downloader',
     minAndroid: 'Android 5.0+',
-    architecture: 'arm64-v8a / armeabi-v7a',
+    architecture: 'Universal (arm64-v8a / armeabi-v7a)',
     lastUpdated: '2026-11-25',
-    license: {
-      'pt-BR': 'Gratuito (Terceiros)',
-      es: 'Gratuito (Terceros)',
-      en: 'Free (Third-Party)',
-    },
-    devices: ['Android', 'TV Box', 'Fire Stick', 'Android TV'],
-    downloaderCode: '4928173',
-    shortUrl: 'aftv.news/4928173',
-    sha256: '1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c',
-    iconStyle: {
-      bgFrom: '#dc2626',
-      bgTo: '#991b1b',
-      accent: '#fef2f2',
-      glyph: 'youcine',
-    },
-    summary: {
-      'pt-BR': 'Catálogo atualizado de filmes recém-lançados, animes, séries e jogos de futebol ao vivo com interface leve para celular e TV Box.',
-      es: 'Catálogo actualizado de películas estreno, animes, series y fútbol en vivo con interfaz ligera para celular y TV Box.',
-      en: 'Fast catalog of new-release movies, anime, series, and live football optimized for mobile and TV Box screens.',
-    },
-    description: {
-      'pt-BR': 'O YouCine APK v1.16.4 oferece um acervo organizado por gênero, ano e idioma, com destaque para lançamentos dublados em português do Brasil, seção dedicada de animes em 1080p e transmissões esportivas. Leve e responsivo, roda com excelência tanto em celulares intermediários quanto em Fire TV Stick e TV Boxes Android.',
-      es: 'YouCine APK v1.16.4 ofrece un catálogo organizado por género, año e idioma, destacando estrenos doblados, una sección completa de anime en 1080p y eventos deportivos en vivo para móvil y TV Box.',
-      en: 'YouCine APK v1.16.4 delivers a neatly organized catalog by genre, release year, and audio language, featuring dubbed new releases, 1080p anime, and live sports events tailored for both Android phones and TV Boxes.',
-    },
-    highlights: {
-      'pt-BR': [
-        'Acervo organizado de filmes, séries, animes e conteúdo infantil dublado',
-        'Modo TV dedicado com suporte completo a controle remoto Bluetooth e IR',
-        'Legendas personalizáveis (tamanho, cor e sincronização manual)',
-        'Baixo consumo de armazenamento (apenas 38.2 MB)',
-      ],
-      es: [
-        'Catálogo organizado de películas, series, anime y contenido infantil',
-        'Modo TV dedicado con soporte total para control remoto Bluetooth e IR',
-        'Subtítulos personalizables en tamaño, color y sincronización',
-        'Bajo consumo de almacenamiento (solo 38.2 MB)',
-      ],
-      en: [
-        'Curated library of movies, series, anime, and family-friendly titles',
-        'Dedicated TV mode with full Bluetooth and IR remote navigation',
-        'Customizable subtitles with size, contrast, and sync controls',
-        'Compact 38.2 MB installer footprint for storage-limited devices',
-      ],
-    },
-    changelog: {
-      'pt-BR': [
-        'Aceleração na abertura do catálogo de animes e episódios recentes',
-        'Correção no travamento ao alternar de tela cheia no Android 15',
-        'Melhoria na estabilidade dos servidores de transmissão ao vivo',
-      ],
-      es: [
-        'Apertura más rápida del catálogo de anime y episodios recientes',
-        'Corrección al cambiar a pantalla completa en Android 15',
-        'Mayor estabilidad en servidores de transmisión en vivo',
-      ],
-      en: [
-        'Faster loading for anime seasons and recently added episodes',
-        'Fixed full-screen rotation glitch on Android 15 devices',
-        'Improved stability across live event streaming mirrors',
-      ],
-    },
-    previousVersions: [
-      {
-        version: '1.15.9',
-        date: '2026-10-05',
-        size: '37.8 MB',
-        architecture: 'arm64-v8a / armeabi-v7a',
-        notes: {
-          'pt-BR': 'Adicionado histórico sincronizado entre celular e TV Box.',
-          es: 'Añadido historial sincronizado entre celular y TV Box.',
-          en: 'Added cross-device watch history sync between phone and TV Box.',
-        },
-      },
-      {
-        version: '1.14.6',
-        date: '2026-08-19',
-        size: '36.9 MB',
-        architecture: 'arm64-v8a / armeabi-v7a',
-        notes: {
-          'pt-BR': 'Aprimoramento no buscador interno e filtro por dublagem PT-BR.',
-          es: 'Mejoras en el buscador interno y filtro por idioma de audio.',
-          en: 'Enhanced internal search and Portuguese audio filtering.',
-        },
-      },
-      {
-        version: '1.13.2',
-        date: '2026-06-08',
-        size: '35.4 MB',
-        architecture: 'armeabi-v7a',
-        notes: {
-          'pt-BR': 'Versão recomendada para dispositivos Android TV antigos.',
-          es: 'Versión recomendada para dispositivos Android TV antiguos.',
-          en: 'Lightweight release tailored for legacy Android TV sticks.',
-        },
-      },
-    ],
-    faqs: [
-      {
-        question: {
-          'pt-BR': 'Qual o código Downloader do YouCine TV Box 2026?',
-          es: '¿Cuál es el código Downloader de YouCine TV Box 2026?',
-          en: 'What is the 2026 Downloader code for YouCine TV Box?',
-        },
-        answer: {
-          'pt-BR': 'Use o código 4928173 no aplicativo Downloader para baixar diretamente o YouCine APK v1.16.4 na sua TV Box, Android TV ou Fire TV Stick.',
-          es: 'Usa el código 4928173 en la app Downloader para descargar YouCine APK v1.16.4 directamente en tu TV Box o Fire TV Stick.',
-          en: 'Enter code 4928173 in the Downloader app to fetch YouCine APK v1.16.4 directly on TV Box, Android TV, or Fire TV Stick.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'O YouCine APK possui filmes dublados em português?',
-          es: '¿YouCine APK incluye películas dobladas y subtituladas?',
-          en: 'Does YouCine APK include Portuguese-dubbed and subtitled movies?',
-        },
-        answer: {
-          'pt-BR': 'Sim. Grande parte do catálogo conta com opção de áudio em português brasileiro (PT-BR), espanhol e áudio original com legendas sincronizadas.',
-          es: 'Sí. Gran parte del catálogo cuenta con audio en español, portugués y audio original con subtítulos sincronizados.',
-          en: 'Yes. Most titles provide Brazilian Portuguese, Spanish, and original audio tracks along with synchronized subtitles.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'Existe diferença entre o YouCine Celular e o YouCine TV?',
-          es: '¿Hay diferencia entre YouCine Celular y YouCine TV?',
-          en: 'Is there a difference between YouCine Mobile and YouCine TV?',
-        },
-        answer: {
-          'pt-BR': 'Este pacote universal v1.16.4 inclui otimização para ambos os formatos, ajustando menus e controles conforme a tela do dispositivo.',
-          es: 'Este paquete universal v1.16.4 incluye optimización para ambos formatos, adaptando los menús según la pantalla.',
-          en: 'This universal v1.16.4 build supports both screen formats, adjusting menus and navigation automatically.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'Como instalar o YouCine no Fire TV Stick sem computador?',
-          es: '¿Cómo instalar YouCine en Fire TV Stick sin computadora?',
-          en: 'How do I install YouCine on Fire TV Stick without a PC?',
-        },
-        answer: {
-          'pt-BR': 'Instale o app "Downloader by AFTVnews" na Amazon Appstore, habilite fontes desconhecidas para ele e digite 4928173 na barra de endereço.',
-          es: 'Instala "Downloader by AFTVnews" desde Amazon Appstore, activa orígenes desconocidos para la app e ingresa 4928173.',
-          en: 'Install "Downloader by AFTVnews" from the Amazon Appstore, enable unknown sources for it, and type 4928173.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'O YouCine APK consome muita memória da TV Box?',
-          es: '¿YouCine APK consume mucha memoria en la TV Box?',
-          en: 'Does YouCine APK use a lot of storage on TV Box?',
-        },
-        answer: {
-          'pt-BR': 'Não. O instalador tem apenas 38.2 MB e utiliza cache temporário inteligente, ideal para TV Boxes com 8 GB ou 16 GB de armazenamento.',
-          es: 'No. El instalador pesa solo 38.2 MB y gestiona la caché automáticamente, ideal para TV Box de 8 GB o 16 GB.',
-          en: 'No. The installer is only 38.2 MB with smart cache management, making it ideal for 8 GB or 16 GB TV Boxes.',
-        },
-      },
-    ],
-    mirrors: DEFAULT_MIRRORS,
-  },
-  {
-    slug: 'tv-express-apk',
-    name: 'TV Express APK',
-    shortName: 'TV Express',
-    version: '4.0.2',
-    size: '41.5 MB',
-    sizeBytes: 43515904,
-    category: 'tvbox-smarttv',
-    developer: 'TVE Digital Systems',
-    packageName: 'com.tvexpress.android.tve',
-    minAndroid: 'Android 5.1+',
-    architecture: 'arm64-v8a / armeabi-v7a',
-    lastUpdated: '2026-11-25',
-    license: {
-      'pt-BR': 'Gratuito (Terceiros)',
-      es: 'Gratuito (Terceros)',
-      en: 'Free (Third-Party)',
-    },
-    devices: ['Android', 'TV Box', 'Fire Stick', 'Android TV'],
-    downloaderCode: '8194620',
-    shortUrl: 'aftv.news/8194620',
-    sha256: '7e6d5c4b3a29182736455463728190a1b2c3d4e5f60718293a4b5c6d7e8f9012',
-    iconStyle: {
-      bgFrom: '#0284c7',
-      bgTo: '#0369a1',
-      accent: '#e0f2fe',
-      glyph: 'tvexpress',
-    },
-    summary: {
-      'pt-BR': 'Grade completa de canais abertos e fechados do Brasil com troca instantânea de canal, EPG detalhado e função Playback.',
-      es: 'Grilla completa de canales abiertos y de pago con cambio instantáneo de canal, guía EPG detallada y función Playback.',
-      en: 'Full Brazilian live TV lineup featuring instant zapping, detailed EPG schedule, and 7-day Playback catch-up.',
-    },
-    description: {
-      'pt-BR': 'O TV Express APK v4.0.2 (TVE) é referência em estabilidade para assistir canais ao vivo em TV Box, Fire TV Stick e smartphones Android. A atualização 4.0.2 traz zapping instantâneo abaixo de 1 segundo, organização por favoritos com bloqueio infantil, e recurso de Playback para rever programas transmitidos nos últimos 7 dias.',
-      es: 'TV Express APK v4.0.2 (TVE) es referente en estabilidad para ver canales en vivo en TV Box, Fire TV Stick y smartphones Android. Incluye cambio de canal ultrarrápido, favoritos con PIN y función Playback de 7 días.',
-      en: 'TV Express APK v4.0.2 (TVE) sets the benchmark for live channel stability on TV Box, Fire TV Stick, and Android phones. Version 4.0.2 delivers sub-second channel zapping, customizable favorites with parental PIN lock, and 7-day Playback rewind.',
-    },
-    highlights: {
-      'pt-BR': [
-        'Troca rápida de canais (zapping otimizado) com baixa latência',
-        'Função Playback para assistir à programação dos últimos 7 dias',
-        'Guia EPG completo em português com lembrete de programas',
-        'Compatível com Fire TV Stick, Mi TV Stick, BTV, HTV e Android TV',
-      ],
-      es: [
-        'Cambio rápido de canales con baja latencia',
-        'Función Playback para ver programación de los últimos 7 días',
-        'Guía EPG completa con recordatorios de programas',
-        'Compatible con Fire TV Stick, Mi TV Stick y Android TV',
-      ],
-      en: [
-        'Ultra-fast channel zapping with low-latency stream handoff',
-        '7-day Playback archive for catching up on missed broadcasts',
-        'Complete EPG schedule with customizable program reminders',
-        'Verified support across Fire TV Stick, Mi TV Stick, and Android TV',
-      ],
-    },
-    changelog: {
-      'pt-BR': [
-        'Nova engine de vídeo v4 com melhor desempenho em conexões Wi-Fi 2.4 GHz',
-        'Correção do relógio do EPG no horário oficial de Brasília',
-        'Menu lateral redesenhado para facilitar a busca por canal',
-      ],
-      es: [
-        'Nuevo motor de video v4 optimizado para redes Wi-Fi 2.4 GHz',
-        'Corrección de sincronización horaria en la guía EPG',
-        'Menú lateral rediseñado para buscar canales más rápido',
-      ],
-      en: [
-        'Upgraded v4 video engine tuned for 2.4 GHz Wi-Fi networks',
-        'Fixed EPG timezone alignment for Brasília Standard Time',
-        'Streamlined sidebar for faster channel category switching',
-      ],
-    },
-    previousVersions: [
-      {
-        version: '3.15.1',
-        date: '2026-10-01',
-        size: '40.8 MB',
-        architecture: 'arm64-v8a / armeabi-v7a',
-        notes: {
-          'pt-BR': 'Melhoria na reconexão automática após quedas breves de sinal.',
-          es: 'Mejora en la reconexión automática tras cortes breves de red.',
-          en: 'Improved automatic stream reconnect after brief Wi-Fi drops.',
-        },
-      },
-      {
-        version: '3.12.4',
-        date: '2026-08-10',
-        size: '39.6 MB',
-        architecture: 'arm64-v8a / armeabi-v7a',
-        notes: {
-          'pt-BR': 'Adicionado suporte a decodificação por software em TV Boxes antigas.',
-          es: 'Soporte añadido para decodificación por software en TV Box antiguas.',
-          en: 'Added software decoding fallback for legacy Android boxes.',
-        },
-      },
-      {
-        version: '3.09.0',
-        date: '2026-05-24',
-        size: '38.4 MB',
-        architecture: 'armeabi-v7a',
-        notes: {
-          'pt-BR': 'Versão estável clássica com interface compacta.',
-          es: 'Versión estable clásica con interfaz compacta.',
-          en: 'Classic stable release with compact remote menu.',
-        },
-      },
-    ],
-    faqs: [
-      {
-        question: {
-          'pt-BR': 'Qual é o código Downloader para baixar o TV Express v4.0.2?',
-          es: '¿Cuál es el código Downloader para descargar TV Express v4.0.2?',
-          en: 'What is the Downloader code for TV Express v4.0.2?',
-        },
-        answer: {
-          'pt-BR': 'O código atualizado no app Downloader é 8194620. Digite o número na barra do Downloader e confirme para iniciar o download automático do APK.',
-          es: 'El código actualizado en Downloader es 8194620. Escríbelo en la barra de Downloader y confirma para descargar el APK.',
-          en: 'The current Downloader code is 8194620. Enter it in the Downloader address bar and click Go to fetch the installer.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'O TV Express funciona em Smart TV Samsung ou LG?',
-          es: '¿TV Express funciona en Smart TV Samsung o LG?',
-          en: 'Does TV Express run on Samsung Tizen or LG webOS Smart TVs?',
-        },
-        answer: {
-          'pt-BR': 'Arquivos APK funcionam exclusivamente em sistemas Android (Android TV, Google TV, TV Box e Fire TV Stick). Para TVs Samsung ou LG, é necessário conectar uma TV Box ou Fire Stick.',
-          es: 'Los archivos APK funcionan solo en Android (Android TV, Google TV, TV Box y Fire Stick). En TVs Samsung o LG se requiere una TV Box o Fire Stick.',
-          en: 'APK files only install on Android-based systems (Android TV, Google TV, TV Box, Fire TV Stick). Samsung or LG TVs require an external streaming stick or box.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'Como atualizar o TV Express sem perder minha conta logada?',
-          es: '¿Cómo actualizar TV Express sin perder mi sesión?',
-          en: 'How do I update TV Express without losing my login?',
-        },
-        answer: {
-          'pt-BR': 'Instale a versão v4.0.2 diretamente sobre a anterior sem desinstalar. Caso precise reinstalar do zero, basta entrar novamente com seu e-mail ou código de recarga.',
-          es: 'Instala la versión v4.0.2 directamente encima sin desinstalar. Si reinstalas desde cero, vuelve a iniciar sesión con tu cuenta.',
-          en: 'Install v4.0.2 directly over your existing installation. If performing a clean install, sign back in with your registered account.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'O que fazer se o canal travar ou ficar sem som?',
-          es: '¿Qué hacer si un canal se congela o no tiene sonido?',
-          en: 'What should I do if a channel buffers or has no audio?',
-        },
-        answer: {
-          'pt-BR': 'Abra as configurações do player no controle remoto e alterne entre decodificação Hardware (HW) e Software (SW), ou limpe o cache do app nas configurações do Android.',
-          es: 'Abre ajustes del reproductor y alterna entre decodificación por Hardware (HW) y Software (SW), o limpia la caché en ajustes de Android.',
-          en: 'Switch between Hardware (HW) and Software (SW) decoding inside player settings, or clear the app cache in Android settings.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'O TV Express v4.0.2 é compatível com controle remoto padrão?',
-          es: '¿TV Express v4.0.2 es compatible con control remoto estándar?',
-          en: 'Is TV Express v4.0.2 compatible with standard TV remotes?',
-        },
-        answer: {
-          'pt-BR': 'Sim, todos os menus, grade de canais, favoritos e guia EPG respondem às setas direcionais (D-pad) sem necessidade de mouse air.',
-          es: 'Sí, todos los menús, la guía y los favoritos funcionan con las flechas direccionales sin necesidad de ratón.',
-          en: 'Yes, every menu, channel list, favorite group, and EPG screen works natively with standard D-pad arrows.',
-        },
-      },
-    ],
-    mirrors: DEFAULT_MIRRORS,
-  },
-  {
-    slug: 'redplay-apk',
-    name: 'RedPlay APK',
-    shortName: 'RedPlay',
-    version: '2.8.1',
-    size: '34.9 MB',
-    sizeBytes: 36595302,
-    category: 'tvbox-smarttv',
-    developer: 'RedPlay Streaming Tech',
-    packageName: 'com.redplay.live.tv',
-    minAndroid: 'Android 5.1+',
-    architecture: 'arm64-v8a / armeabi-v7a',
-    lastUpdated: '2026-11-25',
-    license: {
-      'pt-BR': 'Gratuito (Terceiros)',
-      es: 'Gratuito (Terceros)',
-      en: 'Free (Third-Party)',
-    },
-    devices: ['Android', 'TV Box', 'Fire Stick', 'Android TV'],
-    downloaderCode: '5472918',
-    shortUrl: 'aftv.news/5472918',
-    sha256: '3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d',
-    iconStyle: {
-      bgFrom: '#e11d48',
-      bgTo: '#881337',
-      accent: '#ffe4e6',
-      glyph: 'redplay',
-    },
-    summary: {
-      'pt-BR': 'Aplicativo ultraleve de canais ao vivo e esportes com abertura rápida e excelente estabilidade em TV Boxes de entrada.',
-      es: 'Aplicación ultraligera de canales en vivo y deportes con apertura rápida y gran estabilidad en TV Box básicas.',
-      en: 'Ultra-lightweight live TV and sports streaming app built for instant startup and smooth decoding on entry-level TV Boxes.',
-    },
-    description: {
-      'pt-BR': 'O RedPlay APK v2.8.1 é reconhecido no Brasil pela leveza e rapidez no carregamento de canais ao vivo, esportes, notícias e variedades. Com apenas 34.9 MB, consome pouquíssima RAM e roda perfeitamente em TV Boxes com 1 GB ou 2 GB de memória, além de Amazon Fire TV Stick e celulares Android.',
-      es: 'RedPlay APK v2.8.1 destaca por su ligereza y rapidez al cargar canales en vivo, deportes y noticias. Con solo 34.9 MB, funciona con gran fluidez incluso en TV Box de 1 GB o 2 GB de RAM.',
-      en: 'RedPlay APK v2.8.1 is prized across Brazil for its lightweight footprint and instant channel load times. Weighing just 34.9 MB, it runs smoothly on 1 GB and 2 GB RAM TV Boxes, Fire TV Sticks, and Android phones alike.',
-    },
-    highlights: {
-      'pt-BR': [
-        'App ultraleve (34.9 MB) otimizado para TV Boxes com pouca memória',
-        'Organização intuitiva por categorias: Esportes, Filmes, Notícias e Infantil',
-        'Suporte a múltiplos players internos com troca rápida de áudio',
-        'Código Downloader 5472918 verificado para instalação direta',
-      ],
-      es: [
-        'Aplicación ultraligera (34.9 MB) optimizada para TV Box básicas',
-        'Categorías claras: Deportes, Películas, Noticias e Infantil',
-        'Múltiples reproductores internos con cambio rápido de audio',
-        'Código Downloader 5472918 verificado para instalación directa',
-      ],
-      en: [
-        'Compact 34.9 MB footprint built for low-RAM TV Boxes',
-        'Clean channel grouping across Sports, Movies, News, and Kids',
-        'Built-in player switching with hardware acceleration toggles',
-        'Verified Downloader code 5472918 for direct TV sideloading',
-      ],
-    },
-    changelog: {
-      'pt-BR': [
-        'Redução de 25% no tempo de inicialização em Android TV',
-        'Ajuste no buffer adaptativo para conexões móveis e Wi-Fi oscilantes',
-        'Correções de tradução no menu de configurações em português',
-      ],
-      es: [
-        'Reducción del 25% en el tiempo de inicio en Android TV',
-        'Ajuste del buffer adaptativo para redes Wi-Fi inestables',
-        'Correcciones menores en el menú de configuración',
-      ],
-      en: [
-        '25% faster cold launch time on Android TV devices',
-        'Improved adaptive buffering on fluctuating Wi-Fi networks',
-        'Localized settings refinements and remote focus fixes',
-      ],
-    },
-    previousVersions: [
-      {
-        version: '2.7.5',
-        date: '2026-09-29',
-        size: '34.2 MB',
-        architecture: 'arm64-v8a / armeabi-v7a',
-        notes: {
-          'pt-BR': 'Novo filtro rápido na lista de canais favoritos.',
-          es: 'Nuevo filtro rápido en la lista de canales favoritos.',
-          en: 'Added quick filter inside the favorite channels drawer.',
-        },
-      },
-      {
-        version: '2.6.9',
-        date: '2026-07-18',
-        size: '33.6 MB',
-        architecture: 'arm64-v8a / armeabi-v7a',
-        notes: {
-          'pt-BR': 'Estabilidade aprimorada em canais de esportes em 60 fps.',
-          es: 'Estabilidad mejorada en canales deportivos a 60 fps.',
-          en: 'Improved frame pacing on 60 fps sports channels.',
-        },
-      },
-      {
-        version: '2.5.4',
-        date: '2026-04-21',
-        size: '32.1 MB',
-        architecture: 'armeabi-v7a',
-        notes: {
-          'pt-BR': 'Compilação clássica 32-bit para boxes MXQ Pro.',
-          es: 'Compilación clásica de 32 bits para boxes MXQ Pro.',
-          en: 'Classic 32-bit release compatible with legacy MXQ Pro boxes.',
-        },
-      },
-    ],
-    faqs: [
-      {
-        question: {
-          'pt-BR': 'Qual o código Downloader do RedPlay APK v2.8.1?',
-          es: '¿Cuál es el código Downloader de RedPlay APK v2.8.1?',
-          en: 'What is the Downloader code for RedPlay APK v2.8.1?',
-        },
-        answer: {
-          'pt-BR': 'Digite o código 5472918 no aplicativo Downloader em sua TV Box ou Fire TV Stick para baixar a versão oficial v2.8.1 diretamente.',
-          es: 'Ingresa el código 5472918 en la aplicación Downloader de tu TV Box o Fire TV Stick para bajar la versión v2.8.1.',
-          en: 'Enter 5472918 inside the Downloader app on your TV Box or Fire TV Stick to download v2.8.1 directly.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'O RedPlay funciona em TV Box MXQ Pro 4K?',
-          es: '¿RedPlay funciona en TV Box MXQ Pro 4K?',
-          en: 'Does RedPlay work on MXQ Pro 4K TV Boxes?',
-        },
-        answer: {
-          'pt-BR': 'Sim. O RedPlay v2.8.1 inclui bibliotecas armeabi-v7a e arm64-v8a, garantindo compatibilidade com MXQ Pro, TX3, TX9, Fire Stick e Xiaomi Mi Box.',
-          es: 'Sí. RedPlay v2.8.1 incluye soporte armeabi-v7a y arm64-v8a, ideal para MXQ Pro, TX3, TX9, Fire Stick y Mi Box.',
-          en: 'Yes. RedPlay v2.8.1 bundles both armeabi-v7a and arm64-v8a libraries, supporting MXQ Pro, TX3, Fire Stick, and Mi Box.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'Posso instalar o RedPlay no meu celular Android?',
-          es: '¿Puedo instalar RedPlay en mi teléfono Android?',
-          en: 'Can I install RedPlay on my Android smartphone?',
-        },
-        answer: {
-          'pt-BR': 'Sim, baixe o APK pelo navegador do celular, habilite "Instalar apps desconhecidos" nas configurações e conclua a instalação em segundos.',
-          es: 'Sí, descarga el APK desde el navegador, habilita "Instalar apps desconocidas" y completa la instalación en segundos.',
-          en: 'Yes, download the APK via your mobile browser, allow unknown app installs, and install in seconds.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'Como verificar a integridade do arquivo RedPlay APK?',
-          es: '¿Cómo verificar la integridad del archivo RedPlay APK?',
-          en: 'How can I verify the integrity of the RedPlay APK file?',
-        },
-        answer: {
-          'pt-BR': 'Na página de download do MyAPK4U exibimos o código SHA-256 completo do arquivo para que você possa validar sua autenticidade antes de instalar.',
-          es: 'En la página de descarga de MyAPK4U mostramos el checksum SHA-256 completo para validar la autenticidad del paquete.',
-          en: 'On the MyAPK4U download page, we publish the full SHA-256 checksum so you can verify file integrity before installing.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'O aplicativo recebe atualizações automáticas?',
-          es: '¿La aplicación recibe actualizaciones automáticas?',
-          en: 'Does the app update automatically?',
-        },
-        answer: {
-          'pt-BR': 'O app avisa quando há nova versão, mas você também pode baixar o APK atualizado manualmente aqui no MyAPK4U sempre que quiser garantir a compilação mais recente.',
-          es: 'La app notifica nuevas versiones, aunque siempre puedes descargar el APK actualizado aquí en MyAPK4U.',
-          en: 'The app prompts on major updates, and you can also download verified updates manually right here on MyAPK4U.',
-        },
-      },
-    ],
-    mirrors: DEFAULT_MIRRORS,
-  },
-  {
-    slug: 'my-family-cinema-mfc-apk',
-    name: 'My Family Cinema (MFC) APK',
-    shortName: 'My Family Cinema',
-    version: '3.5.0',
-    size: '52.4 MB',
-    sizeBytes: 54945382,
-    category: 'streaming-tv',
-    developer: 'MFC Cloud Media',
-    packageName: 'com.mfc.android.cinema',
-    minAndroid: 'Android 5.1+',
-    architecture: 'arm64-v8a / armeabi-v7a',
-    lastUpdated: '2026-11-25',
-    license: {
-      'pt-BR': 'Gratuito (Terceiros)',
-      es: 'Gratuito (Terceros)',
-      en: 'Free (Third-Party)',
-    },
-    devices: ['Android', 'TV Box', 'Fire Stick', 'Android TV'],
-    downloaderCode: '3109482',
-    shortUrl: 'aftv.news/3109482',
-    sha256: '5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f',
-    iconStyle: {
-      bgFrom: '#f59e0b',
-      bgTo: '#b45309',
-      accent: '#fffbeb',
-      glyph: 'mfc',
-    },
-    summary: {
-      'pt-BR': 'Player pessoal de mídia na nuvem com sinopses em português, avaliação IMDb, coleções temáticas e suporte a 4K HDR.',
-      es: 'Reproductor multimedia personal en la nube con sinopsis, calificaciones IMDb, colecciones temáticas y soporte 4K HDR.',
-      en: 'Personal cloud media player with rich metadata, IMDb ratings, curated collections, and 4K HDR playback.',
-    },
-    description: {
-      'pt-BR': 'O My Family Cinema (MFC) APK v3.5.0 é o reprodutor multimídia na nuvem preferido dos usuários de TV Box e Android TV no Brasil. Ele organiza automaticamente suas nuvens pessoais de filmes e séries com capas em alta resolução, trailers, notas do IMDb, perfis familiares com controle parental e suporte a legendas inteligentes.',
-      es: 'My Family Cinema (MFC) APK v3.5.0 es el reproductor multimedia en la nube favorito para TV Box y Android TV. Organiza tus nubes personales con carátulas HD, tráilers, notas de IMDb y perfiles familiares.',
-      en: 'My Family Cinema (MFC) APK v3.5.0 is a flagship cloud media organizer for TV Box and Android TV. It automatically enriches your personal media clouds with HD posters, trailers, IMDb ratings, family profiles, and smart multi-language subtitles.',
-    },
-    highlights: {
-      'pt-BR': [
-        'Organização automática de nuvens pessoais com capas, elenco e notas IMDb',
-        'Suporte a múltiplos perfis de usuário e modo infantil protegido',
-        'Reprodução fluida em 4K Ultra HD com som Dolby Digital 5.1',
-        'Compatível com celular Android, TV Box, Fire TV Stick e Google TV',
-      ],
-      es: [
-        'Organización automática de nubes personales con carátulas y notas IMDb',
-        'Múltiples perfiles de usuario y modo infantil protegido',
-        'Reproducción fluida en 4K Ultra HD con audio Dolby Digital 5.1',
-        'Compatible con Android, TV Box, Fire TV Stick y Google TV',
-      ],
-      en: [
-        'Automatic cloud metadata enrichment with posters, cast, and IMDb scores',
-        'Multi-user household profiles with dedicated Kids safety mode',
-        'Smooth 4K Ultra HD playback with Dolby Digital 5.1 passthrough',
-        'Full support for Android mobile, TV Box, Fire Stick, and Google TV',
-      ],
-    },
-    changelog: {
-      'pt-BR': [
-        'Sincronização 2x mais rápida ao importar novas nuvens de mídia',
-        'Novo painel de seleção rápida de faixas de áudio e legendas',
-        'Melhoria na renderização de capas em TVs 4K OLED/QLED',
-      ],
-      es: [
-        'Sincronización 2x más rápida al importar nuevas nubes multimedia',
-        'Nuevo selector rápido de pistas de audio y subtítulos',
-        'Mejor renderizado de portadas en pantallas 4K',
-      ],
-      en: [
-        '2x faster library indexing when importing personal media clouds',
-        'Redesigned quick switcher for audio tracks and subtitles',
-        'Sharper artwork rendering on 4K TV displays',
-      ],
-    },
-    previousVersions: [
-      {
-        version: '3.4.2',
-        date: '2026-10-08',
-        size: '51.6 MB',
-        architecture: 'arm64-v8a / armeabi-v7a',
-        notes: {
-          'pt-BR': 'Correção na retomada automática de episódios de séries.',
-          es: 'Corrección al reanudar episodios automáticamente.',
-          en: 'Fixed automatic episode resume timestamp sync.',
-        },
-      },
-      {
-        version: '3.3.0',
-        date: '2026-08-03',
-        size: '50.1 MB',
-        architecture: 'arm64-v8a / armeabi-v7a',
-        notes: {
-          'pt-BR': 'Adicionadas novas coleções editoriais e filtros por estúdio.',
-          es: 'Nuevas colecciones editoriales y filtros por estudio.',
-          en: 'Added curated collections and studio filter views.',
-        },
-      },
-      {
-        version: '3.1.8',
-        date: '2026-05-12',
-        size: '48.9 MB',
-        architecture: 'armeabi-v7a',
-        notes: {
-          'pt-BR': 'Versão estável anterior compatível com Android 5.1.',
-          es: 'Versión estable anterior compatible con Android 5.1.',
-          en: 'Previous stable build supporting Android 5.1 devices.',
-        },
-      },
-    ],
-    faqs: [
-      {
-        question: {
-          'pt-BR': 'Qual o código Downloader atualizado do My Family Cinema (MFC)?',
-          es: '¿Cuál es el código Downloader actualizado de My Family Cinema (MFC)?',
-          en: 'What is the updated Downloader code for My Family Cinema (MFC)?',
-        },
-        answer: {
-          'pt-BR': 'O código atualizado no aplicativo Downloader para o MFC v3.5.0 é 3109482. Basta inserir na barra principal do Downloader na TV Box ou Fire Stick.',
-          es: 'El código actualizado en Downloader para MFC v3.5.0 es 3109482. Ingrésalo en la barra principal de Downloader en tu TV Box o Fire Stick.',
-          en: 'The current Downloader code for MFC v3.5.0 is 3109482. Enter it in the Downloader app on your TV Box or Fire Stick.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'O My Family Cinema já vem com conteúdo ou precisa de nuvem?',
-          es: '¿My Family Cinema incluye contenido o necesita una nube?',
-          en: 'Does My Family Cinema include built-in content or require a cloud?',
-        },
-        answer: {
-          'pt-BR': 'O MFC é um reprodutor pessoal de mídia. Ele organiza os arquivos armazenados nas suas próprias nuvens ou drives vinculados ao aplicativo.',
-          es: 'MFC es un reproductor multimedia personal que organiza los archivos de tus propias nubes vinculadas.',
-          en: 'MFC is a personal media player that indexes and plays content from your own linked cloud storage sources.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'Qual a diferença entre My Family Cinema e Eppi Cinema?',
-          es: '¿Cuál es la diferencia entre My Family Cinema y Eppi Cinema?',
-          en: 'What is the difference between My Family Cinema and Eppi Cinema?',
-        },
-        answer: {
-          'pt-BR': 'Ambos compartilham uma experiência semelhante de reprodutor na nuvem; o Eppi Cinema surgiu como uma evolução moderna com foco em interface renovada, enquanto o MFC mantém a linha clássica amplamente suportada.',
-          es: 'Ambos comparten una experiencia similar en la nube; Eppi Cinema ofrece una interfaz renovada, mientras MFC conserva la línea clásica ampliamente compatible.',
-          en: 'Both deliver a cloud media player experience; Eppi Cinema introduces a modernized visual engine while MFC preserves the classic widely supported interface.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'O MFC v3.5.0 suporta legendas externas SRT?',
-          es: '¿MFC v3.5.0 soporta subtítulos externos SRT?',
-          en: 'Does MFC v3.5.0 support external SRT subtitles?',
-        },
-        answer: {
-          'pt-BR': 'Sim. Além das legendas automáticas da nuvem, você pode ajustar tamanho, posição vertical, atraso e idioma direto pelo controle remoto.',
-          es: 'Sí. Además de subtítulos automáticos, puedes ajustar tamaño, posición, sincronía e idioma desde el control remoto.',
-          en: 'Yes. Alongside automatic subtitles, you can customize font size, vertical offset, timing sync, and language via remote.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'Posso usar o MFC no Chromecast com Google TV?',
-          es: '¿Puedo usar MFC en Chromecast con Google TV?',
-          en: 'Can I install MFC on Chromecast with Google TV?',
-        },
-        answer: {
-          'pt-BR': 'Sim. Instale o Downloader pela Google Play Store do Chromecast, habilite fontes desconhecidas e utilize o código 3109482.',
-          es: 'Sí. Instala Downloader desde Google Play en tu Chromecast, habilita fuentes desconocidas y usa el código 3109482.',
-          en: 'Yes. Install Downloader from Google Play on Chromecast, enable unknown app installs, and enter code 3109482.',
-        },
-      },
-    ],
-    mirrors: DEFAULT_MIRRORS,
-  },
-  {
-    slug: 'eppi-cinema-apk',
-    name: 'Eppi Cinema APK',
-    shortName: 'Eppi Cinema',
-    version: '2.1.0',
-    size: '49.3 MB',
-    sizeBytes: 51694796,
-    category: 'streaming-tv',
-    developer: 'Eppi Media Labs',
-    packageName: 'com.eppicinema.android.tv',
-    minAndroid: 'Android 6.0+',
-    architecture: 'arm64-v8a / armeabi-v7a',
-    lastUpdated: '2026-11-25',
-    license: {
-      'pt-BR': 'Gratuito (Terceiros)',
-      es: 'Gratuito (Terceros)',
-      en: 'Free (Third-Party)',
-    },
-    devices: ['Android', 'TV Box', 'Fire Stick', 'Android TV'],
-    downloaderCode: '9264105',
-    shortUrl: 'aftv.news/9264105',
-    sha256: '8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b',
-    iconStyle: {
-      bgFrom: '#059669',
-      bgTo: '#064e3b',
-      accent: '#d1fae5',
-      glyph: 'eppi',
-    },
-    summary: {
-      'pt-BR': 'A nova geração de cinema na nuvem com visual renovado, carregamento instantâneo de nuvens e suporte a 4K HDR10.',
-      es: 'La nueva generación de cine en la nube con diseño renovado, carga instantánea de nubes y soporte 4K HDR10.',
-      en: 'Next-generation cloud media player featuring a sleek redesigned UI, fast cloud indexing, and 4K HDR10 support.',
-    },
-    description: {
-      'pt-BR': 'O Eppi Cinema APK v2.1.0 é a evolução moderna dos reprodutores de cinema na nuvem para Android TV, Fire TV Stick, TV Box e smartphones. Com motor gráfico mais ágil, sistema de busca inteligente por ator ou diretor, recomendações personalizadas e compatibilidade total com nuvens importadas, entrega qualidade de imagem impecável em telas grandes.',
-      es: 'Eppi Cinema APK v2.1.0 es la evolución moderna de los reproductores de cine en la nube para Android TV, Fire Stick y móviles. Destaca por su interfaz fluida, búsqueda por actor/director y calidad 4K HDR10.',
-      en: 'Eppi Cinema APK v2.1.0 is the modern successor in cloud cinema players for Android TV, Fire TV Stick, TV Box, and phones. Equipped with a fluid rendering engine, cast & director search, and full 4K HDR10 playback, it shines on large living-room screens.',
-    },
-    highlights: {
-      'pt-BR': [
-        'Interface moderna de alta definição projetada para TVs 4K e smartphones',
-        'Importação simplificada de nuvens de mídia com sincronização instantânea',
-        'Decodificação nativa H.265 / AV1 com suporte a HDR10 e legendas dinâmicas',
-        'Código Downloader 9264105 pronto para TV Box e Fire TV Stick',
-      ],
-      es: [
-        'Interfaz moderna de alta definición pensada para TVs 4K y móviles',
-        'Importación simplificada de nubes con sincronización instantánea',
-        'Decodificación nativa H.265 / AV1 con HDR10 y subtítulos dinámicos',
-        'Código Downloader 9264105 listo para TV Box y Fire TV Stick',
-      ],
-      en: [
-        'Modern high-DPI interface tailored for 4K TVs and smartphones',
-        'Streamlined personal cloud import with instant library syncing',
-        'Native H.265 / AV1 decoding with HDR10 and dynamic subtitles',
-        'Dedicated Downloader code 9264105 for TV Box and Fire Stick',
-      ],
-    },
-    changelog: {
-      'pt-BR': [
-        'Suporte aprimorado ao codec AV1 em Fire TV Stick 4K e Google TV',
-        'Novo modo "Continuar Assistindo" fixado na tela inicial',
-        'Correções de contraste e navegação por controle remoto',
-      ],
-      es: [
-        'Soporte mejorado para el códec AV1 en Fire TV Stick 4K y Google TV',
-        'Nuevo módulo "Seguir viendo" en la pantalla de inicio',
-        'Mejoras de navegación con control remoto',
-      ],
-      en: [
-        'Expanded AV1 codec hardware decoding on Fire TV Stick 4K and Google TV',
-        'Pinned "Continue Watching" row on the home screen',
-        'Refined remote focus states and contrast polish',
-      ],
-    },
-    previousVersions: [
-      {
-        version: '2.0.4',
-        date: '2026-10-14',
-        size: '48.5 MB',
-        architecture: 'arm64-v8a / armeabi-v7a',
-        notes: {
-          'pt-BR': 'Lançamento da interface v2 com novo menu lateral recolhível.',
-          es: 'Estreno de la interfaz v2 con nuevo menú lateral desplegable.',
-          en: 'Introduced the v2 interface with collapsible sidebar navigation.',
-        },
-      },
-      {
-        version: '1.9.2',
-        date: '2026-08-25',
-        size: '46.8 MB',
-        architecture: 'arm64-v8a / armeabi-v7a',
-        notes: {
-          'pt-BR': 'Melhoria na compatibilidade com contas migradas e favoritos.',
-          es: 'Mejor compatibilidad con cuentas migradas y favoritos.',
-          en: 'Improved compatibility with migrated profiles and watchlists.',
-        },
-      },
-      {
-        version: '1.8.0',
-        date: '2026-06-04',
-        size: '45.2 MB',
-        architecture: 'arm64-v8a / armeabi-v7a',
-        notes: {
-          'pt-BR': 'Otimização do player interno para vídeos com múltiplos áudios.',
-          es: 'Optimización del reproductor para videos con múltiples pistas de audio.',
-          en: 'Player optimization for multi-track audio containers.',
-        },
-      },
-    ],
-    faqs: [
-      {
-        question: {
-          'pt-BR': 'Qual é o código Downloader oficial do Eppi Cinema v2.1.0?',
-          es: '¿Cuál es el código Downloader oficial de Eppi Cinema v2.1.0?',
-          en: 'What is the official Downloader code for Eppi Cinema v2.1.0?',
-        },
-        answer: {
-          'pt-BR': 'Use o código 9264105 no aplicativo Downloader para baixar e instalar o Eppi Cinema APK v2.1.0 na sua TV Box, Android TV ou Fire Stick.',
-          es: 'Usa el código 9264105 en la app Downloader para descargar e instalar Eppi Cinema APK v2.1.0 en tu TV Box o Fire Stick.',
-          en: 'Enter code 9264105 in the Downloader app to download and install Eppi Cinema APK v2.1.0 on TV Box, Android TV, or Fire Stick.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'Minhas nuvens antigas funcionam no Eppi Cinema APK?',
-          es: '¿Mis nubes anteriores funcionan en Eppi Cinema APK?',
-          en: 'Do my existing media clouds work in Eppi Cinema APK?',
-        },
-        answer: {
-          'pt-BR': 'Sim. O Eppi Cinema v2.1.0 mantém compatibilidade com os formatos padrão de importação de nuvem, preservando suas listas e histórico.',
-          es: 'Sí. Eppi Cinema v2.1.0 mantiene compatibilidad con los formatos estándar de importación de nubes y listas.',
-          en: 'Yes. Eppi Cinema v2.1.0 supports standard personal cloud formats while keeping your watchlists organized.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'O Eppi Cinema funciona em celular Android?',
-          es: '¿Eppi Cinema funciona en celular Android?',
-          en: 'Does Eppi Cinema work on Android phones?',
-        },
-        answer: {
-          'pt-BR': 'Sim, o instalador universal inclui suporte a telas sensíveis ao toque com modo retrato e paisagem, além de espelhamento em redes locais.',
-          es: 'Sí, el instalador universal admite pantallas táctiles en modo vertical y horizontal.',
-          en: 'Yes, the universal APK supports touch navigation in portrait and landscape modes.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'Preciso de Android 6.0 ou superior para rodar o Eppi Cinema?',
-          es: '¿Necesito Android 6.0 o superior para usar Eppi Cinema?',
-          en: 'Does Eppi Cinema require Android 6.0 or higher?',
-        },
-        answer: {
-          'pt-BR': 'Sim, a versão 2.1.0 exige Android 6.0+ para aproveitar os recursos modernos de decodificação HDR e segurança TLS atualizada.',
-          es: 'Sí, la versión 2.1.0 requiere Android 6.0+ para aprovechar la decodificación HDR y seguridad moderna.',
-          en: 'Yes, version 2.1.0 requires Android 6.0+ for modern HDR decoding and updated TLS security protocols.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'O arquivo do Eppi Cinema no MyAPK4U é livre de vírus?',
-          es: '¿El archivo de Eppi Cinema en MyAPK4U está libre de virus?',
-          en: 'Is the Eppi Cinema APK on MyAPK4U verified clean?',
-        },
-        answer: {
-          'pt-BR': 'Sim. Validamos cada APK com verificação de assinatura e hash SHA-256 exibido transparentemente na página de download.',
-          es: 'Sí. Validamos cada APK con verificación de firma y hash SHA-256 visible en la página de descarga.',
-          en: 'Yes. Every APK is verified by digital signature and published alongside its full SHA-256 hash on the download page.',
-        },
-      },
-    ],
-    mirrors: DEFAULT_MIRRORS,
-  },
-  {
-    slug: 'futemax-tv-apk',
-    name: 'Futemax TV APK',
-    shortName: 'Futemax TV',
-    version: '5.1.2',
-    size: '24.6 MB',
-    sizeBytes: 25794969,
-    category: 'ferramentas',
-    developer: 'Futemax Sports Mobile',
-    packageName: 'com.futemax.tv.live',
-    minAndroid: 'Android 5.0+',
-    architecture: 'arm64-v8a / armeabi-v7a',
-    lastUpdated: '2026-11-25',
-    license: {
-      'pt-BR': 'Gratuito (Terceiros)',
-      es: 'Gratuito (Terceros)',
-      en: 'Free (Third-Party)',
-    },
-    devices: ['Android', 'TV Box', 'Fire Stick'],
-    downloaderCode: '2058374',
-    shortUrl: 'aftv.news/2058374',
-    sha256: '2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e',
-    iconStyle: {
-      bgFrom: '#16a34a',
-      bgTo: '#14532d',
-      accent: '#dcfce7',
-      glyph: 'futemax',
-    },
-    summary: {
-      'pt-BR': 'Acompanhe jogos ao vivo do Brasileirão, Libertadores, Champions League e UFC com grade esportiva leve e múltiplos links.',
-      es: 'Sigue partidos en vivo de Brasileirão, Libertadores, Champions League y UFC con agenda deportiva ligera y múltiples enlaces.',
-      en: 'Follow live football from Brasileirão, Libertadores, Champions League, and UFC with a lightweight match schedule and multi-link player.',
-    },
-    description: {
-      'pt-BR': 'O Futemax TV APK v5.1.2 reúne a agenda diária de futebol nacional e internacional, lutas do UFC e esportes ao vivo em um aplicativo leve de apenas 24.6 MB. Com múltiplos players alternativos para cada partida, modo tela cheia sem bordas e suporte a Chromecast/TV Box, é o companheiro ideal para os dias de jogo no Brasil.',
-      es: 'Futemax TV APK v5.1.2 reúne la agenda diaria de fútbol nacional e internacional, UFC y deportes en vivo en una app ligera de 24.6 MB con múltiples enlaces de respaldo por partido.',
-      en: 'Futemax TV APK v5.1.2 brings together daily live football schedules, UFC cards, and major tournaments in a nimble 24.6 MB package featuring multi-mirror streams and full-screen casting support.',
-    },
-    highlights: {
-      'pt-BR': [
-        'Agenda esportiva atualizada diariamente (Brasileirão, Libertadores, Champions)',
-        'Múltiplas opções de servidor (Opção 1, 2 e 3) para cada partida ao vivo',
-        'Aplicativo superleve (24.6 MB) que roda em qualquer Android 5.0+',
-        'Player integrado com modo Picture-in-Picture (PiP) no celular',
-      ],
-      es: [
-        'Agenda deportiva actualizada a diario (Libertadores, Champions, ligas)',
-        'Múltiples servidores alternativos por cada partido en vivo',
-        'Aplicación ultraligera (24.6 MB) compatible desde Android 5.0',
-        'Reproductor integrado con modo ventana flotante (PiP)',
-      ],
-      en: [
-        'Daily live sports schedule covering Brasileirão, Libertadores, and UCL',
-        'Multiple backup stream options per live match for reliability',
-        'Lightweight 24.6 MB app running smoothly on Android 5.0+',
-        'Built-in player supporting Picture-in-Picture (PiP) multitasking',
-      ],
-    },
-    changelog: {
-      'pt-BR': [
-        'Novo player interno com carregamento mais rápido nos horários de pico',
-        'Adicionada notificação opcional 15 minutos antes do início dos jogos',
-        'Melhoria na adaptação de tela para TV Box e Fire TV Stick',
-      ],
-      es: [
-        'Nuevo reproductor interno más rápido en horarios pico',
-        'Notificación opcional 15 minutos antes de cada partido',
-        'Mejor adaptación visual en TV Box y Fire TV Stick',
-      ],
-      en: [
-        'Faster internal stream player engineered for peak match traffic',
-        'Optional 15-minute pre-kickoff match alerts',
-        'Improved widescreen scaling for TV Box and Fire TV Stick',
-      ],
-    },
-    previousVersions: [
-      {
-        version: '5.0.8',
-        date: '2026-10-19',
-        size: '24.1 MB',
-        architecture: 'arm64-v8a / armeabi-v7a',
-        notes: {
-          'pt-BR': 'Ajuste nos links alternativos e estabilidade em redes 4G.',
-          es: 'Ajuste en enlaces alternativos y estabilidad en redes 4G.',
-          en: 'Mirror failover refinements and 4G network stability.',
-        },
-      },
-      {
-        version: '4.9.4',
-        date: '2026-08-30',
-        size: '23.4 MB',
-        architecture: 'arm64-v8a / armeabi-v7a',
-        notes: {
-          'pt-BR': 'Redução de uso de dados móveis durante transmissões ao vivo.',
-          es: 'Menor consumo de datos móviles durante transmisiones en vivo.',
-          en: 'Lower mobile data footprint during live matches.',
-        },
-      },
-      {
-        version: '4.8.1',
-        date: '2026-06-11',
-        size: '22.8 MB',
-        architecture: 'armeabi-v7a',
-        notes: {
-          'pt-BR': 'Versão clássica para celulares mais antigos com Android 5.0.',
-          es: 'Versión clásica para teléfonos más antiguos con Android 5.0.',
-          en: 'Classic build for older Android 5.0 smartphones.',
-        },
-      },
-    ],
-    faqs: [
-      {
-        question: {
-          'pt-BR': 'Qual o código Downloader do Futemax TV APK v5.1.2?',
-          es: '¿Cuál es el código Downloader de Futemax TV APK v5.1.2?',
-          en: 'What is the Downloader code for Futemax TV APK v5.1.2?',
-        },
-        answer: {
-          'pt-BR': 'O código atualizado no aplicativo Downloader é 2058374. Digite esse número no Downloader em sua TV Box ou Fire Stick para instalar diretamente.',
-          es: 'El código actualizado en Downloader es 2058374. Ingrésalo en tu TV Box o Fire Stick para instalarlo directamente.',
-          en: 'Enter code 2058374 inside Downloader on your TV Box or Fire Stick to download and install Futemax TV v5.1.2.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'O Futemax TV APK precisa de cadastro ou login?',
-          es: '¿Futemax TV APK requiere registro o inicio de sesión?',
-          en: 'Does Futemax TV APK require account registration?',
-        },
-        answer: {
-          'pt-BR': 'Não. Basta instalar o aplicativo, abrir a agenda de jogos do dia e escolher a transmissão desejada.',
-          es: 'No. Solo instala la app, abre la agenda de partidos del día y selecciona la transmisión.',
-          en: 'No. Simply install the app, open the daily match schedule, and pick your stream.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'Por que às vezes o jogo cai durante o intervalo?',
-          es: '¿Por qué a veces se detiene la transmisión durante el descanso?',
-          en: 'Why can a stream occasionally pause during peak matches?',
-        },
-        answer: {
-          'pt-BR': 'Em partidas muito disputadas, alguns servidores ficam sobrecarregados. Basta tocar em "Opção 2" ou "Opção 3" dentro do player para trocar de servidor instantaneamente.',
-          es: 'En partidos de alta audiencia algunos servidores se saturan. Solo cambia a "Opción 2" u "Opción 3" dentro del reproductor.',
-          en: 'During high-traffic derbies, a mirror may saturate. Switch to "Option 2" or "Option 3" inside the player to resume smoothly.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'É possível assistir no modo tela cheia na TV Box?',
-          es: '¿Se puede ver en pantalla completa en TV Box?',
-          en: 'Can I watch full-screen on a TV Box?',
-        },
-        answer: {
-          'pt-BR': 'Sim, a versão v5.1.2 ajusta automaticamente a proporção 16:9 em televisores conectados a TV Box ou Fire Stick.',
-          es: 'Sí, la versión v5.1.2 ajusta automáticamente la relación 16:9 en televisores con TV Box o Fire Stick.',
-          en: 'Yes, version 5.1.2 automatically scales to 16:9 full-screen on TV Boxes and Fire TV Sticks.',
-        },
-      },
-      {
-        question: {
-          'pt-BR': 'O Futemax TV APK é gratuito?',
-          es: '¿Futemax TV APK es gratuito?',
-          en: 'Is Futemax TV APK free to download?',
-        },
-        answer: {
-          'pt-BR': 'Sim, o download e o uso do aplicativo são totalmente gratuitos pelo MyAPK4U.',
-          es: 'Sí, la descarga y el uso de la aplicación son totalmente gratuitos en MyAPK4U.',
-          en: 'Yes, both downloading and using the app are completely free on MyAPK4U.',
-        },
-      },
-    ],
-    mirrors: DEFAULT_MIRRORS,
-  },
-  {
-    slug: 'magis-tv-apk',
-    name: 'Magis TV APK',
-    shortName: 'Magis TV',
-    language: 'es',
-    primaryLanguage: 'es',
-    lastUpdatedLabel: 'Actualizado en Noviembre 2026',
     dateModified: '2026-11-25',
+    license: {
+      'pt-BR': 'Freeware Oficial',
+      es: 'Freeware Oficial',
+      en: 'Official Freeware',
+    },
+    devices: ['TV Box', 'Fire Stick', 'Android TV', 'Android'],
+    testedDevices: [
+      'Amazon Fire TV Stick 4K (2ª Ger.)',
+      'Xiaomi Mi Box S (2ª Ger.)',
+      'Chromecast com Google TV 4K',
+      'Samsung Galaxy A54 (Android 14)',
+    ],
+    downloaderCode: '250931',
+    shortUrl: 'aftv.news/250931',
+    sha256: '4b9c1f2e7d8a3056c4e291f8a0b7d3c6e5f12a8490c3d7e1b2a4f6c8d9e01357',
+    iconStyle: {
+      bgFrom: '#C2410C',
+      bgTo: '#EA580C',
+      accent: '#FFFFFF',
+      glyph: 'downloader',
+    },
     seoTitle: {
-      'pt-BR': 'Descargar Magis TV APK v6.8.2 Última Versión Gratis (2026)',
-      es: 'Descargar Magis TV APK v6.8.2 Última Versión Gratis (2026)',
-      en: 'Descargar Magis TV APK v6.8.2 Última Versión Gratis (2026)',
+      'pt-BR': 'Downloader by AFTVnews APK v1.4.5 — Guia e Download Oficial | MyAPK4U',
+      es: 'Descargar Downloader by AFTVnews APK v1.4.5 Oficial | MyAPK4U',
+      en: 'Downloader by AFTVnews APK v1.4.5 — Official Guide & Specs | MyAPK4U',
     },
     metaDescription: {
-      'pt-BR': 'Descarga Magis TV APK actualizado 2026 gratis para Android, Smart TV, TV Box y Fire TV Stick. Consulta el Código Downloader oficial y la guía de instalación paso a paso.',
-      es: 'Descarga Magis TV APK actualizado 2026 gratis para Android, Smart TV, TV Box y Fire TV Stick. Consulta el Código Downloader oficial y la guía de instalación paso a paso.',
-      en: 'Descarga Magis TV APK actualizado 2026 gratis para Android, Smart TV, TV Box y Fire TV Stick. Consulta el Código Downloader oficial y la guía de instalación paso a paso.',
+      'pt-BR':
+        'Guia técnico e download oficial do Downloader by AFTVnews v1.4.5 (com.esaba.downloader) para TV Box, Android TV e Fire TV Stick. Veja SHA-256, dispositivos testados e instalação via ADB ou USB.',
+      es: 'Guía técnica y descarga oficial de Downloader by AFTVnews v1.4.5 (com.esaba.downloader) para TV Box, Android TV y Fire TV Stick.',
+      en: 'Technical guide and official specs for Downloader by AFTVnews v1.4.5 (com.esaba.downloader) on Android TV, TV Box, and Fire TV Stick.',
     },
-    relatedSlugs: ['xuper-tv-apk', 'unitv-apk', 'tv-express-apk', 'youcine-apk'],
-    version: '6.8.2',
-    size: '42.5 MB',
-    sizeBytes: 44564480,
-    category: 'tvbox-smarttv',
-    developer: 'Magis TV Digital',
-    packageName: 'com.magistv.android.latam',
-    minAndroid: 'Android 5.0+',
-    architecture: 'arm64-v8a / armeabi-v7a',
-    lastUpdated: '2026-11-25',
-    license: {
-      'pt-BR': 'Gratuito (Terceros)',
-      es: 'Gratuito (Terceros)',
-      en: 'Free (Third-Party)',
-    },
-    devices: ['Android', 'TV Box', 'Fire Stick', 'Android TV'],
-    downloaderCode: '9665444',
-    shortUrl: 'aftv.news/9665444',
-    sha256: 'c4e9f2a8b1d67043e91a5f8d2c3b7a6e5d4c3b2a1908f7e6d5c4b3a291865444',
-    iconStyle: {
-      bgFrom: '#0f766e',
-      bgTo: '#0f172a',
-      accent: '#5eead4',
-      glyph: 'magistv',
-    },
+    relatedSlugs: ['send-files-to-tv-apk', 'smarttube-apk', 'f-droid-apk', 'kodi-apk'],
     summary: {
-      'pt-BR': 'Descarga Magis TV APK actualizado 2026 gratis para Android, Smart TV, TV Box y Fire TV Stick. Consulta el Código Downloader oficial y la guía de instalación paso a paso.',
-      es: 'Descarga Magis TV APK actualizado 2026 gratis para Android, Smart TV, TV Box y Fire TV Stick. Consulta el Código Downloader oficial y la guía de instalación paso a paso.',
-      en: 'Descarga Magis TV APK actualizado 2026 gratis para Android, Smart TV, TV Box y Fire TV Stick. Consulta el Código Downloader oficial y la guía de instalación paso a paso.',
+      'pt-BR':
+        'Navegador e gerenciador de downloads feito para controle remoto de TV Box, Android TV e Amazon Fire TV Stick com suporte a códigos curtos numéricos.',
+      es: 'Navegador y gestor de descargas diseñado para el control remoto de TV Box, Android TV y Fire TV Stick con códigos cortos numéricos.',
+      en: 'Remote-friendly browser and file downloader for Android TV, TV Box, and Fire TV Stick featuring short numeric URL codes.',
     },
     description: {
       'pt-BR':
-        'Magis TV APK es una de las aplicaciones de entretenimiento digital y reproducción IPTV más buscadas en España y Latinoamérica para centralizar televisión en vivo, películas de estreno, series completas y eventos deportivos en una sola plataforma. Diseñada tanto para teléfonos móviles Android como para pantallas grandes —incluyendo TV Box, Android TV y Amazon Fire TV Stick—, ofrece una interfaz fluida adaptada al mando a distancia y una organización clara por categorías.\n\nA diferencia de los reproductores tradicionales que requieren importar listas M3U externas y actualizar enlaces manualmente, Magis TV integra todo su catálogo dentro de una aplicación lista para usar. Su motor de reproducción ajusta automáticamente la resolución de vídeo entre calidad estándar, HD y Full HD según la velocidad de tu conexión a internet, reduciendo los cortes durante transmisiones en directo.\n\nAdemás, incorpora una guía electrónica de programación (EPG) en tiempo real para consultar la parrilla televisiva, soporte para audio dual y subtítulos en español, y un sistema de control parental mediante código PIN para restringir el acceso a canales infantiles o familiares.',
-      es:
-        'Magis TV APK es una de las aplicaciones de entretenimiento digital y reproducción IPTV más buscadas en España y Latinoamérica para centralizar televisión en vivo, películas de estreno, series completas y eventos deportivos en una sola plataforma. Diseñada tanto para teléfonos móviles Android como para pantallas grandes —incluyendo TV Box, Android TV y Amazon Fire TV Stick—, ofrece una interfaz fluida adaptada al mando a distancia y una organización clara por categorías.\n\nA diferencia de los reproductores tradicionales que requieren importar listas M3U externas y actualizar enlaces manualmente, Magis TV integra todo su catálogo dentro de una aplicación lista para usar. Su motor de reproducción ajusta automáticamente la resolución de vídeo entre calidad estándar, HD y Full HD según la velocidad de tu conexión a internet, reduciendo los cortes durante transmisiones en directo.\n\nAdemás, incorpora una guía electrónica de programación (EPG) en tiempo real para consultar la parrilla televisiva, soporte para audio dual y subtítulos en español, y un sistema de control parental mediante código PIN para restringir el acceso a canales infantiles o familiares.',
-      en:
-        'Magis TV APK es una de las aplicaciones de entretenimiento digital y reproducción IPTV más buscadas en España y Latinoamérica para centralizar televisión en vivo, películas de estreno, series completas y eventos deportivos en una sola plataforma. Diseñada tanto para teléfonos móviles Android como para pantallas grandes —incluyendo TV Box, Android TV y Amazon Fire TV Stick—, ofrece una interfaz fluida adaptada al mando a distancia y una organización clara por categorías.\n\nA diferencia de los reproductores tradicionales que requieren importar listas M3U externas y actualizar enlaces manualmente, Magis TV integra todo su catálogo dentro de una aplicación lista para usar. Su motor de reproducción ajusta automáticamente la resolución de vídeo entre calidad estándar, HD y Full HD según la velocidad de tu conexión a internet, reduciendo los cortes durante transmisiones en directo.\n\nAdemás, incorpora una guía electrónica de programación (EPG) en tiempo real para consultar la parrilla televisiva, soporte para audio dual y subtítulos en español, y un sistema de control parental mediante código PIN para restringir el acceso a canales infantiles o familiares.',
+        'O Downloader by AFTVnews (pacote com.esaba.downloader) é o utilitário padrão para baixar arquivos e instalar aplicativos legítimos em dispositivos sem teclado físico, como Amazon Fire TV Stick, Xiaomi Mi Box S, Chromecast com Google TV e caixas Android TV. Desenvolvido por Elias Saba (AFTVnews), o aplicativo elimina a dificuldade de digitar endereços longos no controle remoto ao converter URLs diretas em códigos numéricos curtos.\n\nAlém do campo de URL e suporte aos códigos aftv.news, o Downloader conta com navegador integrado operável via cursor D-pad, histórico de favoritos, gerenciador interno de arquivos baixados e integração direta com o instalador de pacotes do Android e do Fire OS. Quando instalado em um aparelho sem acesso à loja oficial, o APK também pode ser transferido via pen drive USB ou comando ADB a partir de um computador.',
+      es: 'Downloader by AFTVnews (com.esaba.downloader) es la utilidad de referencia para descargar archivos e instalar aplicaciones en Android TV, TV Box y Fire TV Stick usando solo el control remoto mediante códigos cortos numéricos.',
+      en: 'Downloader by AFTVnews (com.esaba.downloader) is the go-to utility for fetching files and installing legitimate Android apps on Fire TV Stick, Android TV, and TV Boxes using short numeric codes and a D-pad-friendly browser.',
     },
     highlights: {
       'pt-BR': [
-        'Más de 1.300 Canales en Vivo: Parrilla organizada con canales de deportes, cine, noticias, entretenimiento, documentales y programación infantil.',
-        'Catálogo de Películas y Series Bajo Demanda: Biblioteca actualizada con sinopsis en español, carátulas en alta definición y buscador rápido por título.',
-        'Compatible con TV Box y Fire TV Stick: Navegación optimizada para mandos a distancia en Android TV, Xiaomi Mi Box y dispositivos Fire OS.',
-        'Calidad HD y Full HD Adaptativa: Ajuste inteligente de tasa de bits para mantener una reproducción estable en conexiones Wi-Fi o datos móviles.',
-        'Guía de Programación (EPG) Integrada: Consulta qué programa se emite en cada canal y revisa los horarios siguientes sin salir del reproductor.',
-        'Control Parental con PIN: Bloquea categorías específicas con contraseña para proteger el acceso de los menores en el hogar.',
+        'Suporte nativo a códigos curtos numéricos (aftv.news) para digitação rápida no controle remoto',
+        'Navegador web integrado com modo cursor virtual otimizado para D-pad de TV Box e Fire Stick',
+        'Gerenciador de arquivos embutido para instalar, renomear ou excluir instaladores .apk após o uso',
+        'Compatibilidade completa com Fire OS, Android TV, Google TV e smartphones Android 5.0+',
+        'Ferramenta gratuita oficial sem necessidade de criar conta ou assinatura',
       ],
       es: [
-        'Más de 1.300 Canales en Vivo: Parrilla organizada con canales de deportes, cine, noticias, entretenimiento, documentales y programación infantil.',
-        'Catálogo de Películas y Series Bajo Demanda: Biblioteca actualizada con sinopsis en español, carátulas en alta definición y buscador rápido por título.',
-        'Compatible con TV Box y Fire TV Stick: Navegación optimizada para mandos a distancia en Android TV, Xiaomi Mi Box y dispositivos Fire OS.',
-        'Calidad HD y Full HD Adaptativa: Ajuste inteligente de tasa de bits para mantener una reproducción estable en conexiones Wi-Fi o datos móviles.',
-        'Guía de Programación (EPG) Integrada: Consulta qué programa se emite en cada canal y revisa los horarios siguientes sin salir del reproductor.',
-        'Control Parental con PIN: Bloquea categorías específicas con contraseña para proteger el acceso de los menores en el hogar.',
+        'Soporte nativo para códigos cortos numéricos (aftv.news) desde el control remoto',
+        'Navegador web con cursor virtual adaptado a Android TV y Fire TV Stick',
+        'Gestor de archivos interno para instalar o borrar archivos .apk tras la instalación',
+        'Compatible con Fire OS, Android TV, Google TV y teléfonos Android 5.0+',
       ],
       en: [
-        'Más de 1.300 Canales en Vivo: Parrilla organizada con canales de deportes, cine, noticias, entretenimiento, documentales y programación infantil.',
-        'Catálogo de Películas y Series Bajo Demanda: Biblioteca actualizada con sinopsis en español, carátulas en alta definición y buscador rápido por título.',
-        'Compatible con TV Box y Fire TV Stick: Navegación optimizada para mandos a distancia en Android TV, Xiaomi Mi Box y dispositivos Fire OS.',
-        'Calidad HD y Full HD Adaptativa: Ajuste inteligente de tasa de bits para mantener una reproducción estable en conexiones Wi-Fi o datos móviles.',
-        'Guía de Programación (EPG) Integrada: Consulta qué programa se emite en cada canal y revisa los horarios siguientes sin salir del reproductor.',
-        'Control Parental con PIN: Bloquea categorías específicas con contraseña para proteger el acceso de los menores en el hogar.',
+        'Native short numeric code support (aftv.news) for fast TV remote entry',
+        'Built-in web browser with virtual D-pad cursor for Android TV and Fire TV Stick',
+        'Integrated file manager to install or remove .apk files after setup',
+        'Compatible with Fire OS, Android TV, Google TV, and Android 5.0+ devices',
       ],
     },
     changelog: {
       'pt-BR': [
-        'Optimización de estabilidad en señales deportivas Full HD en horarios pico',
-        'Compatibilidad actualizada para Fire OS 8, Android TV 14 y Google TV',
-        'Cambio de canal más veloz con carga instantánea de la guía EPG',
+        'Aprimoramento na compatibilidade com o seletor de permissões do Android 14 e Fire OS 8.',
+        'Correção em redirecionamentos HTTPS com múltiplos saltos em códigos numéricos.',
+        'Ajustes visuais no contraste do cursor virtual em telas 4K HDR.',
       ],
       es: [
-        'Optimización de estabilidad en señales deportivas Full HD en horarios pico',
-        'Compatibilidad actualizada para Fire OS 8, Android TV 14 y Google TV',
-        'Cambio de canal más veloz con carga instantánea de la guía EPG',
+        'Mejor compatibilidad con permisos de instalación en Android 14 y Fire OS 8.',
+        'Corrección en redirecciones HTTPS para códigos numéricos.',
+        'Mejoras de contraste del cursor virtual en televisores 4K.',
       ],
       en: [
-        'Optimización de estabilidad en señales deportivas Full HD en horarios pico',
-        'Compatibilidad actualizada para Fire OS 8, Android TV 14 y Google TV',
-        'Cambio de canal más veloz con carga instantánea de la guía EPG',
+        'Improved installer permission compatibility on Android 14 and Fire OS 8.',
+        'Fixed multi-hop HTTPS redirects for numeric short codes.',
+        'Refined virtual cursor contrast on 4K HDR TVs.',
       ],
     },
     previousVersions: [
       {
-        version: '6.8.1',
-        date: '2026-10-24',
-        size: '42.1 MB',
-        architecture: 'arm64-v8a / armeabi-v7a',
+        version: '1.4.4',
+        date: '2025-11-18',
+        size: '11.5 MB',
+        architecture: 'Universal',
         notes: {
-          'pt-BR': 'Mejoras en la sincronización de audio dual y navegación con mando a distancia.',
-          es: 'Mejoras en la sincronización de audio dual y navegación con mando a distancia.',
-          en: 'Mejoras en la sincronización de audio dual y navegación con mando a distancia.',
+          'pt-BR': 'Suporte aprimorado ao WebView do sistema em Android TV 12/13.',
+          es: 'Soporte mejorado para WebView en Android TV 12/13.',
+          en: 'Improved system WebView support on Android TV 12/13.',
         },
       },
       {
-        version: '6.7.4',
-        date: '2026-09-10',
-        size: '41.5 MB',
-        architecture: 'arm64-v8a / armeabi-v7a',
+        version: '1.4.3',
+        date: '2025-03-10',
+        size: '11.2 MB',
+        architecture: 'Universal',
         notes: {
-          'pt-BR': 'Nuevo sistema de favoritos por categoría y mejoras en el control parental con PIN.',
-          es: 'Nuevo sistema de favoritos por categoría y mejoras en el control parental con PIN.',
-          en: 'Nuevo sistema de favoritos por categoría y mejoras en el control parental con PIN.',
-        },
-      },
-      {
-        version: '6.6.0',
-        date: '2026-07-18',
-        size: '40.4 MB',
-        architecture: 'armeabi-v7a',
-        notes: {
-          'pt-BR': 'Versión estable clásica optimizada para TV Box con Android 5.0.',
-          es: 'Versión estable clásica optimizada para TV Box con Android 5.0.',
-          en: 'Versión estable clásica optimizada para TV Box con Android 5.0.',
+          'pt-BR': 'Estabilidade para TV Boxes antigos com Android 5.1 e 6.0.',
+          es: 'Mayor estabilidad para TV Box con Android 5.1 y 6.0.',
+          en: 'Stability release for legacy Android 5.1 and 6.0 TV Boxes.',
         },
       },
     ],
     faqs: [
       {
         question: {
-          'pt-BR': '¿Cuál es el Código Downloader oficial de Magis TV APK 2026?',
-          es: '¿Cuál es el Código Downloader oficial de Magis TV APK 2026?',
-          en: '¿Cuál es el Código Downloader oficial de Magis TV APK 2026?',
+          'pt-BR': 'O Downloader by AFTVnews está disponível nas lojas oficiais?',
+          es: '¿Downloader by AFTVnews está disponible en tiendas oficiales?',
+          en: 'Is Downloader by AFTVnews available on official app stores?',
         },
         answer: {
-          'pt-BR': 'Abre la aplicación Downloader en tu TV Box, Android TV o Fire TV Stick, introduce el código numérico 9665444 en la barra principal y pulsa Go para iniciar la descarga directa de la versión más reciente.',
-          es: 'Abre la aplicación Downloader en tu TV Box, Android TV o Fire TV Stick, introduce el código numérico 9665444 en la barra principal y pulsa Go para iniciar la descarga directa de la versión más reciente.',
-          en: 'Abre la aplicación Downloader en tu TV Box, Android TV o Fire TV Stick, introduce el código numérico 9665444 en la barra principal y pulsa Go para iniciar la descarga directa de la versión más reciente.',
+          'pt-BR':
+            'Sim. O aplicativo oficial (com.esaba.downloader) é distribuído gratuitamente na Google Play Store para Android TV e na Amazon Appstore para Fire TV Stick. O arquivo APK é útil para TV Boxes sem acesso à Play Store ou instalações offline via USB/ADB.',
+          es: 'Sí, está disponible gratis en Google Play Store y Amazon Appstore; el APK es útil para TV Box sin Play Store o instalación por USB/ADB.',
+          en: 'Yes, it is free on Google Play and the Amazon Appstore; the APK package is helpful for TV Boxes without Play Store access or offline USB/ADB setup.',
         },
       },
       {
         question: {
-          'pt-BR': '¿Cómo instalar Magis TV APK en un teléfono móvil Android?',
-          es: '¿Cómo instalar Magis TV APK en un teléfono móvil Android?',
-          en: '¿Cómo instalar Magis TV APK en un teléfono móvil Android?',
+          'pt-BR': 'Por que o navegador interno do Downloader pede permissão de fontes desconhecidas?',
+          es: '¿Por qué Downloader pide permiso de fuentes desconocidas?',
+          en: 'Why does Downloader ask for unknown sources permission?',
         },
         answer: {
-          'pt-BR': 'Descarga el archivo APK desde esta página, abre el instalador desde la barra de notificaciones, activa la opción "Permitir desde esta fuente" en los ajustes de seguridad de Android y completa la instalación en pocos segundos.',
-          es: 'Descarga el archivo APK desde esta página, abre el instalador desde la barra de notificaciones, activa la opción "Permitir desde esta fuente" en los ajustes de seguridad de Android y completa la instalación en pocos segundos.',
-          en: 'Descarga el archivo APK desde esta página, abre el instalador desde la barra de notificaciones, activa la opción "Permitir desde esta fuente" en los ajustes de seguridad de Android y completa la instalación en pocos segundos.',
+          'pt-BR':
+            'O Android e o Fire OS exigem autorização explícita por aplicativo sempre que o usuário deseja instalar um arquivo .apk baixado fora da loja padrão. Você pode revogar essa permissão nas configurações assim que terminar a instalação.',
+          es: 'Android y Fire OS requieren permiso explícito por app para instalar archivos .apk descargados fuera de la tienda.',
+          en: 'Android and Fire OS require explicit per-app permission whenever you install an .apk outside the default store.',
         },
       },
       {
         question: {
-          'pt-BR': '¿Funciona Magis TV en televisores Smart TV Samsung o LG?',
-          es: '¿Funciona Magis TV en televisores Smart TV Samsung o LG?',
-          en: '¿Funciona Magis TV en televisores Smart TV Samsung o LG?',
+          'pt-BR': 'Como excluir os arquivos APK baixados para liberar espaço no Fire Stick?',
+          es: '¿Cómo borrar los APK descargados para liberar espacio?',
+          en: 'How do I delete downloaded APK files to save storage?',
         },
         answer: {
-          'pt-BR': 'Los televisores Samsung (sistema Tizen) y LG (sistema webOS) no admiten archivos .apk de forma nativa. Para utilizar la aplicación en esas pantallas, necesitas conectar un dispositivo externo con sistema Android por HDMI, como un Fire TV Stick, Chromecast con Google TV o TV Box.',
-          es: 'Los televisores Samsung (sistema Tizen) y LG (sistema webOS) no admiten archivos .apk de forma nativa. Para utilizar la aplicación en esas pantallas, necesitas conectar un dispositivo externo con sistema Android por HDMI, como un Fire TV Stick, Chromecast con Google TV o TV Box.',
-          en: 'Los televisores Samsung (sistema Tizen) y LG (sistema webOS) no admiten archivos .apk de forma nativa. Para utilizar la aplicación en esas pantallas, necesitas conectar un dispositivo externo con sistema Android por HDMI, como un Fire TV Stick, Chromecast con Google TV o TV Box.',
+          'pt-BR':
+            'Logo após concluir a instalação de qualquer app, o Downloader exibe o botão "Delete" para apagar o instalador imediatamente. Você também pode abrir a aba "Files" no menu lateral esquerdo e remover arquivos antigos.',
+          es: 'Al finalizar la instalación, pulsa "Delete" o entra en la pestaña "Files" para borrar instaladores antiguos.',
+          en: 'Right after installing an app, select "Delete", or visit the "Files" tab on the left menu to remove old packages.',
         },
       },
       {
         question: {
-          'pt-BR': '¿Qué velocidad de internet se recomienda para ver canales sin cortes?',
-          es: '¿Qué velocidad de internet se recomienda para ver canales sin cortes?',
-          en: '¿Qué velocidad de internet se recomienda para ver canales sin cortes?',
+          'pt-BR': 'Posso instalar o Downloader em uma TV Box sem Play Store usando pen drive?',
+          es: '¿Puedo instalar Downloader por USB en una TV Box sin Play Store?',
+          en: 'Can I install Downloader via USB drive on a TV Box without Play Store?',
         },
         answer: {
-          'pt-BR': 'Para canales en definición estándar y HD es suficiente una conexión estable de 15 Mbps. Para transmisiones deportivas en Full HD, se recomienda disponer de al menos 25 Mbps mediante cable Ethernet o red Wi-Fi de 5 GHz.',
-          es: 'Para canales en definición estándar y HD es suficiente una conexión estable de 15 Mbps. Para transmisiones deportivas en Full HD, se recomienda disponer de al menos 25 Mbps mediante cable Ethernet o red Wi-Fi de 5 GHz.',
-          en: 'Para canales en definición estándar y HD es suficiente una conexión estable de 15 Mbps. Para transmisiones deportivas en Full HD, se recomienda disponer de al menos 25 Mbps mediante cable Ethernet o red Wi-Fi de 5 GHz.',
+          'pt-BR':
+            'Sim. Basta copiar o arquivo downloader-apk-v1.4.5.apk para um pen drive formatado em FAT32, conectá-lo à porta USB da TV Box e abrir o instalador pelo gerenciador de arquivos nativo do aparelho.',
+          es: 'Sí, copia el archivo .apk a una memoria USB en FAT32 y ábrelo desde el gestor de archivos de tu TV Box.',
+          en: 'Yes. Copy the .apk file to a FAT32 USB flash drive, plug it into the TV Box, and launch it from the built-in file manager.',
         },
       },
       {
         question: {
-          'pt-BR': '¿Cómo actualizar Magis TV a la última versión sin perder los favoritos?',
-          es: '¿Cómo actualizar Magis TV a la última versión sin perder los favoritos?',
-          en: '¿Cómo actualizar Magis TV a la última versión sin perder los favoritos?',
+          'pt-BR': 'Como conferir a integridade do arquivo baixado usando SHA-256?',
+          es: '¿Cómo comprobar el hash SHA-256 del archivo descargado?',
+          en: 'How can I verify the downloaded file with SHA-256?',
         },
         answer: {
-          'pt-BR': 'Descarga el paquete APK actualizado e instálalo directamente encima de la versión anterior sin desinstalarla primero; de este modo conservarás tus ajustes locales y canales marcados como favoritos.',
-          es: 'Descarga el paquete APK actualizado e instálalo directamente encima de la versión anterior sin desinstalarla primero; de este modo conservarás tus ajustes locales y canales marcados como favoritos.',
-          en: 'Descarga el paquete APK actualizado e instálalo directamente encima de la versión anterior sin desinstalarla primero; de este modo conservarás tus ajustes locales y canales marcados como favoritos.',
+          'pt-BR':
+            'No computador, execute `sha256sum downloader-apk-v1.4.5.apk` (Linux/macOS) ou `certutil -hashfile downloader-apk-v1.4.5.apk SHA256` (Windows) e compare o resultado com o hash publicado nesta página.',
+          es: 'Usa `sha256sum` o `certutil -hashfile` en tu equipo y compara el código con el hash publicado en esta ficha.',
+          en: 'Run `sha256sum` or `certutil -hashfile` on your computer and compare the output against the checksum listed on this page.',
         },
       },
     ],
     mirrors: DEFAULT_MIRRORS,
   },
   {
-    slug: 'xuper-tv-apk',
-    name: 'Xuper TV APK',
-    shortName: 'Xuper TV',
-    language: 'es',
-    primaryLanguage: 'es',
-    lastUpdatedLabel: 'Actualizado en Noviembre 2026',
-    dateModified: '2026-11-25',
-    seoTitle: {
-      'pt-BR': 'Descargar Xuper TV APK v7.8.1 Gratis para Android y TV (2026)',
-      es: 'Descargar Xuper TV APK v7.8.1 Gratis para Android y TV (2026)',
-      en: 'Descargar Xuper TV APK v7.8.1 Gratis para Android y TV (2026)',
-    },
-    metaDescription: {
-      'pt-BR': 'Descarga Xuper TV APK v7.8.1 actualizado 2026 para celular Android, Android TV, TV Box y PC. Guía de instalación, funciones principales y Código Downloader.',
-      es: 'Descarga Xuper TV APK v7.8.1 actualizado 2026 para celular Android, Android TV, TV Box y PC. Guía de instalación, funciones principales y Código Downloader.',
-      en: 'Descarga Xuper TV APK v7.8.1 actualizado 2026 para celular Android, Android TV, TV Box y PC. Guía de instalación, funciones principales y Código Downloader.',
-    },
-    relatedSlugs: ['magis-tv-apk', 'youcine-apk', 'unitv-apk', 'eppi-cinema-apk'],
-    version: '7.8.1',
-    size: '39.4 MB',
-    sizeBytes: 41313894,
-    category: 'streaming-tv',
-    developer: 'Xuper Media Studio',
-    packageName: 'com.xupertv.android.stream',
-    minAndroid: 'Android 5.0+',
+    slug: 'vlc-for-android-apk',
+    name: 'VLC for Android',
+    shortName: 'VLC Media Player',
+    language: 'pt-BR',
+    primaryLanguage: 'pt-BR',
+    version: '3.5.7',
+    size: '39.6 MB',
+    sizeBytes: 41523609,
+    category: 'players-de-midia',
+    developer: 'VideoLAN',
+    packageName: 'org.videolan.vlc',
+    minAndroid: 'Android 4.2+',
     architecture: 'arm64-v8a / armeabi-v7a',
     lastUpdated: '2026-11-25',
+    dateModified: '2026-11-25',
     license: {
-      'pt-BR': 'Gratuito (Terceros)',
-      es: 'Gratuito (Terceros)',
-      en: 'Free (Third-Party)',
+      'pt-BR': 'Open Source (GPLv2)',
+      es: 'Código Abierto (GPLv2)',
+      en: 'Open Source (GPLv2)',
     },
-    devices: ['Android', 'TV Box', 'Fire Stick', 'Android TV'],
-    downloaderCode: '8421905',
-    shortUrl: 'aftv.news/8421905',
-    sha256: 'e7a1c3d5f8b20496a1c3e5f7091b2d4f6a8c0e2a4c6e8f012345678908421905',
+    devices: ['Android', 'TV Box', 'Android TV', 'Fire Stick'],
+    testedDevices: [
+      'Xiaomi Mi Box S (2ª Ger.)',
+      'Amazon Fire TV Stick 4K',
+      'Samsung Galaxy A54 (Android 14)',
+      'Motorola Moto G84 (Android 14)',
+    ],
+    downloaderCode: '730116',
+    shortUrl: 'myapk4u.com/dl/vlc',
+    sha256: '8d4e2a91c5f0b73e16a84c2d9f7b5013e6a9c84d21f0b3e7c5a6d912f4b803e2',
     iconStyle: {
-      bgFrom: '#be123c',
-      bgTo: '#1e1b4b',
-      accent: '#fda4af',
-      glyph: 'xupertv',
+      bgFrom: '#D97706',
+      bgTo: '#EA580C',
+      accent: '#FEF3C7',
+      glyph: 'vlc',
     },
+    seoTitle: {
+      'pt-BR': 'VLC for Android APK v3.5.7 (GPLv2) — Download e Guia | MyAPK4U',
+      es: 'Descargar VLC for Android APK v3.5.7 (GPLv2) | MyAPK4U',
+      en: 'VLC for Android APK v3.5.7 (GPLv2) — Official Guide & Specs | MyAPK4U',
+    },
+    metaDescription: {
+      'pt-BR':
+        'Baixe o VLC for Android v3.5.7 (org.videolan.vlc), player open-source sob licença GPLv2 da VideoLAN. Compatível com MKV, H.265/HEVC, legendas SRT/ASS, SMB e Android TV.',
+      es: 'Descarga VLC for Android v3.5.7 (org.videolan.vlc), reproductor de código abierto GPLv2 compatible con MKV, HEVC, subtítulos y Android TV.',
+      en: 'Specs and setup guide for VLC for Android v3.5.7 (org.videolan.vlc), the GPLv2 open-source media player by VideoLAN.',
+    },
+    relatedSlugs: ['kodi-apk', 'send-files-to-tv-apk', 'downloader-apk', 'f-droid-apk'],
     summary: {
-      'pt-BR': 'Descarga Xuper TV APK v7.8.1 actualizado 2026 para celular Android, Android TV, TV Box y PC. Guía de instalación, funciones principales y Código Downloader.',
-      es: 'Descarga Xuper TV APK v7.8.1 actualizado 2026 para celular Android, Android TV, TV Box y PC. Guía de instalación, funciones principales y Código Downloader.',
-      en: 'Descarga Xuper TV APK v7.8.1 actualizado 2026 para celular Android, Android TV, TV Box y PC. Guía de instalación, funciones principales y Código Downloader.',
+      'pt-BR':
+        'Reprodutor multimídia open-source (GPLv2) da VideoLAN compatível com praticamente todos os formatos de vídeo, áudio, legendas externas e pastas de rede SMB/DLNA.',
+      es: 'Reproductor multimedia de código abierto (GPLv2) de VideoLAN compatible con casi cualquier formato de video, audio, subtítulos y red local SMB/DLNA.',
+      en: 'Open-source (GPLv2) media player by VideoLAN supporting virtually every video/audio codec, external subtitles, and local SMB/DLNA shares.',
     },
     description: {
       'pt-BR':
-        'Xuper TV APK (evolución directa de la conocida plataforma Magis TV) se ha posicionado en 2026 como una de las aplicaciones de streaming más ligeras y rápidas para ver cine, series, anime, contenido infantil y televisión en directo desde dispositivos Android. Su arquitectura renovada reduce significativamente el consumo de memoria RAM, permitiendo que funcione con total fluidez incluso en modelos de TV Box antiguos o smartphones de gama de entrada.\n\nLa versión v7.8.1 incorpora un reproductor interno acelerado por hardware con cambio instantáneo de servidor, subtítulos multilingües sincronizados y un buscador predictivo que permite localizar cualquier película, serie o canal en cuestión de segundos. Su interfaz oscura está diseñada para evitar la fatiga visual y ofrecer una experiencia cómoda tanto en pantallas táctiles como en televisores de salón.\n\nPara los usuarios de Android TV y Fire TV Stick, Xuper TV cuenta con instalación rápida mediante Código Downloader, evitando la necesidad de transferir archivos mediante memorias USB o aplicaciones de terceros.',
-      es:
-        'Xuper TV APK (evolución directa de la conocida plataforma Magis TV) se ha posicionado en 2026 como una de las aplicaciones de streaming más ligeras y rápidas para ver cine, series, anime, contenido infantil y televisión en directo desde dispositivos Android. Su arquitectura renovada reduce significativamente el consumo de memoria RAM, permitiendo que funcione con total fluidez incluso en modelos de TV Box antiguos o smartphones de gama de entrada.\n\nLa versión v7.8.1 incorpora un reproductor interno acelerado por hardware con cambio instantáneo de servidor, subtítulos multilingües sincronizados y un buscador predictivo que permite localizar cualquier película, serie o canal en cuestión de segundos. Su interfaz oscura está diseñada para evitar la fatiga visual y ofrecer una experiencia cómoda tanto en pantallas táctiles como en televisores de salón.\n\nPara los usuarios de Android TV y Fire TV Stick, Xuper TV cuenta con instalación rápida mediante Código Downloader, evitando la necesidad de transferir archivos mediante memorias USB o aplicaciones de terceros.',
-      en:
-        'Xuper TV APK (evolución directa de la conocida plataforma Magis TV) se ha posicionado en 2026 como una de las aplicaciones de streaming más ligeras y rápidas para ver cine, series, anime, contenido infantil y televisión en directo desde dispositivos Android. Su arquitectura renovada reduce significativamente el consumo de memoria RAM, permitiendo que funcione con total fluidez incluso en modelos de TV Box antiguos o smartphones de gama de entrada.\n\nLa versión v7.8.1 incorpora un reproductor interno acelerado por hardware con cambio instantáneo de servidor, subtítulos multilingües sincronizados y un buscador predictivo que permite localizar cualquier película, serie o canal en cuestión de segundos. Su interfaz oscura está diseñada para evitar la fatiga visual y ofrecer una experiencia cómoda tanto en pantallas táctiles como en televisores de salón.\n\nPara los usuarios de Android TV y Fire TV Stick, Xuper TV cuenta con instalación rápida mediante Código Downloader, evitando la necesidad de transferir archivos mediante memorias USB o aplicaciones de terceros.',
+        'O VLC for Android (pacote org.videolan.vlc) é a versão oficial móvel e para TV do consagrado reprodutor open-source mantido pela organização sem fins lucrativos VideoLAN sob licença GPLv2. Ele reproduz arquivos locais em MKV, MP4, AVI, FLAC, OGG e vídeos 4K em H.265 (HEVC) ou AV1 sem exigir pacotes de codecs extras, sem anúncios e sem compras internas.\n\nPara quem usa Android TV, TV Box ou Fire TV Stick, o VLC alterna automaticamente para sua interface dedicada de tela grande, permitindo navegar por pen drives USB, HDs externos e pastas compartilhadas na rede Wi-Fi doméstica (SMB, FTP, NFS e UPnP/DLNA). Também oferece suporte completo a múltiplas faixas de áudio, download integrado de legendas, passthrough de áudio digital e equalizador de 10 bandas.',
+      es: 'VLC for Android (org.videolan.vlc) es el reproductor oficial de código abierto de VideoLAN bajo licencia GPLv2, compatible con MKV, MP4, HEVC, subtítulos y carpetas en red local SMB/DLNA en móvil y Android TV.',
+      en: 'VLC for Android (org.videolan.vlc) is VideoLAN’s official GPLv2 open-source media player for phones, tablets, Android TV, and Fire TV Stick with built-in codecs, subtitle support, and SMB/DLNA network browsing.',
     },
     highlights: {
       'pt-BR': [
-        'Reproducción Fluida y Rápida: Motor optimizado con aceleración por hardware que minimiza los tiempos de carga al cambiar de canal o episodio.',
-        'Amplio Catálogo en Español: Películas recientes, series completas, anime y programación infantil disponibles con audio en español o subtítulos.',
-        'Interfaz Adaptada para Android TV y Mando: Menús horizontales limpios y navegación intuitiva mediante las teclas de dirección del control remoto.',
-        'Bajo Consumo de Memoria RAM: Diseñada para ejecutarse sin bloqueos en TV Box con 1 GB o 2 GB de memoria RAM.',
-        'Historial y Continuar Viendo: Guarda automáticamente el minuto exacto en el que pausaste una película o episodio para retomarlo más tarde.',
-        'Buscador Inteligente por Título o Género: Filtra rápidamente entre estrenos, acción, comedia, terror, animación o canales en vivo.',
+        'Software livre sob licença GPLv2 sem anúncios, sem rastreadores e sem recursos bloqueados',
+        'Decodificação por hardware para vídeos 1080p e 4K em H.264, H.265 (HEVC) e VP9',
+        'Interface dedicada para Android TV e TV Box totalmente controlável pelo controle remoto',
+        'Leitura direta de arquivos em pen drive USB e servidores locais SMB, NFS, FTP e DLNA',
+        'Suporte avançado a legendas SRT, ASS/SSA, ajuste de atraso de áudio e equalizador gráfico',
       ],
       es: [
-        'Reproducción Fluida y Rápida: Motor optimizado con aceleración por hardware que minimiza los tiempos de carga al cambiar de canal o episodio.',
-        'Amplio Catálogo en Español: Películas recientes, series completas, anime y programación infantil disponibles con audio en español o subtítulos.',
-        'Interfaz Adaptada para Android TV y Mando: Menús horizontales limpios y navegación intuitiva mediante las teclas de dirección del control remoto.',
-        'Bajo Consumo de Memoria RAM: Diseñada para ejecutarse sin bloqueos en TV Box con 1 GB o 2 GB de memoria RAM.',
-        'Historial y Continuar Viendo: Guarda automáticamente el minuto exacto en el que pausaste una película o episodio para retomarlo más tarde.',
-        'Buscador Inteligente por Título o Género: Filtra rápidamente entre estrenos, acción, comedia, terror, animación o canales en vivo.',
+        'Software libre GPLv2 sin anuncios ni rastreadores',
+        'Aceleración por hardware para video 1080p y 4K en H.264, HEVC y VP9',
+        'Interfaz dedicada para Android TV y TV Box controlable con mando a distancia',
+        'Acceso directo a memorias USB y redes locales SMB, NFS, FTP y DLNA',
       ],
       en: [
-        'Reproducción Fluida y Rápida: Motor optimizado con aceleración por hardware que minimiza los tiempos de carga al cambiar de canal o episodio.',
-        'Amplio Catálogo en Español: Películas recientes, series completas, anime y programación infantil disponibles con audio en español o subtítulos.',
-        'Interfaz Adaptada para Android TV y Mando: Menús horizontales limpios y navegación intuitiva mediante las teclas de dirección del control remoto.',
-        'Bajo Consumo de Memoria RAM: Diseñada para ejecutarse sin bloqueos en TV Box con 1 GB o 2 GB de memoria RAM.',
-        'Historial y Continuar Viendo: Guarda automáticamente el minuto exacto en el que pausaste una película o episodio para retomarlo más tarde.',
-        'Buscador Inteligente por Título o Género: Filtra rápidamente entre estrenos, acción, comedia, terror, animación o canales en vivo.',
+        'GPLv2 open-source software with zero ads or proprietary trackers',
+        'Hardware-accelerated decoding for 1080p and 4K H.264, HEVC, and VP9 video',
+        'Dedicated Android TV and TV Box leanback interface for D-pad remotes',
+        'Direct playback from USB drives and local SMB, NFS, FTP, and DLNA shares',
       ],
     },
     changelog: {
       'pt-BR': [
-        'Motor de búsqueda mejorado con resultados instantáneos por título y género',
-        'Renderizado optimizado de subtítulos multilingües en televisores Full HD',
-        'Menor consumo de memoria RAM en TV Box de 1 GB y 2 GB',
+        'Melhorias no reconhecimento de unidades USB formatadas em exFAT no Android TV 12+.',
+        'Atualização do decodificador FFmpeg e correção de sincronia em legendas ASS estilizadas.',
+        'Otimização na navegação SMBv3 para pastas compartilhadas no Windows 11 e NAS domésticos.',
       ],
       es: [
-        'Motor de búsqueda mejorado con resultados instantáneos por título y género',
-        'Renderizado optimizado de subtítulos multilingües en televisores Full HD',
-        'Menor consumo de memoria RAM en TV Box de 1 GB y 2 GB',
+        'Mejor detección de discos USB en Android TV 12+.',
+        'Actualización de FFmpeg y correcciones en subtítulos ASS.',
+        'Navegación SMBv3 optimizada para Windows 11 y servidores NAS.',
       ],
       en: [
-        'Motor de búsqueda mejorado con resultados instantáneos por título y género',
-        'Renderizado optimizado de subtítulos multilingües en televisores Full HD',
-        'Menor consumo de memoria RAM en TV Box de 1 GB y 2 GB',
+        'Improved USB storage detection on Android TV 12+ devices.',
+        'Updated FFmpeg libraries and improved styled ASS subtitle rendering.',
+        'Smoother SMBv3 browsing for Windows 11 shares and home NAS servers.',
       ],
     },
     previousVersions: [
       {
-        version: '7.7.2',
-        date: '2026-10-11',
+        version: '3.5.4',
+        date: '2025-10-02',
         size: '38.9 MB',
         architecture: 'arm64-v8a / armeabi-v7a',
         notes: {
-          'pt-BR': 'Selector manual de calidad (480p, 720p y 1080p) integrado en el reproductor.',
-          es: 'Selector manual de calidad (480p, 720p y 1080p) integrado en el reproductor.',
-          en: 'Selector manual de calidad (480p, 720p y 1080p) integrado en el reproductor.',
+          'pt-BR': 'Correções no modo Picture-in-Picture e suporte aprimorado a Android Auto.',
+          es: 'Correcciones en Picture-in-Picture y Android Auto.',
+          en: 'Picture-in-Picture fixes and Android Auto refinements.',
         },
       },
       {
-        version: '7.5.8',
-        date: '2026-08-14',
-        size: '38.1 MB',
+        version: '3.5.3',
+        date: '2025-04-19',
+        size: '38.4 MB',
         architecture: 'arm64-v8a / armeabi-v7a',
         notes: {
-          'pt-BR': 'Nueva sección dedicada de anime en español latino y subtitulado.',
-          es: 'Nueva sección dedicada de anime en español latino y subtitulado.',
-          en: 'Nueva sección dedicada de anime en español latino y subtitulado.',
-        },
-      },
-      {
-        version: '7.4.0',
-        date: '2026-05-29',
-        size: '37.2 MB',
-        architecture: 'armeabi-v7a',
-        notes: {
-          'pt-BR': 'Compilación ligera compatible con teléfonos y TV Box Android 5.0.',
-          es: 'Compilación ligera compatible con teléfonos y TV Box Android 5.0.',
-          en: 'Compilación ligera compatible con teléfonos y TV Box Android 5.0.',
+          'pt-BR': 'Compilação estável indicada para TV Boxes antigos com Android 5 e 6.',
+          es: 'Versión estable recomendada para TV Box con Android 5 y 6.',
+          en: 'Stable build suited for older Android 5 and 6 TV Boxes.',
         },
       },
     ],
     faqs: [
       {
         question: {
-          'pt-BR': '¿Cuál es el Código Downloader para instalar Xuper TV en TV Box y Fire Stick?',
-          es: '¿Cuál es el Código Downloader para instalar Xuper TV en TV Box y Fire Stick?',
-          en: '¿Cuál es el Código Downloader para instalar Xuper TV en TV Box y Fire Stick?',
+          'pt-BR': 'O VLC for Android é 100% gratuito e de código aberto?',
+          es: '¿VLC for Android es gratuito y de código abierto?',
+          en: 'Is VLC for Android completely free and open source?',
         },
         answer: {
-          'pt-BR': 'Instala la app Downloader desde la tienda oficial de tu televisor, escribe el código 8421905 en el campo de dirección y confirma para descargar automáticamente el instalador de Xuper TV.',
-          es: 'Instala la app Downloader desde la tienda oficial de tu televisor, escribe el código 8421905 en el campo de dirección y confirma para descargar automáticamente el instalador de Xuper TV.',
-          en: 'Instala la app Downloader desde la tienda oficial de tu televisor, escribe el código 8421905 en el campo de dirección y confirma para descargar automáticamente el instalador de Xuper TV.',
+          'pt-BR':
+            'Sim. O VLC é mantido pela organização sem fins lucrativos VideoLAN e licenciado sob a GNU General Public License v2 (GPLv2). Ele não exibe publicidade nem exige assinatura.',
+          es: 'Sí, es mantenido por VideoLAN bajo licencia GPLv2 sin anuncios ni suscripciones.',
+          en: 'Yes. VLC is maintained by the non-profit VideoLAN organization under the GPLv2 license with no ads or subscriptions.',
         },
       },
       {
         question: {
-          'pt-BR': '¿Cuál es la relación entre Xuper TV y Magis TV?',
-          es: '¿Cuál es la relación entre Xuper TV y Magis TV?',
-          en: '¿Cuál es la relación entre Xuper TV y Magis TV?',
+          'pt-BR': 'Qual arquitetura do VLC devo escolher para minha TV Box ou Fire Stick?',
+          es: '¿Qué arquitectura de VLC debo instalar en TV Box o Fire Stick?',
+          en: 'Which VLC architecture works best on TV Box and Fire Stick?',
         },
         answer: {
-          'pt-BR': 'Xuper TV es la actualización y evolución de la plataforma anteriormente conocida como Magis TV, incorporando una interfaz renovada, servidores optimizados y mayor compatibilidad con versiones recientes de Android.',
-          es: 'Xuper TV es la actualización y evolución de la plataforma anteriormente conocida como Magis TV, incorporando una interfaz renovada, servidores optimizados y mayor compatibilidad con versiones recientes de Android.',
-          en: 'Xuper TV es la actualización y evolución de la plataforma anteriormente conocida como Magis TV, incorporando una interfaz renovada, servidores optimizados y mayor compatibilidad con versiones recientes de Android.',
+          'pt-BR':
+            'Celulares modernos e dispositivos recentes usam arm64-v8a, enquanto alguns modelos de Fire TV Stick e TV Boxes mais antigos executam sistemas de 32 bits (armeabi-v7a). O pacote universal listado aqui inclui suporte para ambos.',
+          es: 'Los equipos modernos usan arm64-v8a y muchos Fire Stick/TV Box antiguos usan armeabi-v7a; el paquete listado soporta ambas.',
+          en: 'Modern phones use arm64-v8a, whereas some Fire TV Sticks and older TV Boxes run 32-bit armeabi-v7a. The build listed here covers both.',
         },
       },
       {
         question: {
-          'pt-BR': '¿Cómo instalar Xuper TV APK en un ordenador PC con Windows?',
-          es: '¿Cómo instalar Xuper TV APK en un ordenador PC con Windows?',
-          en: '¿Cómo instalar Xuper TV APK en un ordenador PC con Windows?',
+          'pt-BR': 'O VLC consegue reproduzir filmes salvos no computador pela rede Wi-Fi?',
+          es: '¿VLC reproduce películas guardadas en la PC por Wi-Fi?',
+          en: 'Can VLC stream movies stored on my PC over Wi-Fi?',
         },
         answer: {
-          'pt-BR': 'Puedes ejecutar Xuper TV en Windows instalando un emulador de Android ligero como BlueStacks, LDPlayer o NoxPlayer; una vez abierto el emulador, solo tienes que arrastrar el archivo .apk a su ventana para completar la instalación.',
-          es: 'Puedes ejecutar Xuper TV en Windows instalando un emulador de Android ligero como BlueStacks, LDPlayer o NoxPlayer; una vez abierto el emulador, solo tienes que arrastrar el archivo .apk a su ventana para completar la instalación.',
-          en: 'Puedes ejecutar Xuper TV en Windows instalando un emulador de Android ligero como BlueStacks, LDPlayer o NoxPlayer; una vez abierto el emulador, solo tienes que arrastrar el archivo .apk a su ventana para completar la instalación.',
+          'pt-BR':
+            'Sim. Basta compartilhar uma pasta na sua rede doméstica (via SMB/Samba ou servidor DLNA) e acessar a aba "Navegar > Rede local" dentro do VLC na TV Box ou no celular.',
+          es: 'Sí, comparte una carpeta por SMB o DLNA en tu red doméstica y ábrela desde la pestaña Red local de VLC.',
+          en: 'Yes. Share a folder on your home network via SMB or DLNA and open it under Local Network in VLC.',
         },
       },
       {
         question: {
-          'pt-BR': '¿Por qué aparece el mensaje "Aplicación no instalada" en Android?',
-          es: '¿Por qué aparece el mensaje "Aplicación no instalada" en Android?',
-          en: '¿Por qué aparece el mensaje "Aplicación no instalada" en Android?',
+          'pt-BR': 'O VLC for Android funciona no Amazon Fire TV Stick sem Play Store?',
+          es: '¿Funciona VLC en Amazon Fire TV Stick sin Play Store?',
+          en: 'Does VLC work on Amazon Fire TV Stick without Google Play?',
         },
         answer: {
-          'pt-BR': 'Este aviso suele deberse a falta de espacio de almacenamiento libre o a un conflicto de firma con una versión muy antigua instalada previamente. Libera al menos 300 MB de espacio, desinstala la edición anterior e intenta instalar el APK nuevamente.',
-          es: 'Este aviso suele deberse a falta de espacio de almacenamiento libre o a un conflicto de firma con una versión muy antigua instalada previamente. Libera al menos 300 MB de espacio, desinstala la edición anterior e intenta instalar el APK nuevamente.',
-          en: 'Este aviso suele deberse a falta de espacio de almacenamiento libre o a un conflicto de firma con una versión muy antigua instalada previamente. Libera al menos 300 MB de espacio, desinstala la edición anterior e intenta instalar el APK nuevamente.',
+          'pt-BR':
+            'Sim. O VLC está disponível tanto na Amazon Appstore quanto via APK oficial da VideoLAN, podendo ser instalado pelo Downloader (código 730116) ou via ADB sem depender do Google Play Services.',
+          es: 'Sí, funciona de forma independiente de Google Play Services y puede instalarse desde Amazon Appstore, Downloader o ADB.',
+          en: 'Yes. VLC does not require Google Play Services and can be installed via Amazon Appstore, Downloader (code 730116), or ADB.',
         },
       },
       {
         question: {
-          'pt-BR': '¿Qué permisos solicita la aplicación y cómo mantener el dispositivo protegido?',
-          es: '¿Qué permisos solicita la aplicación y cómo mantener el dispositivo protegido?',
-          en: '¿Qué permisos solicita la aplicación y cómo mantener el dispositivo protegido?',
+          'pt-BR': 'Como baixar legendas automaticamente pelo VLC na TV Box?',
+          es: '¿Cómo descargar subtítulos dentro de VLC en TV Box?',
+          en: 'How do I download subtitles inside VLC on a TV Box?',
         },
         answer: {
-          'pt-BR': 'Como cualquier aplicación instalada fuera de Google Play Store, requiere activar temporalmente la instalación desde fuentes desconocidas. Se recomienda desactivar ese permiso una vez finalizada la instalación y revisar los permisos de almacenamiento desde los ajustes de Android.',
-          es: 'Como cualquier aplicación instalada fuera de Google Play Store, requiere activar temporalmente la instalación desde fuentes desconocidas. Se recomienda desactivar ese permiso una vez finalizada la instalación y revisar los permisos de almacenamiento desde los ajustes de Android.',
-          en: 'Como cualquier aplicación instalada fuera de Google Play Store, requiere activar temporalmente la instalación desde fuentes desconocidas. Se recomienda desactivar ese permiso una vez finalizada la instalación y revisar los permisos de almacenamiento desde los ajustes de Android.',
+          'pt-BR':
+            'Durante a reprodução de um vídeo, pressione o botão central do controle remoto, selecione o ícone de legendas e escolha "Baixar legendas" para pesquisar arquivos SRT sincronizados em português.',
+          es: 'Durante la reproducción abre el icono de subtítulos y selecciona "Descargar subtítulos".',
+          en: 'During video playback, open the subtitle icon and select "Download subtitles" to search for matching SRT tracks.',
+        },
+      },
+    ],
+    mirrors: DEFAULT_MIRRORS,
+  },
+  {
+    slug: 'kodi-apk',
+    name: 'Kodi Media Center',
+    shortName: 'Kodi',
+    language: 'pt-BR',
+    primaryLanguage: 'pt-BR',
+    version: '21.1',
+    size: '64.2 MB',
+    sizeBytes: 67318579,
+    category: 'players-de-midia',
+    developer: 'XBMC Foundation',
+    packageName: 'org.xbmc.kodi',
+    minAndroid: 'Android 5.0+',
+    architecture: 'arm64-v8a / armeabi-v7a',
+    lastUpdated: '2026-11-25',
+    dateModified: '2026-11-25',
+    license: {
+      'pt-BR': 'Open Source (GPLv2)',
+      es: 'Código Abierto (GPLv2)',
+      en: 'Open Source (GPLv2)',
+    },
+    devices: ['TV Box', 'Android TV', 'Fire Stick', 'Android'],
+    testedDevices: [
+      'Xiaomi Mi Box S (2ª Ger.)',
+      'Amazon Fire TV Stick 4K Max',
+      'NVIDIA Shield TV Pro',
+      'Samsung Galaxy A54 (Android 14)',
+    ],
+    downloaderCode: '35625',
+    shortUrl: 'myapk4u.com/dl/kodi',
+    sha256: 'c3f7a8194e2b605d9a1c8e4f73b2d50618e4a9c2f7b1d6038e5a2c9f4b71d0e8',
+    iconStyle: {
+      bgFrom: '#0369A1',
+      bgTo: '#0284C7',
+      accent: '#E0F2FE',
+      glyph: 'kodi',
+    },
+    seoTitle: {
+      'pt-BR': 'Kodi Media Center APK v21.1 Omega (GPLv2) — Guia TV Box | MyAPK4U',
+      es: 'Descargar Kodi Media Center APK v21.1 Omega (GPLv2) | MyAPK4U',
+      en: 'Kodi Media Center APK v21.1 Omega (GPLv2) — Specs & Guide | MyAPK4U',
+    },
+    metaDescription: {
+      'pt-BR':
+        'Ficha técnica e guia de instalação do Kodi Media Center v21.1 Omega (org.xbmc.kodi), central multimídia open-source GPLv2 para Android TV, TV Box, Fire TV Stick e smartphones.',
+      es: 'Ficha técnica y guía de instalación de Kodi Media Center v21.1 Omega (org.xbmc.kodi) de código abierto GPLv2 para Android TV y Fire Stick.',
+      en: 'Technical specs and installation guide for Kodi Media Center v21.1 Omega (org.xbmc.kodi), GPLv2 open-source home theater software.',
+    },
+    relatedSlugs: ['vlc-for-android-apk', 'downloader-apk', 'send-files-to-tv-apk', 'smarttube-apk'],
+    summary: {
+      'pt-BR':
+        'Central multimídia open-source (GPLv2) da XBMC Foundation para organizar acervos locais de filmes, músicas, fotos e podcasts em telas de sala com interface 10-foot.',
+      es: 'Centro multimedia de código abierto (GPLv2) de XBMC Foundation para organizar bibliotecas locales de video, música y fotos en pantalla grande.',
+      en: 'Open-source (GPLv2) home theater media center by XBMC Foundation for organizing personal movies, music, podcasts, and local NAS libraries.',
+    },
+    description: {
+      'pt-BR':
+        'O Kodi Media Center v21.1 "Omega" (pacote org.xbmc.kodi) é uma central multimídia de código aberto licenciada sob GPLv2 e desenvolvida pela fundação sem fins lucrativos XBMC Foundation. O aplicativo não fornece conteúdo próprio pré-carregado: sua proposta é transformar sua TV Box, Android TV, Fire TV Stick ou smartphone em um home theater completo para organizar e reproduzir arquivos pessoais armazenados em HDs externos, pen drives USB ou servidores locais (NAS, Plex, Jellyfin, SMB e NFS).\n\nCom a interface Estuary otimizada para controle remoto, o Kodi cataloga automaticamente capas, sinopses e metadados da sua biblioteca doméstica, suporta HDR10/Dolby Vision em hardware compatível, oferece skins personalizáveis e disponibiliza um repositório oficial de complementos gratuitos para legendas, rádios públicas e integração com servidores domésticos.',
+      es: 'Kodi Media Center v21.1 Omega (org.xbmc.kodi) es un centro multimedia de código abierto GPLv2 desarrollado por XBMC Foundation para gestionar bibliotecas locales en USB, NAS, SMB y DLNA.',
+      en: 'Kodi Media Center v21.1 Omega (org.xbmc.kodi) is a GPLv2 open-source home theater platform by the XBMC Foundation designed for managing personal media libraries across USB storage, NAS servers, SMB, and DLNA.',
+    },
+    highlights: {
+      'pt-BR': [
+        'Projeto open-source consolidado sob licença GPLv2 mantido pela XBMC Foundation',
+        'Interface 10-foot (Estuary) desenhada nativamente para televisores e controle remoto D-pad',
+        'Catalogação automática de bibliotecas pessoais em USB, HD externo, SMB, NFS e servidores Jellyfin/Emby',
+        'Suporte a FFmpeg 6, decodificação 4K HDR10, Dolby Vision (em hardware compatível) e passthrough HDMI',
+        'Totalmente traduzido para português do Brasil com suporte a skins e complementos oficiais de legendas',
+      ],
+      es: [
+        'Proyecto open-source bajo licencia GPLv2 mantenido por XBMC Foundation',
+        'Interfaz 10-foot (Estuary) creada para televisores y control remoto',
+        'Gestión de bibliotecas personales en USB, SMB, NFS y servidores locales',
+        'Compatible con 4K HDR10, FFmpeg 6 y passthrough de audio por HDMI',
+      ],
+      en: [
+        'Established GPLv2 open-source project maintained by the XBMC Foundation',
+        'Native 10-foot Estuary UI built for living-room TVs and D-pad remotes',
+        'Automatic metadata scraping for personal USB, SMB, NFS, and Jellyfin libraries',
+        'FFmpeg 6 media engine with 4K HDR10 support and HDMI audio passthrough',
+      ],
+    },
+    changelog: {
+      'pt-BR': [
+        'Base atualizada para a série Kodi 21.1 Omega com melhorias de estabilidade no Android 14.',
+        'Melhor suporte à troca automática de taxa de atualização (Auto Frame Rate) em Android TV.',
+        'Correções no cache de leitura SMB e reprodução de faixas de áudio multicanal.',
+      ],
+      es: [
+        'Serie Kodi 21.1 Omega con mejoras de estabilidad en Android 14.',
+        'Mejor soporte de cambio automático de frecuencia en Android TV.',
+        'Ajustes de caché en red local SMB y audio multicanal.',
+      ],
+      en: [
+        'Kodi 21.1 Omega point release with stability fixes for Android 14.',
+        'Improved Auto Frame Rate switching on supported Android TV hardware.',
+        'Refined SMB caching and multichannel audio passthrough handling.',
+      ],
+    },
+    previousVersions: [
+      {
+        version: '21.0',
+        date: '2025-09-14',
+        size: '63.8 MB',
+        architecture: 'arm64-v8a / armeabi-v7a',
+        notes: {
+          'pt-BR': 'Lançamento inicial da geração Omega com FFmpeg 6 e melhorias HDR.',
+          es: 'Lanzamiento inicial de Kodi 21 Omega con FFmpeg 6.',
+          en: 'Initial Kodi 21 Omega release featuring FFmpeg 6 and HDR updates.',
+        },
+      },
+      {
+        version: '20.5',
+        date: '2025-02-22',
+        size: '61.1 MB',
+        architecture: 'arm64-v8a / armeabi-v7a',
+        notes: {
+          'pt-BR': 'Série Nexus recomendada para compatibilidade com skins antigas.',
+          es: 'Serie Nexus recomendada para skins anteriores.',
+          en: 'Kodi 20.5 Nexus maintenance build for legacy skin compatibility.',
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: {
+          'pt-BR': 'O Kodi já vem com canais ou filmes prontos ao instalar?',
+          es: '¿Kodi incluye películas o canales preinstalados?',
+          en: 'Does Kodi come with movies or TV channels pre-installed?',
+        },
+        answer: {
+          'pt-BR':
+            'Não. O Kodi é estritamente um reprodutor e organizador de mídia local e de rede. O usuário deve adicionar seus próprios arquivos (USB, HD externo ou servidor doméstico) ou utilizar complementos oficiais de serviços legais.',
+          es: 'No. Kodi es un reproductor y organizador multimedia; el usuario añade su propia biblioteca local o complementos oficiales.',
+          en: 'No. Kodi is strictly a media player and library organizer; you provide your own local files, NAS shares, or official add-ons.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'Como mudar o idioma do Kodi para Português do Brasil?',
+          es: '¿Cómo cambiar el idioma de Kodi a español o portugués?',
+          en: 'How do I change the Kodi interface language?',
+        },
+        answer: {
+          'pt-BR':
+            'No menu inicial do Kodi, acesse Configurações (ícone de engrenagem) > Interface > Regional > Language e selecione "Portuguese (Brazil)". O pacote de tradução oficial é baixado automaticamente.',
+          es: 'Entra en Settings > Interface > Regional > Language y selecciona tu idioma preferido.',
+          en: 'Open Settings > Interface > Regional > Language and select your preferred language pack.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'Por que preciso instalar o Kodi manualmente no Amazon Fire TV Stick?',
+          es: '¿Por qué debo instalar Kodi manualmente en Fire TV Stick?',
+          en: 'Why does Kodi need to be sideloaded on Amazon Fire TV Stick?',
+        },
+        answer: {
+          'pt-BR':
+            'Embora seja totalmente oficial e open-source, o Kodi não está listado na Amazon Appstore. A própria XBMC Foundation disponibiliza o arquivo APK oficial para instalação via Downloader (código 35625) ou ADB.',
+          es: 'Kodi no figura en la Amazon Appstore, por lo que la propia fundación distribuye su APK oficial para instalarlo vía Downloader o ADB.',
+          en: 'Kodi is not listed in the Amazon Appstore, so the XBMC Foundation distributes the official APK for installation via Downloader or ADB.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'Qual a diferença entre Kodi 32-bit (armeabi-v7a) e 64-bit (arm64-v8a)?',
+          es: '¿Qué diferencia hay entre Kodi de 32 bits y 64 bits?',
+          en: 'What is the difference between 32-bit and 64-bit Kodi builds?',
+        },
+        answer: {
+          'pt-BR':
+            'Aparelhos como Fire TV Stick padrão e TV Boxes mais antigos usam sistema operacional Android de 32 bits (armeabi-v7a), mesmo que o processador seja 64 bits. Já a NVIDIA Shield TV Pro e smartphones recentes rodam nativamente arm64-v8a.',
+          es: 'Varios Fire TV Stick usan sistema operativo de 32 bits (armeabi-v7a), mientras que teléfonos modernos y Shield TV Pro usan arm64-v8a.',
+          en: 'Many Fire TV Stick models run a 32-bit OS (armeabi-v7a) even on 64-bit CPUs, while modern phones and Shield TV Pro run 64-bit arm64-v8a.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'O Kodi funciona com servidores Jellyfin ou Plex da minha casa?',
+          es: '¿Kodi funciona con servidores domésticos como Jellyfin o Plex?',
+          en: 'Can Kodi connect to my home Jellyfin or Plex server?',
+        },
+        answer: {
+          'pt-BR':
+            'Sim. Você pode conectar o Kodi diretamente a servidores Jellyfin, Emby ou Plex na sua rede local via complementos oficiais ou protocolo DLNA/SMB.',
+          es: 'Sí, se integra mediante complementos oficiales o acceso directo SMB/DLNA.',
+          en: 'Yes. Kodi connects cleanly to local Jellyfin, Emby, or Plex servers via official add-ons or SMB/DLNA.',
+        },
+      },
+    ],
+    mirrors: DEFAULT_MIRRORS,
+  },
+  {
+    slug: 'f-droid-apk',
+    name: 'F-Droid',
+    shortName: 'F-Droid',
+    language: 'pt-BR',
+    primaryLanguage: 'pt-BR',
+    version: '1.20.0',
+    size: '10.4 MB',
+    sizeBytes: 10905190,
+    category: 'codigo-aberto',
+    developer: 'F-Droid Limited',
+    packageName: 'org.fdroid.fdroid',
+    minAndroid: 'Android 6.0+',
+    architecture: 'Universal (noarch)',
+    lastUpdated: '2026-11-25',
+    dateModified: '2026-11-25',
+    license: {
+      'pt-BR': 'Open Source (GPLv3)',
+      es: 'Código Abierto (GPLv3)',
+      en: 'Open Source (GPLv3)',
+    },
+    devices: ['Android', 'TV Box'],
+    testedDevices: [
+      'Samsung Galaxy A54 (Android 14)',
+      'Motorola Moto G54 (Android 14)',
+      'Xiaomi Redmi Note 13',
+      'Xiaomi Mi Box S (2ª Ger.)',
+    ],
+    downloaderCode: '642198',
+    shortUrl: 'myapk4u.com/dl/fdroid',
+    sha256: '1a6d9c4e7f2b8305a9e1c4d7f6b2083e5c1a9d4f7b8e2036c5a1d9f4e7b28360',
+    iconStyle: {
+      bgFrom: '#1D4ED8',
+      bgTo: '#2563EB',
+      accent: '#DBEAFE',
+      glyph: 'fdroid',
+    },
+    seoTitle: {
+      'pt-BR': 'F-Droid APK v1.20.0 (GPLv3) — Loja Open Source Android | MyAPK4U',
+      es: 'Descargar F-Droid APK v1.20.0 (GPLv3) — Repositorio Open Source | MyAPK4U',
+      en: 'F-Droid APK v1.20.0 (GPLv3) — Open-Source Android App Store | MyAPK4U',
+    },
+    metaDescription: {
+      'pt-BR':
+        'Saiba como instalar o F-Droid v1.20.0 (org.fdroid.fdroid), catálogo oficial de aplicativos Android de código aberto (FOSS) compilados a partir do código-fonte com assinatura criptográfica.',
+      es: 'Guía para instalar F-Droid v1.20.0 (org.fdroid.fdroid), catálogo oficial de aplicaciones Android de código abierto (FOSS) bajo licencia GPLv3.',
+      en: 'Technical guide to installing F-Droid v1.20.0 (org.fdroid.fdroid), the GPLv3 FOSS Android app repository.',
+    },
+    relatedSlugs: ['newpipe-apk', 'vlc-for-android-apk', 'downloader-apk', 'send-files-to-tv-apk'],
+    summary: {
+      'pt-BR':
+        'Repositório oficial de aplicativos Android 100% livres e de código aberto (FOSS), compilados diretamente do código-fonte público com alertas claros de privacidade.',
+      es: 'Catálogo oficial de aplicaciones Android 100% libres y de código abierto (FOSS), compiladas desde el código fuente público.',
+      en: 'Official installable catalogue of Free and Open Source Software (FOSS) apps for Android built directly from public source code.',
+    },
+    description: {
+      'pt-BR':
+        'O F-Droid (pacote org.fdroid.fdroid) é o principal catálogo independente de software livre e de código aberto (FOSS) para Android, licenciado sob GPLv3. Diferente das lojas tradicionais, o repositório principal do F-Droid compila cada aplicativo diretamente a partir do código-fonte público em servidores auditáveis, assinando os pacotes de forma transparente e sinalizando claramente qualquer recurso que dependa de serviços não livres.\n\nO cliente facilita instalar e atualizar milhares de utilitários leves — como gerenciadores de arquivos, navegadores, leitores de PDF, clientes RSS e players de mídia — sem exigir conta Google ou cadastro de usuário. Também suporta repositórios adicionais mantidos diretamente por projetos confiáveis, como o repositório oficial do NewPipe.',
+      es: 'F-Droid (org.fdroid.fdroid) es el catálogo de referencia de aplicaciones Android libres y de código abierto (FOSS) bajo GPLv3, sin necesidad de cuenta ni rastreadores.',
+      en: 'F-Droid (org.fdroid.fdroid) is the leading GPLv3 open-source app catalogue for Android, compiling apps directly from public source code without requiring an account.',
+    },
+    highlights: {
+      'pt-BR': [
+        'Mais de 4.000 aplicativos Android livres e de código aberto compilados do código-fonte público',
+        'Não exige conta Google, login ou cadastro para baixar e manter apps atualizados',
+        'Etiquetas transparentes ("Anti-Features") que informam quando um app usa dependências externas',
+        'Suporte a repositórios adicionais via QR Code (como o repositório oficial do Team NewPipe)',
+        'Atualizações automáticas silenciosas em aparelhos com Android 12 ou superior',
+      ],
+      es: [
+        'Miles de aplicaciones Android libres compiladas desde el código fuente público',
+        'No requiere cuenta Google ni registro de usuario',
+        'Etiquetas transparentes sobre dependencias y privacidad',
+        'Soporte para repositorios personalizados mediante código QR',
+      ],
+      en: [
+        'Thousands of FOSS Android apps compiled directly from auditable public source code',
+        'No Google account, login, or tracking required to browse and update apps',
+        'Transparent Anti-Feature labels documenting external dependencies',
+        'Supports custom repositories via QR code (such as Team NewPipe)',
+      ],
+    },
+    changelog: {
+      'pt-BR': [
+        'Suporte ampliado a atualizações automáticas via PackageInstaller em Android 12, 13 e 14.',
+        'Redução do consumo de dados móveis com índices incrementais mais compactos.',
+        'Melhorias de acessibilidade e busca instantânea por categoria e idioma.',
+      ],
+      es: [
+        'Actualizaciones automáticas optimizadas en Android 12, 13 y 14.',
+        'Índices incrementales más ligeros para ahorrar datos móviles.',
+        'Mejoras de accesibilidad y búsqueda por categoría.',
+      ],
+      en: [
+        'Expanded unattended updates via PackageInstaller on Android 12, 13, and 14.',
+        'Lower bandwidth usage with compact incremental repository indexes.',
+        'Accessibility refinements and faster category filtering.',
+      ],
+    },
+    previousVersions: [
+      {
+        version: '1.19.0',
+        date: '2025-08-27',
+        size: '10.1 MB',
+        architecture: 'Universal (noarch)',
+        notes: {
+          'pt-BR': 'Nova tela de gerenciamento de repositórios e melhorias de tema escuro.',
+          es: 'Nueva pantalla de repositorios y tema oscuro mejorado.',
+          en: 'Redesigned repository manager and dark theme polish.',
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: {
+          'pt-BR': 'Por que o F-Droid não está disponível na Google Play Store?',
+          es: '¿Por qué F-Droid no está en Google Play Store?',
+          en: 'Why is F-Droid not distributed on the Google Play Store?',
+        },
+        answer: {
+          'pt-BR':
+            'As políticas da Google Play proíbem a publicação de lojas alternativas que distribuem arquivos APK. Por isso, o F-Droid é baixado diretamente como pacote APK oficial (org.fdroid.fdroid).',
+          es: 'Las políticas de Google Play no permiten publicar tiendas alternativas de APK, por lo que F-Droid se distribuye oficialmente en formato APK.',
+          en: 'Google Play policies prohibit third-party app stores that distribute APKs, so F-Droid is officially installed directly as an APK.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'Os aplicativos do F-Droid atualizam sozinhos no Android?',
+          es: '¿Las apps de F-Droid se actualizan automáticamente?',
+          en: 'Do F-Droid apps update automatically on Android?',
+        },
+        answer: {
+          'pt-BR':
+            'Sim. Em aparelhos com Android 12 ou superior, o F-Droid utiliza a API moderna de instalação do próprio Android para atualizar aplicativos instalados por ele sem exigir cliques repetitivos.',
+          es: 'Sí, en Android 12 o superior utiliza la API de instalación moderna para actualizar apps automáticamente.',
+          en: 'Yes. On Android 12 and newer, F-Droid uses Android’s modern PackageInstaller API for seamless updates.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'O F-Droid substitui a Google Play Store ou funciona junto com ela?',
+          es: '¿F-Droid reemplaza a Google Play o funcionan juntos?',
+          en: 'Does F-Droid replace Google Play or run alongside it?',
+        },
+        answer: {
+          'pt-BR':
+            'Ele funciona perfeitamente lado a lado com a Google Play Store. Você pode usar a Play Store para apps bancários e comerciais e o F-Droid para utilitários de código aberto.',
+          es: 'Funciona junto con Google Play sin conflictos.',
+          en: 'It runs cleanly side by side with Google Play without any conflict.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'Como adicionar o repositório oficial do NewPipe no F-Droid?',
+          es: '¿Cómo añadir el repositorio oficial de NewPipe en F-Droid?',
+          en: 'How do I add the official NewPipe repository inside F-Droid?',
+        },
+        answer: {
+          'pt-BR':
+            'Abra o F-Droid, vá em Configurações > Repositórios, toque no botão "+" e informe o endereço oficial do repositório do Team NewPipe para receber atualizações imediatamente após o lançamento.',
+          es: 'En F-Droid ve a Ajustes > Repositorios, pulsa "+" y añade la URL del repositorio oficial de NewPipe.',
+          en: 'In F-Droid go to Settings > Repositories, tap "+", and add the official Team NewPipe repository URL for immediate updates.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'O F-Droid funciona em TV Box e Android TV?',
+          es: '¿F-Droid funciona en TV Box y Android TV?',
+          en: 'Does F-Droid work on Android TV and TV Boxes?',
+        },
+        answer: {
+          'pt-BR':
+            'Sim, embora sua interface principal seja voltada para telas sensíveis ao toque. Em TV Boxes, você pode navegá-lo com mouse USB/Bluetooth ou usar o F-Droid para gerenciar utilitários open-source.',
+          es: 'Sí, aunque su interfaz está diseñada para pantalla táctil y en TV Box conviene usar ratón o control tipo air mouse.',
+          en: 'Yes, though its primary layout targets touch screens; on a TV Box a USB/Bluetooth mouse or air-mouse remote makes browsing easiest.',
+        },
+      },
+    ],
+    mirrors: DEFAULT_MIRRORS,
+  },
+  {
+    slug: 'newpipe-apk',
+    name: 'NewPipe',
+    shortName: 'NewPipe',
+    language: 'pt-BR',
+    primaryLanguage: 'pt-BR',
+    version: '0.27.4',
+    size: '13.2 MB',
+    sizeBytes: 13841203,
+    category: 'codigo-aberto',
+    developer: 'Team NewPipe',
+    packageName: 'org.schabi.newpipe',
+    minAndroid: 'Android 5.0+',
+    architecture: 'Universal (arm64-v8a / armeabi-v7a)',
+    lastUpdated: '2026-11-25',
+    dateModified: '2026-11-25',
+    license: {
+      'pt-BR': 'Open Source (GPLv3)',
+      es: 'Código Abierto (GPLv3)',
+      en: 'Open Source (GPLv3)',
+    },
+    devices: ['Android', 'TV Box'],
+    testedDevices: [
+      'Samsung Galaxy A54 (Android 14)',
+      'Google Pixel 7a (Android 15)',
+      'Xiaomi Redmi Note 13',
+      'Xiaomi Mi Box S (2ª Ger.)',
+    ],
+    downloaderCode: '584210',
+    shortUrl: 'myapk4u.com/dl/newpipe',
+    sha256: '7e2c5a81d4f90b36e8c1a7d2f5b4903e6c8a1d7f2b5e4903a6c8d1f7e2b54901',
+    iconStyle: {
+      bgFrom: '#B91C1C',
+      bgTo: '#DC2626',
+      accent: '#FEE2E2',
+      glyph: 'newpipe',
+    },
+    seoTitle: {
+      'pt-BR': 'NewPipe APK v0.27.4 (GPLv3) — Player Leve Open Source | MyAPK4U',
+      es: 'Descargar NewPipe APK v0.27.4 (GPLv3) — Reproductor Ligero | MyAPK4U',
+      en: 'NewPipe APK v0.27.4 (GPLv3) — Lightweight Open-Source Player | MyAPK4U',
+    },
+    metaDescription: {
+      'pt-BR':
+        'Confira o NewPipe v0.27.4 (org.schabi.newpipe), player leve de código aberto (GPLv3) que dispensa Google Play Services e salva assinaturas localmente no Android.',
+      es: 'Ficha técnica de NewPipe v0.27.4 (org.schabi.newpipe), reproductor ligero de código abierto GPLv3 sin dependencias de Google Play Services.',
+      en: 'Technical details and setup guide for NewPipe v0.27.4 (org.schabi.newpipe), the GPLv3 lightweight privacy-focused media player for Android.',
+    },
+    relatedSlugs: ['f-droid-apk', 'smarttube-apk', 'vlc-for-android-apk', 'downloader-apk'],
+    summary: {
+      'pt-BR':
+        'Player leve de código aberto (GPLv3) focado em privacidade, baixo consumo de bateria, assinaturas armazenadas localmente e suporte a feeds públicos sem precisar de conta.',
+      es: 'Reproductor ligero de código abierto (GPLv3) enfocado en privacidad, bajo consumo de batería y suscripciones locales sin cuenta.',
+      en: 'Lightweight GPLv3 open-source Android media frontend focused on privacy, low battery use, and local-only subscriptions without Google Play Services.',
+    },
+    description: {
+      'pt-BR':
+        'O NewPipe (pacote org.schabi.newpipe) é um aplicativo gratuito e de código aberto desenvolvido pela comunidade Team NewPipe sob licença GPLv3. Projetado para oferecer uma experiência leve e focada em privacidade em smartphones Android, ele funciona sem depender de APIs proprietárias ou do Google Play Services, mantendo todas as suas listas de canais, favoritos e histórico armazenados exclusivamente na memória do seu dispositivo.\n\nAlém do suporte a plataformas públicas de vídeo e áudio como PeerTube, SoundCloud, Bandcamp e media.ccc.de, o NewPipe traz reprodução em janela flutuante (pop-up), modo somente áudio em segundo plano para economizar dados móveis, importação/exportação completa do banco de dados local e controle de gestos para brilho e volume.',
+      es: 'NewPipe (org.schabi.newpipe) es un reproductor Android de código abierto bajo licencia GPLv3 que funciona sin Google Play Services y guarda tus suscripciones únicamente en tu dispositivo.',
+      en: 'NewPipe (org.schabi.newpipe) is a GPLv3 open-source Android player that runs without Google Play Services, keeps all subscriptions locally on your device, and supports PeerTube, SoundCloud, Bandcamp, and more.',
+    },
+    highlights: {
+      'pt-BR': [
+        'Código aberto auditável sob licença GPLv3 sem exigência de login ou Google Play Services',
+        'Suporte integrado a múltiplos serviços públicos (PeerTube, SoundCloud, Bandcamp e media.ccc.de)',
+        'Modo pop-up redimensionável e reprodução de áudio em segundo plano para economizar bateria',
+        'Assinaturas, playlists e histórico 100% locais com backup e exportação em arquivo ZIP',
+        'Pacote ultraleve (~13 MB) ideal também para smartphones Android mais antigos ou com pouca RAM',
+      ],
+      es: [
+        'Código abierto GPLv3 sin necesidad de cuenta ni Google Play Services',
+        'Compatible con PeerTube, SoundCloud, Bandcamp y más servicios públicos',
+        'Reproductor flotante (pop-up) y reproducción de audio en segundo plano',
+        'Suscripciones y copias de seguridad almacenadas localmente',
+      ],
+      en: [
+        'Auditable GPLv3 open-source app with zero login or Google Play Services required',
+        'Supports PeerTube, SoundCloud, Bandcamp, and media.ccc.de',
+        'Resizable pop-up player and background audio playback for battery savings',
+        '100% local subscriptions, playlists, and ZIP database backup/export',
+      ],
+    },
+    changelog: {
+      'pt-BR': [
+        'Atualização do extrator NewPipeExtractor para manter compatibilidade com mudanças de metadados.',
+        'Correção na retomada de reprodução em segundo plano após desconexão de fones Bluetooth.',
+        'Melhorias na seleção de legendas automáticas e ajuste de velocidade de reprodução.',
+      ],
+      es: [
+        'Actualización de NewPipeExtractor para mayor compatibilidad.',
+        'Corrección al reanudar audio tras desconectar auriculares Bluetooth.',
+        'Ajustes en selección de subtítulos y velocidad de reproducción.',
+      ],
+      en: [
+        'Updated NewPipeExtractor for improved stream parsing compatibility.',
+        'Fixed background playback resume after Bluetooth headset disconnect.',
+        'Refined caption selection and playback speed controls.',
+      ],
+    },
+    previousVersions: [
+      {
+        version: '0.27.2',
+        date: '2025-10-12',
+        size: '13.0 MB',
+        architecture: 'Universal',
+        notes: {
+          'pt-BR': 'Melhorias de desempenho no feed unificado de inscrições locais.',
+          es: 'Mejoras de rendimiento en el feed local de suscripciones.',
+          en: 'Performance improvements for the unified local subscription feed.',
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: {
+          'pt-BR': 'Preciso fazer login com minha conta Google para usar o NewPipe?',
+          es: '¿Necesito iniciar sesión con Google para usar NewPipe?',
+          en: 'Do I need to sign in with a Google account to use NewPipe?',
+        },
+        answer: {
+          'pt-BR':
+            'Não. O NewPipe foi criado justamente para funcionar sem conta. Suas inscrições e playlists ficam salvas localmente no celular e podem ser exportadas para backup a qualquer momento.',
+          es: 'No, NewPipe funciona sin cuentas y almacena tus suscripciones localmente en el teléfono.',
+          en: 'No. NewPipe is designed to work completely account-free, storing your subscriptions and playlists locally on your device.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'Qual é a diferença entre NewPipe e SmartTube?',
+          es: '¿Cuál es la diferencia entre NewPipe y SmartTube?',
+          en: 'What is the difference between NewPipe and SmartTube?',
+        },
+        answer: {
+          'pt-BR':
+            'O NewPipe foi projetado prioritariamente para telas sensíveis ao toque de smartphones e tablets Android. Para televisores, TV Box e Fire TV Stick com controle remoto, o projeto open-source mais adequado é o SmartTube.',
+          es: 'NewPipe está optimizado para teléfonos táctiles, mientras que SmartTube está diseñado específicamente para Android TV y control remoto.',
+          en: 'NewPipe is optimized for touch-screen phones and tablets, while SmartTube is built specifically for Android TV and TV remote navigation.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'Como manter o NewPipe sempre atualizado automaticamente?',
+          es: '¿Cómo mantener NewPipe siempre actualizado?',
+          en: 'How can I keep NewPipe up to date automatically?',
+        },
+        answer: {
+          'pt-BR':
+            'O próprio NewPipe notifica quando há uma nova versão oficial disponível, ou você pode adicionar o repositório oficial do Team NewPipe dentro do aplicativo F-Droid.',
+          es: 'NewPipe avisa cuando hay una nueva versión o puedes añadir su repositorio oficial en F-Droid.',
+          en: 'NewPipe notifies you when a new release is out, or you can add the official Team NewPipe repository inside F-Droid.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'O NewPipe funciona em celulares sem Google Play Services (ex.: Huawei ou LineageOS)?',
+          es: '¿Funciona NewPipe en teléfonos sin Google Play Services?',
+          en: 'Does NewPipe work on de-Googled phones without Play Services?',
+        },
+        answer: {
+          'pt-BR':
+            'Sim. Ele não utiliza nenhuma biblioteca proprietária do Google e é uma das escolhas mais populares em ROMs open-source como LineageOS, GrapheneOS e aparelhos sem GMS.',
+          es: 'Sí, funciona perfectamente sin Google Play Services ni librerías propietarias.',
+          en: 'Yes. It has zero Google Play Services dependencies and runs seamlessly on LineageOS, GrapheneOS, and non-GMS devices.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'Posso transferir minhas inscrições do NewPipe para outro celular?',
+          es: '¿Puedo migrar mis suscripciones de NewPipe a otro móvil?',
+          en: 'Can I transfer my NewPipe subscriptions to a new phone?',
+        },
+        answer: {
+          'pt-BR':
+            'Sim. Acesse Configurações > Conteúdo > Exportar banco de dados para gerar um arquivo .zip e importe esse arquivo no novo aparelho pelo mesmo menu.',
+          es: 'Sí, usa Ajustes > Contenido > Exportar base de datos y luego impórtalo en el nuevo dispositivo.',
+          en: 'Yes. Go to Settings > Content > Export database to save a backup ZIP and import it on your new phone.',
+        },
+      },
+    ],
+    mirrors: DEFAULT_MIRRORS,
+  },
+  {
+    slug: 'smarttube-apk',
+    name: 'SmartTube',
+    shortName: 'SmartTube',
+    language: 'pt-BR',
+    primaryLanguage: 'pt-BR',
+    version: '24.16',
+    size: '26.8 MB',
+    sizeBytes: 28101836,
+    category: 'tv-box-fire-stick',
+    developer: 'Yuriy Lyskov (SmartTube Open Source)',
+    packageName: 'com.teamsmart.videomanager.tv',
+    minAndroid: 'Android 4.3+ (Android TV / Fire OS)',
+    architecture: 'Universal (arm64-v8a / armeabi-v7a)',
+    lastUpdated: '2026-11-25',
+    dateModified: '2026-11-25',
+    license: {
+      'pt-BR': 'Open Source (GPLv3)',
+      es: 'Código Abierto (GPLv3)',
+      en: 'Open Source (GPLv3)',
+    },
+    devices: ['TV Box', 'Android TV', 'Fire Stick'],
+    testedDevices: [
+      'Amazon Fire TV Stick 4K',
+      'Xiaomi Mi Box S (2ª Ger.)',
+      'Chromecast com Google TV 4K',
+      'TCL Android TV 4K',
+    ],
+    downloaderCode: '28544',
+    shortUrl: 'myapk4u.com/dl/smarttube',
+    sha256: '5f1b8e3d9a4c7026e1f8b3d5a9c47028e6f1b3d9a5c47028e1f6b9d3a5c87240',
+    iconStyle: {
+      bgFrom: '#0F172A',
+      bgTo: '#1E293B',
+      accent: '#34D399',
+      glyph: 'smarttube',
+    },
+    seoTitle: {
+      'pt-BR': 'SmartTube APK v24.16 (GPLv3) — Player Open Source Android TV | MyAPK4U',
+      es: 'Descargar SmartTube APK v24.16 (GPLv3) para Android TV y Fire Stick | MyAPK4U',
+      en: 'SmartTube APK v24.16 (GPLv3) — Open-Source Android TV Player | MyAPK4U',
+    },
+    metaDescription: {
+      'pt-BR':
+        'Guia técnico e instalação do SmartTube v24.16 (com.teamsmart.videomanager.tv), player open-source sob licença GPLv3 feito para TV Box, Android TV e Fire TV Stick. Código Downloader 28544.',
+      es: 'Guía técnica de SmartTube v24.16 (com.teamsmart.videomanager.tv), reproductor de código abierto GPLv3 para Android TV y Fire TV Stick. Código Downloader 28544.',
+      en: 'Specs and setup guide for SmartTube v24.16 (com.teamsmart.videomanager.tv), the GPLv3 open-source player for Android TV and Fire TV Stick.',
+    },
+    relatedSlugs: ['downloader-apk', 'send-files-to-tv-apk', 'kodi-apk', 'newpipe-apk'],
+    summary: {
+      'pt-BR':
+        'Player de vídeo open-source (GPLv3) desenvolvido especificamente para telas de TV, Android TV, TV Box e Fire TV Stick com controle fino de codecs, 4K HDR e Auto Frame Rate.',
+      es: 'Reproductor de video de código abierto (GPLv3) creado para Android TV, TV Box y Fire TV Stick con control de codecs, 4K HDR y Auto Frame Rate.',
+      en: 'Open-source (GPLv3) video player built exclusively for Android TV, TV Box, and Fire TV Stick with fine-grained codec, 4K HDR, and Auto Frame Rate controls.',
+    },
+    description: {
+      'pt-BR':
+        'O SmartTube (pacote com.teamsmart.videomanager.tv) é um player open-source licenciado sob GPLv3, projetado desde o início para televisores com Android TV, Google TV, TV Boxes e Amazon Fire TV Stick. Por ser independente do Google Play Services, roda com excelente fluidez tanto em aparelhos certificados quanto em dispositivos Fire OS e caixas Android TV mais antigas.\n\nEntre seus diferenciais técnicos estão o seletor avançado de resolução e codec (AV1, VP9 e H.264 até 4K 60fps com HDR), troca automática de taxa de atualização (AFR) para eliminar engasgos de movimento na TV, ajuste de velocidade de reprodução e suporte nativo a navegação completa pelo controle remoto direcional (D-pad) e busca por voz.',
+      es: 'SmartTube (com.teamsmart.videomanager.tv) es un reproductor open-source GPLv3 diseñado para televisores Android TV, TV Box y Fire TV Stick, con soporte 4K 60fps HDR y Auto Frame Rate.',
+      en: 'SmartTube (com.teamsmart.videomanager.tv) is a GPLv3 open-source player built for Android TV, TV Boxes, and Fire TV Stick, delivering 4K 60fps HDR playback, codec control, and Auto Frame Rate switching without Play Services.',
+    },
+    highlights: {
+      'pt-BR': [
+        'Projeto open-source (GPLv3) otimizado exclusivamente para controles remotos D-pad de TV',
+        'Suporte a resoluções até 4K/8K 60fps, HDR e seleção manual de codecs (AV1, VP9 e AVC)',
+        'Recurso Auto Frame Rate (AFR) para sincronizar a frequência da TV com a taxa do vídeo',
+        'Funciona sem Google Play Services — compatibilidade total com Amazon Fire TV Stick',
+        'Atualizador interno integrado que notifica novas compilações estáveis direto na TV',
+      ],
+      es: [
+        'Proyecto open-source (GPLv3) optimizado para mandos a distancia de TV',
+        'Soporte 4K 60fps, HDR y selección manual de codecs (AV1, VP9, AVC)',
+        'Auto Frame Rate (AFR) para sincronizar la frecuencia del televisor',
+        'Independiente de Google Play Services (ideal para Amazon Fire TV Stick)',
+      ],
+      en: [
+        'GPLv3 open-source project tailored exclusively for TV D-pad remotes',
+        'Up to 4K 60fps HDR playback with manual codec selection (AV1, VP9, AVC)',
+        'Auto Frame Rate (AFR) switching to match display refresh rate to video content',
+        'Works without Google Play Services — seamless on Amazon Fire TV Stick',
+      ],
+    },
+    changelog: {
+      'pt-BR': [
+        'Refinamentos na decodificação AV1 por hardware em aparelhos Fire TV Stick 4K (2ª Ger.) e Google TV.',
+        'Melhorias no ajuste automático de buffer para conexões Wi-Fi 2.4 GHz em TV Boxes.',
+        'Correções na tradução de menus de configurações para Português do Brasil.',
+      ],
+      es: [
+        'Mejoras en decodificación AV1 por hardware en Fire TV Stick 4K y Google TV.',
+        'Ajuste de búfer mejorado en redes Wi-Fi 2.4 GHz.',
+        'Correcciones menores en el menú de ajustes.',
+      ],
+      en: [
+        'Refined hardware AV1 decoding on Fire TV Stick 4K (2nd Gen) and Google TV.',
+        'Improved adaptive buffering on 2.4 GHz Wi-Fi TV Boxes.',
+        'Updated Portuguese and Spanish settings translations.',
+      ],
+    },
+    previousVersions: [
+      {
+        version: '24.02',
+        date: '2025-10-20',
+        size: '26.4 MB',
+        architecture: 'Universal',
+        notes: {
+          'pt-BR': 'Versão estável anterior com ajustes de legenda e controle de brilho na TV.',
+          es: 'Versión estable anterior con ajustes de subtítulos.',
+          en: 'Previous stable release with subtitle and playback polish.',
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: {
+          'pt-BR': 'Qual é o código Downloader oficial do SmartTube para Fire Stick e TV Box?',
+          es: '¿Cuál es el código Downloader oficial de SmartTube?',
+          en: 'What is the official SmartTube Downloader code for Fire Stick and TV Box?',
+        },
+        answer: {
+          'pt-BR':
+            'O código curto mais utilizado para a versão estável do SmartTube no app Downloader by AFTVnews é 28544. Basta digitá-lo no campo URL e pressionar "Go".',
+          es: 'El código corto habitual para la versión estable de SmartTube en Downloader es 28544.',
+          en: 'The standard short code for SmartTube Stable in Downloader by AFTVnews is 28544.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'Posso instalar o SmartTube em um celular Android?',
+          es: '¿Se puede instalar SmartTube en un teléfono Android?',
+          en: 'Can I install SmartTube on an Android smartphone?',
+        },
+        answer: {
+          'pt-BR':
+            'O SmartTube foi desenvolvido especificamente para telas horizontais de televisão e controle remoto (D-pad). Para smartphones e tablets com tela sensível ao toque, recomendamos o NewPipe.',
+          es: 'SmartTube está hecho para televisores y control remoto; para teléfonos táctiles es mejor usar NewPipe.',
+          en: 'SmartTube is built specifically for TV screens and D-pad remotes. For touch-screen phones and tablets, use NewPipe instead.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'O SmartTube funciona em TV Boxes antigas com Android 5 ou 6?',
+          es: '¿SmartTube funciona en TV Box con Android 5 o 6?',
+          en: 'Does SmartTube run on older Android 5 or 6 TV Boxes?',
+        },
+        answer: {
+          'pt-BR':
+            'Sim. O pacote oferece suporte retroativo a partir do Android 4.3, permitindo selecionar manualmente o codec H.264/AVC em 720p ou 1080p para manter boa fluidez em processadores mais antigos.',
+          es: 'Sí, soporta desde Android 4.3 y permite elegir H.264 para mayor fluidez en procesadores antiguos.',
+          en: 'Yes. It supports Android 4.3+ and lets you manually choose H.264/AVC at 720p or 1080p for smooth performance on older chipsets.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'Como atualizar o SmartTube na TV sem precisar digitar o código novamente?',
+          es: '¿Cómo actualizar SmartTube sin volver a escribir el código?',
+          en: 'How do I update SmartTube without entering the code again?',
+        },
+        answer: {
+          'pt-BR':
+            'O SmartTube possui verificador integrado de atualizações oficiais. Quando uma nova versão estável é liberada, basta confirmar a atualização diretamente na tela da TV (com a permissão de instalar apps desconhecidos ativada para o SmartTube).',
+          es: 'SmartTube cuenta con actualizador integrado directo en la TV.',
+          en: 'SmartTube includes a built-in updater that fetches new stable releases directly on your TV.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'É possível instalar o SmartTube via ADB a partir de um notebook?',
+          es: '¿Se puede instalar SmartTube por ADB desde una computadora?',
+          en: 'Can I install SmartTube over ADB from a laptop?',
+        },
+        answer: {
+          'pt-BR':
+            'Sim. Ative a Depuração ADB na sua TV Box ou Fire TV Stick, conecte-se pelo IP local (`adb connect IP:5555`) e execute `adb install smarttube-apk-v24.16.apk`.',
+          es: 'Sí, activa la depuración ADB y ejecuta `adb install smarttube-apk-v24.16.apk`.',
+          en: 'Yes. Enable ADB Debugging on your TV device, connect via `adb connect IP:5555`, and run `adb install smarttube-apk-v24.16.apk`.',
+        },
+      },
+    ],
+    mirrors: DEFAULT_MIRRORS,
+  },
+  {
+    slug: 'pluto-tv-apk',
+    name: 'Pluto TV',
+    shortName: 'Pluto TV',
+    language: 'pt-BR',
+    primaryLanguage: 'pt-BR',
+    version: '5.42.1',
+    size: '44.5 MB',
+    sizeBytes: 46661632,
+    category: 'streaming-oficial',
+    developer: 'Pluto Inc. (Paramount Global)',
+    packageName: 'tv.pluto.android',
+    minAndroid: 'Android 7.0+',
+    architecture: 'arm64-v8a / armeabi-v7a',
+    lastUpdated: '2026-11-25',
+    dateModified: '2026-11-25',
+    license: {
+      'pt-BR': 'Freeware Oficial',
+      es: 'Freeware Oficial',
+      en: 'Official Freeware',
+    },
+    devices: ['Android', 'TV Box', 'Android TV', 'Fire Stick'],
+    testedDevices: [
+      'Samsung Galaxy A54 (Android 14)',
+      'Xiaomi Mi Box S (2ª Ger.)',
+      'Amazon Fire TV Stick 4K',
+      'Chromecast com Google TV 4K',
+    ],
+    downloaderCode: '492815',
+    shortUrl: 'myapk4u.com/dl/plutotv',
+    sha256: '2c8f4a19e6b3d057a1c8f4e29b6d3057c8a1f4e29b6d3057e4a8c1f29b6d0375',
+    iconStyle: {
+      bgFrom: '#111827',
+      bgTo: '#0F172A',
+      accent: '#FACC15',
+      glyph: 'plutotv',
+    },
+    seoTitle: {
+      'pt-BR': 'Pluto TV APK v5.42.1 Oficial — TV Gratuita Licenciada | MyAPK4U',
+      es: 'Descargar Pluto TV APK v5.42.1 Oficial Gratis | MyAPK4U',
+      en: 'Pluto TV APK v5.42.1 Official — Free Ad-Supported TV Guide | MyAPK4U',
+    },
+    metaDescription: {
+      'pt-BR':
+        'Guia técnico do Pluto TV v5.42.1 (tv.pluto.android), plataforma oficial gratuita (FAST) da Paramount Global com canais temáticos ao vivo e filmes sob demanda para Android e TV Box.',
+      es: 'Guía técnica de Pluto TV v5.42.1 (tv.pluto.android), plataforma oficial gratuita con canales en vivo y películas bajo demanda para Android y TV Box.',
+      en: 'Official specs and setup guide for Pluto TV v5.42.1 (tv.pluto.android), Paramount Global’s free ad-supported streaming TV service for Android and TV Box.',
+    },
+    relatedSlugs: ['downloader-apk', 'kodi-apk', 'vlc-for-android-apk', 'send-files-to-tv-apk'],
+    summary: {
+      'pt-BR':
+        'Serviço oficial e gratuito da Paramount Global (modelo FAST) com mais de 150 canais lineares licenciados no Brasil e catálogo sob demanda de filmes, séries, notícias e animes.',
+      es: 'Servicio oficial gratuito de Paramount Global (FAST) con más de 150 canales temáticos licenciados y catálogo bajo demanda sin suscripción.',
+      en: 'Official free ad-supported streaming TV (FAST) service from Paramount Global offering 150+ licensed live thematic channels and on-demand movies in Brazil.',
+    },
+    description: {
+      'pt-BR':
+        'A Pluto TV (pacote tv.pluto.android) é a plataforma oficial de televisão gratuita por streaming mantida pela Paramount Global, operando legalmente no Brasil sob o modelo FAST (Free Ad-Supported Streaming Television). Sem exigir cartão de crédito, assinatura mensal ou criação obrigatória de conta, o aplicativo reúne mais de 150 canais temáticos ao vivo — incluindo cinema, séries clássicas, jornalismo brasileiro, esportes, documentários, programação infantil e animes — além de um acervo sob demanda.\n\nCom guia eletrônico de programação (EPG) completo e interface adaptada tanto para smartphones Android quanto para Android TV, TV Box e Amazon Fire TV Stick, a Pluto TV também suporta transmissão via Chromecast, favoritos sincronizados opcionalmente e controles parentais.',
+      es: 'Pluto TV (tv.pluto.android) es la plataforma oficial gratuita de televisión con anuncios de Paramount Global, con más de 150 canales temáticos en vivo y películas bajo demanda sin registro obligatorio.',
+      en: 'Pluto TV (tv.pluto.android) is Paramount Global’s official free ad-supported streaming TV platform featuring 150+ live thematic channels, an integrated EPG guide, and on-demand movies with no subscription required.',
+    },
+    highlights: {
+      'pt-BR': [
+        '100% oficial, gratuito e licenciado no Brasil pela Paramount Global (sem mensalidade)',
+        'Mais de 150 canais lineares ao vivo com guia eletrônico de programação (EPG) em português',
+        'Catálogo sob demanda (On Demand) com filmes, séries, novelas, documentários e desenhos',
+        'Não exige cadastro obrigatório para começar a assistir no celular, TV Box ou Fire Stick',
+        'Compatível com Google Cast / Chromecast e navegação completa por controle remoto na TV',
+      ],
+      es: [
+        '100% oficial y gratuito de Paramount Global sin cuota mensual',
+        'Más de 150 canales lineales en vivo con guía electrónica (EPG)',
+        'Catálogo On Demand con cine, series, noticias y contenido infantil',
+        'Sin registro obligatorio y compatible con Chromecast y Android TV',
+      ],
+      en: [
+        '100% official, licensed, and free from Paramount Global with no subscription',
+        '150+ live linear channels with a full electronic program guide (EPG)',
+        'On-demand library covering movies, classic series, news, and kids programming',
+        'No account required to start watching on Android phones, TV Box, or Fire Stick',
+      ],
+    },
+    changelog: {
+      'pt-BR': [
+        'Carregamento mais rápido da grade de canais ao vivo (EPG) em TV Boxes com 2 GB de RAM.',
+        'Aprimoramento na qualidade adaptativa HLS para conexões Wi-Fi e 4G/5G.',
+        'Correções de foco do controle remoto na seção Sob Demanda (On Demand).',
+      ],
+      es: [
+        'Carga más rápida de la guía de canales en vivo (EPG) en TV Box.',
+        'Mejor calidad adaptativa HLS en Wi-Fi y datos móviles.',
+        'Correcciones de navegación con control remoto en la sección On Demand.',
+      ],
+      en: [
+        'Faster live EPG channel grid loading on 2 GB RAM TV Boxes.',
+        'Improved adaptive HLS bitrate switching over Wi-Fi and mobile networks.',
+        'D-pad focus fixes in the On Demand catalog.',
+      ],
+    },
+    previousVersions: [
+      {
+        version: '5.38.0',
+        date: '2025-09-28',
+        size: '43.8 MB',
+        architecture: 'arm64-v8a / armeabi-v7a',
+        notes: {
+          'pt-BR': 'Melhorias no suporte a legendas fechadas (CC) e estabilidade no Android TV.',
+          es: 'Mejoras en subtítulos cerrados (CC) y estabilidad en Android TV.',
+          en: 'Closed-caption improvements and Android TV stability fixes.',
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: {
+          'pt-BR': 'A Pluto TV é realmente gratuita e legal no Brasil?',
+          es: '¿Pluto TV es realmente gratuita y legal?',
+          en: 'Is Pluto TV genuinely free and licensed in Brazil?',
+        },
+        answer: {
+          'pt-BR':
+            'Sim. A Pluto TV pertence à Paramount Global e tem operação oficial no Brasil. O serviço é financiado por breves intervalos comerciais, exatamente como na TV aberta, sem cobrar assinatura do usuário.',
+          es: 'Sí, pertenece a Paramount Global y se financia mediante anuncios comerciales sin cobrar suscripción.',
+          en: 'Yes. Pluto TV is owned by Paramount Global and is fully ad-supported, requiring no subscription or payment card.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'Preciso criar uma conta para assistir aos canais da Pluto TV?',
+          es: '¿Debo crear una cuenta para ver Pluto TV?',
+          en: 'Do I need to create an account to watch Pluto TV?',
+        },
+        answer: {
+          'pt-BR':
+            'Não é obrigatório. Você pode abrir o aplicativo e assistir imediatamente. Criar uma conta gratuita é opcional e serve apenas para sincronizar canais favoritos e lista de filmes entre dispositivos.',
+          es: 'No es obligatorio; crear una cuenta es opcional para sincronizar favoritos.',
+          en: 'No account is required to watch. Signing up is optional and only syncs favorites and watchlists across devices.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'A Pluto TV funciona no Amazon Fire TV Stick e na Xiaomi Mi Box S?',
+          es: '¿Funciona Pluto TV en Amazon Fire TV Stick y Mi Box S?',
+          en: 'Does Pluto TV work on Amazon Fire TV Stick and Xiaomi Mi Box S?',
+        },
+        answer: {
+          'pt-BR':
+            'Sim. O app oficial está disponível na Google Play Store (Android TV) e na Amazon Appstore, além de poder ser instalado via APK oficial em aparelhos compatíveis com Android 7.0 ou superior.',
+          es: 'Sí, funciona oficialmente en Fire TV Stick, Mi Box S y cualquier equipo con Android 7.0+.',
+          en: 'Yes. It works seamlessly on Fire TV Stick, Mi Box S, and any Android 7.0+ phone or TV device.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'Qual velocidade de internet é recomendada para assistir em HD na Pluto TV?',
+          es: '¿Qué velocidad de internet se recomienda para Pluto TV?',
+          en: 'What internet speed is recommended for HD playback on Pluto TV?',
+        },
+        answer: {
+          'pt-BR':
+            'Conexões a partir de 10 Mbps garantem reprodução estável em HD sem interrupções, pois o player ajusta a taxa de bits automaticamente conforme a estabilidade da rede.',
+          es: 'Con 10 Mbps o más disfrutarás de reproducción estable en HD gracias al bitrate adaptativo.',
+          en: '10 Mbps or higher provides smooth HD playback with automatic adaptive bitrate streaming.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'Posso espelhar a Pluto TV do celular para a TV usando Chromecast?',
+          es: '¿Puedo enviar Pluto TV del móvil al televisor con Chromecast?',
+          en: 'Can I cast Pluto TV from my phone to a TV via Chromecast?',
+        },
+        answer: {
+          'pt-BR':
+            'Sim. O aplicativo para smartphones Android conta com o botão nativo do Google Cast para enviar canais ao vivo e filmes sob demanda diretamente para o Chromecast ou Android TV na mesma rede Wi-Fi.',
+          es: 'Sí, incluye soporte nativo para Google Cast / Chromecast.',
+          en: 'Yes. The Android phone app includes native Google Cast support for Chromecast and Android TV devices.',
+        },
+      },
+    ],
+    mirrors: DEFAULT_MIRRORS,
+  },
+  {
+    slug: 'send-files-to-tv-apk',
+    name: 'Send Files to TV',
+    shortName: 'Send Files to TV',
+    language: 'pt-BR',
+    primaryLanguage: 'pt-BR',
+    version: '1.3.4',
+    size: '8.6 MB',
+    sizeBytes: 9017753,
+    category: 'tv-box-fire-stick',
+    developer: 'Yablio',
+    packageName: 'com.yablio.sendfilestotv',
+    minAndroid: 'Android 5.0+',
+    architecture: 'Universal (arm64-v8a / armeabi-v7a)',
+    lastUpdated: '2026-11-25',
+    dateModified: '2026-11-25',
+    license: {
+      'pt-BR': 'Freeware Oficial',
+      es: 'Freeware Oficial',
+      en: 'Official Freeware',
+    },
+    devices: ['Android', 'TV Box', 'Android TV', 'Fire Stick'],
+    testedDevices: [
+      'Samsung Galaxy A54 (Android 14)',
+      'Xiaomi Mi Box S (2ª Ger.)',
+      'Amazon Fire TV Stick 4K',
+      'Motorola Moto G84 (Android 14)',
+    ],
+    downloaderCode: '718394',
+    shortUrl: 'myapk4u.com/dl/sfttv',
+    sha256: '9a3e7c15b4d8206f1e9a3c75b4d8206f7c1e9a35b4d8206f3c7e9a15b4d86204',
+    iconStyle: {
+      bgFrom: '#047857',
+      bgTo: '#0D9488',
+      accent: '#CCFBF1',
+      glyph: 'sendfiles',
+    },
+    seoTitle: {
+      'pt-BR': 'Send Files to TV APK v1.3.4 — Transferir Arquivos por Wi-Fi | MyAPK4U',
+      es: 'Descargar Send Files to TV APK v1.3.4 — Transferencia Wi-Fi Local | MyAPK4U',
+      en: 'Send Files to TV APK v1.3.4 — Local Wi-Fi File Transfer Utility | MyAPK4U',
+    },
+    metaDescription: {
+      'pt-BR':
+        'Guia técnico do Send Files to TV v1.3.4 (com.yablio.sendfilestotv): envie vídeos, fotos, legendas e pacotes APK do celular ou PC para Android TV, TV Box e Fire TV Stick pela rede Wi-Fi local.',
+      es: 'Guía técnica de Send Files to TV v1.3.4 (com.yablio.sendfilestotv): transfiere videos, fotos y archivos APK por Wi-Fi local a tu Android TV o Fire Stick.',
+      en: 'Specs and guide for Send Files to TV v1.3.4 (com.yablio.sendfilestotv) for fast local Wi-Fi file transfers to Android TV, TV Box, and Fire TV Stick.',
+    },
+    relatedSlugs: ['downloader-apk', 'vlc-for-android-apk', 'kodi-apk', 'smarttube-apk'],
+    summary: {
+      'pt-BR':
+        'Utilitário oficial para transferir filmes, fotos, músicas, legendas e instaladores .apk do celular ou PC direto para a TV Box, Android TV ou Fire Stick via Wi-Fi local sem usar nuvem.',
+      es: 'Utilidad oficial para transferir videos, fotos, subtítulos y archivos .apk desde el móvil o PC hacia tu TV Box o Fire Stick mediante Wi-Fi local.',
+      en: 'Official local Wi-Fi transfer utility for sending videos, photos, subtitles, and .apk files from your phone or PC straight to Android TV, TV Box, or Fire TV Stick.',
+    },
+    description: {
+      'pt-BR':
+        'O Send Files to TV (pacote com.yablio.sendfilestotv), desenvolvido pela Yablio, é uma das ferramentas mais práticas para transferir arquivos entre smartphones Android, computadores e dispositivos de televisão (Android TV, Google TV, TV Box e Fire TV Stick) usando apenas a rede Wi-Fi doméstica. Como a transferência ocorre diretamente na rede local (LAN), não consome franquia de internet nem envia seus arquivos para servidores na nuvem.\n\nO aplicativo precisa estar instalado nos dois aparelhos — no celular (modo "Send") e na TV (modo "Receive"). Em poucos segundos, você envia vídeos gravados em família para assistir no VLC ou Kodi, fotos em alta resolução, arquivos de legenda SRT ou pacotes APK legítimos sem precisar desconectar cabos ou procurar um pen drive USB.',
+      es: 'Send Files to TV (com.yablio.sendfilestotv) permite enviar archivos directamente por Wi-Fi local entre tu celular y Android TV, TV Box o Fire TV Stick sin usar la nube ni cables USB.',
+      en: 'Send Files to TV (com.yablio.sendfilestotv) transfers movies, photos, subtitles, and APK files directly over your local Wi-Fi network between your phone and Android TV, TV Box, or Fire TV Stick with zero cloud uploads.',
+    },
+    highlights: {
+      'pt-BR': [
+        'Transferência direta via Wi-Fi local (LAN) muito mais rápida que Bluetooth e sem upload na nuvem',
+        'Interface minimalista com apenas dois botões principais: Enviar ("Send") e Receber ("Receive")',
+        'Compatível com Android TV, Google TV, TV Box, Fire TV Stick, smartphones Android, Windows, macOS e Linux',
+        'Ideal para enviar filmes locais, legendas SRT e instaladores .apk sem usar pen drive USB',
+        'Descoberta automática de dispositivos conectados ao mesmo roteador Wi-Fi',
+      ],
+      es: [
+        'Transferencia directa por Wi-Fi local sin depender de servidores en la nube',
+        'Interfaz simple de dos botones: Enviar (Send) y Recibir (Receive)',
+        'Compatible con Android TV, TV Box, Fire Stick, Windows, macOS y Linux',
+        'Detección automática de dispositivos en la misma red doméstica',
+      ],
+      en: [
+        'Direct local Wi-Fi (LAN) transfer faster than Bluetooth with zero cloud uploads',
+        'Clean two-button workflow: Send on your phone, Receive on your TV',
+        'Works across Android phones, Android TV, TV Box, Fire Stick, Windows, macOS, and Linux',
+        'Automatic local device discovery on the same home Wi-Fi router',
+      ],
+    },
+    changelog: {
+      'pt-BR': [
+        'Compatibilidade atualizada com permissões de armazenamento do Android 13 e Android 14.',
+        'Descoberta de dispositivos na rede local mais rápida em roteadores Wi-Fi dual-band (2.4/5 GHz).',
+        'Correção de estabilidade ao transferir arquivos de vídeo maiores que 2 GB.',
+      ],
+      es: [
+        'Compatibilidad actualizada con permisos de almacenamiento de Android 13 y 14.',
+        'Detección más rápida en routers Wi-Fi dual-band.',
+        'Mayor estabilidad en archivos de video superiores a 2 GB.',
+      ],
+      en: [
+        'Updated scoped storage compatibility for Android 13 and Android 14.',
+        'Faster device discovery on dual-band (2.4/5 GHz) Wi-Fi routers.',
+        'Improved reliability when transferring large video files over 2 GB.',
+      ],
+    },
+    previousVersions: [
+      {
+        version: '1.3.2',
+        date: '2025-07-15',
+        size: '8.3 MB',
+        architecture: 'Universal',
+        notes: {
+          'pt-BR': 'Ajuste de seleção de pasta de destino em Android TV 11/12.',
+          es: 'Mejoras al elegir carpeta de destino en Android TV 11/12.',
+          en: 'Refined destination folder selection on Android TV 11/12.',
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: {
+          'pt-BR': 'Preciso instalar o Send Files to TV tanto no celular quanto na TV Box?',
+          es: '¿Debo instalar Send Files to TV en el teléfono y también en la TV?',
+          en: 'Do I need Send Files to TV installed on both my phone and TV?',
+        },
+        answer: {
+          'pt-BR':
+            'Sim. Para que os aparelhos se encontrem na rede Wi-Fi doméstica, o Send Files to TV precisa estar aberto em modo "Receive" na TV Box ou Fire Stick enquanto você seleciona o arquivo em modo "Send" no smartphone.',
+          es: 'Sí, ábrelo en modo "Receive" en la TV y en modo "Send" en el teléfono conectados al mismo Wi-Fi.',
+          en: 'Yes. Open Receive on the TV Box or Fire Stick while selecting the file under Send on your phone on the same Wi-Fi network.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'Os meus arquivos passam por algum servidor externo na internet?',
+          es: '¿Mis archivos pasan por servidores externos?',
+          en: 'Are my files uploaded to any external cloud server?',
+        },
+        answer: {
+          'pt-BR':
+            'Não. Toda a transferência acontece exclusivamente dentro da sua rede Wi-Fi local (ponto a ponto entre o celular e a TV), preservando privacidade e atingindo alta velocidade.',
+          es: 'No, la transferencia ocurre directamente dentro de tu red Wi-Fi local.',
+          en: 'No. Transfers occur strictly point-to-point inside your local Wi-Fi network.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'Onde ficam salvos os arquivos recebidos na Android TV ou Fire TV Stick?',
+          es: '¿Dónde se guardan los archivos recibidos en la TV?',
+          en: 'Where are received files saved on Android TV or Fire Stick?',
+        },
+        answer: {
+          'pt-BR':
+            'Por padrão, os arquivos são gravados na pasta interna `Download` do aparelho. Você pode acessá-los diretamente pelo VLC, Kodi ou qualquer gerenciador de arquivos instalado na TV.',
+          es: 'Por defecto se guardan en la carpeta interna `Download` del dispositivo.',
+          en: 'By default, incoming files are stored in the device’s internal `Download` folder, accessible from VLC, Kodi, or any file manager.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'Por que minha TV não aparece na lista do celular?',
+          es: '¿Por qué mi televisor no aparece en la lista del celular?',
+          en: 'Why is my TV not showing up on my phone?',
+        },
+        answer: {
+          'pt-BR':
+            'Confirme se ambos os aparelhos estão na mesma rede Wi-Fi (evite redes de visitantes com isolamento de clientes AP Isolation) e se o botão "Receive" já foi acionado na TV.',
+          es: 'Verifica que ambos estén en la misma red Wi-Fi (sin red de invitados) y con el modo "Receive" activo en la TV.',
+          en: 'Ensure both devices share the same Wi-Fi subnet (not a guest network with client isolation) and that Receive mode is active on the TV.',
+        },
+      },
+      {
+        question: {
+          'pt-BR': 'Posso usar o Send Files to TV junto com o computador Windows ou Linux?',
+          es: '¿Puedo usar Send Files to TV desde una PC con Windows o Linux?',
+          en: 'Can I send files from a Windows or Linux PC to my TV?',
+        },
+        answer: {
+          'pt-BR':
+            'Sim. O desenvolvedor disponibiliza clientes desktop gratuitos para Windows, macOS e Linux, permitindo enviar filmes pesados ou arquivos APK diretamente do PC para a TV Box.',
+          es: 'Sí, existen clientes gratuitos para Windows, macOS y Linux.',
+          en: 'Yes. Free desktop clients are available for Windows, macOS, and Linux for direct PC-to-TV transfers.',
         },
       },
     ],

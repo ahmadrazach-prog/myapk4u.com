@@ -18,14 +18,13 @@ import { SearchBar } from '../components/SearchBar.tsx';
 import { DownloaderCodesTable } from '../components/DownloaderCodesTable.tsx';
 
 const TRENDING_TAGS = [
-  { label: 'Spotify Premium APK', type: 'app' as const, target: '/app/spotify-premium-apk' },
-  { label: 'UniTV 2026', type: 'app' as const, target: '/app/unitv-apk' },
-  { label: 'Magis TV APK', type: 'app' as const, target: '/app/magis-tv-apk' },
-  { label: 'Xuper TV APK', type: 'app' as const, target: '/app/xuper-tv-apk' },
+  { label: 'Downloader APK', type: 'app' as const, target: '/app/downloader-apk' },
+  { label: 'VLC for Android', type: 'app' as const, target: '/app/vlc-for-android-apk' },
+  { label: 'Kodi 21.1', type: 'app' as const, target: '/app/kodi-apk' },
+  { label: 'SmartTube TV', type: 'app' as const, target: '/app/smarttube-apk' },
+  { label: 'F-Droid', type: 'app' as const, target: '/app/f-droid-apk' },
   { label: 'Código Downloader', type: 'anchor' as const, target: 'codigos-downloader' },
 ];
-
-type LangFilter = 'all' | 'pt-BR' | 'es';
 
 const DEVICE_FILTERS: Array<{ id: 'all' | DeviceType; label: string }> = [
   { id: 'all', label: '' }, // Filled via translation
@@ -39,16 +38,12 @@ export function HomePage() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const urlCat = searchParams.get('categoria') as CategoryId | null;
-  const urlLangFilter = searchParams.get('idioma') as LangFilter | null;
   const urlQuery = searchParams.get('q') || '';
   const [searchQuery, setSearchQuery] = useState(urlQuery);
   const [selectedCategory, setSelectedCategory] = useState<'all' | CategoryId>(
     urlCat && CATEGORIES.some((c) => c.id === urlCat) ? urlCat : 'all'
   );
   const [selectedDevice, setSelectedDevice] = useState<'all' | DeviceType>('all');
-  const [selectedLangFilter, setSelectedLangFilter] = useState<LangFilter>(
-    urlLangFilter === 'es' || urlLangFilter === 'pt-BR' ? urlLangFilter : 'all'
-  );
 
   useEffect(() => {
     setSearchQuery(urlQuery);
@@ -61,14 +56,6 @@ export function HomePage() {
       setSelectedCategory('all');
     }
   }, [urlCat]);
-
-  useEffect(() => {
-    if (urlLangFilter === 'es' || urlLangFilter === 'pt-BR') {
-      setSelectedLangFilter(urlLangFilter);
-    } else if (!urlLangFilter) {
-      setSelectedLangFilter('all');
-    }
-  }, [urlLangFilter]);
 
   const seoJsonLd = useMemo(
     () => [buildOrganizationSchema(SITE_URL), buildWebsiteSchema(SITE_URL, t.hero.subtitle)],
@@ -94,17 +81,6 @@ export function HomePage() {
     setSearchParams(nextParams, { replace: true });
   };
 
-  const handleLangFilterChange = (nextLangFilter: LangFilter) => {
-    setSelectedLangFilter(nextLangFilter);
-    const nextParams = new URLSearchParams(searchParams);
-    if (nextLangFilter === 'all') {
-      nextParams.delete('idioma');
-    } else {
-      nextParams.set('idioma', nextLangFilter);
-    }
-    setSearchParams(nextParams, { replace: true });
-  };
-
   const handleSearchChange = (nextQuery: string) => {
     setSearchQuery(nextQuery);
     const nextParams = new URLSearchParams(searchParams);
@@ -119,12 +95,10 @@ export function HomePage() {
   const handleResetFilters = () => {
     setSearchQuery('');
     setSelectedCategory('all');
-    setSelectedLangFilter('all');
     setSelectedDevice('all');
     const nextParams = new URLSearchParams(searchParams);
     nextParams.delete('q');
     nextParams.delete('categoria');
-    nextParams.delete('idioma');
     setSearchParams(nextParams, { replace: true });
   };
 
@@ -136,12 +110,10 @@ export function HomePage() {
     return APPS.filter((app) => {
       const catMatch = selectedCategory === 'all' || app.category === selectedCategory;
       const devMatch = selectedDevice === 'all' || app.devices.includes(selectedDevice);
-      const appLang = app.language || app.primaryLanguage || 'pt-BR';
-      const langMatch = selectedLangFilter === 'all' || appLang === selectedLangFilter;
       const queryMatch = matchesAppQuery(app, searchQuery, lang);
-      return catMatch && devMatch && langMatch && queryMatch;
+      return catMatch && devMatch && queryMatch;
     });
-  }, [selectedCategory, selectedDevice, selectedLangFilter, searchQuery, lang]);
+  }, [selectedCategory, selectedDevice, searchQuery, lang]);
 
   return (
     <main>
@@ -218,40 +190,8 @@ export function HomePage() {
               </p>
             </div>
 
-            {/* Language & Device Filter Controls */}
+            {/* Device Filter Segmented Bar */}
             <div className="flex flex-wrap items-center gap-2.5">
-              {/* Language Filter Tab (Todos | Português BR | Español ES) */}
-              <div
-                role="tablist"
-                aria-label="Filter apps by language"
-                className="inline-flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-x-auto max-w-full"
-              >
-                {[
-                  { id: 'all' as const, label: t.catalog.allLanguages },
-                  { id: 'pt-BR' as const, label: t.catalog.langPortuguese },
-                  { id: 'es' as const, label: t.catalog.langSpanish },
-                ].map((opt) => {
-                  const active = selectedLangFilter === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => handleLangFilterChange(opt.id)}
-                      className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                        active
-                          ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-slate-950 shadow-xs'
-                          : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Device Filter Segmented Bar */}
               <div className="inline-flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-x-auto max-w-full">
                 {DEVICE_FILTERS.map((dev) => {
                   const active = selectedDevice === dev.id;
@@ -326,14 +266,13 @@ export function HomePage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {filteredApps.map((app) => {
                 const cat = getCategoryById(app.category);
-                const cardLang = app.primaryLanguage === 'es' && selectedLangFilter === 'es' ? 'es' : lang;
+                const cardLang = lang;
                 const matchedFeature = searchQuery.trim()
                   ? findMatchedFeature(app, searchQuery, lang)
                   : null;
                 return (
                   <article
                     key={app.slug}
-                    lang={app.primaryLanguage === 'es' ? 'es' : undefined}
                     className="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between transition-transform duration-150 hover:-translate-y-0.5 hover:border-emerald-500/60 dark:hover:border-emerald-500/50"
                   >
                     <div>

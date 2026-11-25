@@ -106,6 +106,11 @@ function main() {
     { url: '/404', outFile: path.join(DIST_DIR, '404.html') },
   ];
 
+  // Clean stale route directories so zero legacy app or category HTML files remain
+  for (const dirName of ['app', 'categoria', 'download']) {
+    fs.rmSync(path.join(DIST_DIR, dirName), { recursive: true, force: true });
+  }
+
   for (const route of routesToPrerender) {
     const { appHtml, headMarkup } = renderRoute(route.url, origin);
     const finalHtml = injectPrerenderedHtml(template, headMarkup, appHtml);
