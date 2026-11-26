@@ -16,6 +16,7 @@ import { getAppBySlug, getCategoryById } from '../data/apps.ts';
 import { useAppContext } from '../context/AppContext.tsx';
 import type { Language } from '../types/app.ts';
 import { buildBreadcrumbSchema, SITE_URL, useSEO } from '../utils/seo.ts';
+import { trackApkDownload } from '../utils/analytics.ts';
 import { AppIcon } from '../components/AppIcon.tsx';
 import { NotFoundPage } from './NotFoundPage.tsx';
 
@@ -98,6 +99,21 @@ export function DownloadPage() {
 
   const handleStartDownload = async () => {
     setDownloadTriggered(true);
+
+    const cleanPageLocation =
+      typeof window !== 'undefined'
+        ? `${window.location.origin}${window.location.pathname}`
+        : `${SITE_URL}/download/${app.slug}`;
+
+    const emitApkDownloadEvent = () => {
+      trackApkDownload({
+        apk_name: app.name,
+        apk_category: category ? category.slug : app.category,
+        file_type: 'apk',
+        page_location: cleanPageLocation,
+      });
+    };
+
     const apiUrl = `/api/download/${encodeURIComponent(app.slug)}?mirror=${selectedMirror}&v=${encodeURIComponent(resolvedRelease.version)}`;
 
     try {
@@ -109,6 +125,7 @@ export function DownloadPage() {
         anchor.href = url;
         anchor.download = filename;
         document.body.appendChild(anchor);
+        emitApkDownloadEvent();
         anchor.click();
         document.body.removeChild(anchor);
         URL.revokeObjectURL(url);
@@ -134,6 +151,7 @@ export function DownloadPage() {
     anchor.href = url;
     anchor.download = filename;
     document.body.appendChild(anchor);
+    emitApkDownloadEvent();
     anchor.click();
     document.body.removeChild(anchor);
     URL.revokeObjectURL(url);

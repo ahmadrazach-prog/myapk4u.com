@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AppProvider } from './context/AppContext.tsx';
 import { Header } from './components/Header.tsx';
 import { Footer } from './components/Footer.tsx';
+import { AnalyticsTracker } from './components/AnalyticsTracker.tsx';
 import { HomePage } from './pages/HomePage.tsx';
 import { CategoryPage } from './pages/CategoryPage.tsx';
 import { AppDetailPage } from './pages/AppDetailPage.tsx';
@@ -19,6 +20,7 @@ import type { Language } from './types/app.ts';
 export function AppShell({ initialLang = 'pt-BR' }: { initialLang?: Language }) {
   return (
     <AppProvider initialLang={initialLang}>
+      <AnalyticsTracker />
       <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
         <Header />
         <div className="flex-1">

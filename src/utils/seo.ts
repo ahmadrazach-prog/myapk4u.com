@@ -497,12 +497,19 @@ export function buildHeadMarkupForRoute(
   const canonicalUrl = `${cleanOrigin}${canonicalPath}`;
   const ogImageUrl = `${cleanOrigin}/images/og-banner.jpg`;
   const robotsValue = noIndex ? 'noindex, follow' : 'index, follow';
+  const gscVerificationToken =
+    typeof process !== 'undefined' && process.env?.GOOGLE_SITE_VERIFICATION
+      ? process.env.GOOGLE_SITE_VERIFICATION.trim()
+      : '';
 
   const lines: string[] = [
     `<title>${escapeHtmlAttr(title)}</title>`,
     `<meta name="description" content="${escapeHtmlAttr(description)}" />`,
     `<meta name="robots" content="${robotsValue}" />`,
     `<meta http-equiv="content-language" content="pt-BR" />`,
+    ...(gscVerificationToken
+      ? [`<meta name="google-site-verification" content="${escapeHtmlAttr(gscVerificationToken)}" />`]
+      : []),
     `<link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}" />`,
     ...(pathNoTrailing === '/'
       ? [
