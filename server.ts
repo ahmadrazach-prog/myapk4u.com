@@ -77,15 +77,15 @@ async function createServer() {
   const app = express();
   const isProd = process.env.NODE_ENV === 'production';
 
-  // Automatic /robots.txt (Allow: / and block /download/ countdown pages)
+  // Automatic /robots.txt (Allow: / so Googlebot can discover noindex on /download/* pages)
   app.get('/robots.txt', (_req, res) => {
     const baseUrl = getBaseUrl();
     const content = [
       'User-agent: *',
       'Allow: /',
-      'Disallow: /download/',
       '',
       `Sitemap: ${baseUrl}/sitemap.xml`,
+      '',
     ].join('\n');
 
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
@@ -174,7 +174,14 @@ async function createServer() {
     res.setHeader('Content-Type', 'application/vnd.android.package-archive');
     res.setHeader('Content-Disposition', `attachment; filename="${safeFilename}"`);
     res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
     res.send(payload);
+  });
+
+  // Reinforce noindex, follow via HTTP header on all /download/* countdown pages
+  app.use('/download', (_req, res, next) => {
+    res.setHeader('X-Robots-Tag', 'noindex, follow');
+    next();
   });
 
   // Redirect legacy /categoria/<slug> without trailing slash -> /categoria/<slug>/
@@ -235,7 +242,7 @@ async function createServer() {
     });
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir, { index: false }));
+    app.use(express.static(distDir, { index: false, redirect: false }));
 
     // Serve pre-rendered static HTML files for every route directly; serve 404.html on unknown paths
     app.get('*', (req, res) => {

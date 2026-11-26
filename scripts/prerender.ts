@@ -73,7 +73,6 @@ function buildRobotsTxt(origin: string): string {
   return [
     'User-agent: *',
     'Allow: /',
-    'Disallow: /download/',
     '',
     `Sitemap: ${origin}/sitemap.xml`,
     '',

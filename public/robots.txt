@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /download/
 
 Sitemap: https://myapk4u.com/sitemap.xml
