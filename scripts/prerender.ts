@@ -55,6 +55,7 @@ function buildSitemapXml(origin: string): string {
     ...GUIDES.map((guide) =>
       buildEntry(`${origin}/guias/${encodeURIComponent(guide.slug)}`, 'monthly', '0.85')
     ),
+    buildEntry(`${origin}/baixar-app`, 'monthly', '0.8'),
     ...TRUST_PAGE_LIST.map((page) =>
       buildEntry(`${origin}${page.path}`, 'monthly', '0.5')
     ),
@@ -121,6 +122,10 @@ function buildLlmsTxt(origin: string): string {
     `- [Central de Guias Técnicos](${origin}/guias/) — Todos os tutoriais de instalação APK, verificação SHA-256, comparação de players e correção de erros no Android, TV Box e Fire TV Stick.`,
     ...guideLines,
     '',
+    '## Aplicativo Móvel Oficial (Android e iOS)',
+    '',
+    `- [Baixar App MyAPK4U (Android APK e iPhone/iOS)](${origin}/baixar-app) — Aplicativo oficial MyAPK4U v1.0.0 para Android (APK direto com SHA-256) e instalação guiada via Safari no iPhone/iPad com guias offline.`,
+    '',
     '## Transparência Editorial e Páginas Legais',
     '',
     ...trustLines,
@@ -136,7 +141,29 @@ function main() {
   }
 
   const origin = resolveSiteOrigin();
-  const template = fs.readFileSync(templatePath, 'utf-8');
+  let template = fs.readFileSync(templatePath, 'utf-8');
+
+  // Ensure PWA manifest and Apple standalone Web App meta tags are always present in pre-rendered HTML
+  const requiredPwaHeadTags: Array<[RegExp, string]> = [
+    [/rel="manifest"/i, '<link rel="manifest" href="/manifest.webmanifest" />'],
+    [/name="mobile-web-app-capable"/i, '<meta name="mobile-web-app-capable" content="yes" />'],
+    [/name="apple-mobile-web-app-capable"/i, '<meta name="apple-mobile-web-app-capable" content="yes" />'],
+    [
+      /name="apple-mobile-web-app-status-bar-style"/i,
+      '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />',
+    ],
+    [/name="apple-mobile-web-app-title"/i, '<meta name="apple-mobile-web-app-title" content="MyAPK4U" />'],
+    [
+      /rel="apple-touch-icon"/i,
+      '<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />',
+    ],
+  ];
+  const missingPwaTags = requiredPwaHeadTags
+    .filter(([pattern]) => !pattern.test(template))
+    .map(([, tag]) => tag);
+  if (missingPwaTags.length > 0) {
+    template = template.replace('</head>', `    ${missingPwaTags.join('\n    ')}\n  </head>`);
+  }
 
   const routesToPrerender: Array<{ url: string; outFile: string }> = [
     { url: '/', outFile: path.join(DIST_DIR, 'index.html') },
@@ -157,6 +184,7 @@ function main() {
       url: `/guias/${guide.slug}`,
       outFile: path.join(DIST_DIR, 'guias', guide.slug, 'index.html'),
     })),
+    { url: '/baixar-app', outFile: path.join(DIST_DIR, 'baixar-app', 'index.html') },
     ...TRUST_PAGE_LIST.map((page) => ({
       url: page.path,
       outFile: path.join(DIST_DIR, page.slug, 'index.html'),
@@ -164,8 +192,8 @@ function main() {
     { url: '/404', outFile: path.join(DIST_DIR, '404.html') },
   ];
 
-  // Clean stale route directories so zero legacy app, category, or guide HTML files remain
-  for (const dirName of ['app', 'categoria', 'download', 'guias']) {
+  // Clean stale route directories without touching dist/downloads/
+  for (const dirName of ['app', 'categoria', 'download', 'guias', 'baixar-app']) {
     fs.rmSync(path.join(DIST_DIR, dirName), { recursive: true, force: true });
   }
 
@@ -174,6 +202,14 @@ function main() {
     const finalHtml = injectPrerenderedHtml(template, headMarkup, appHtml);
     fs.mkdirSync(path.dirname(route.outFile), { recursive: true });
     fs.writeFileSync(route.outFile, finalHtml, 'utf-8');
+  }
+
+  // Ensure dist/downloads/ directory exists for direct APK hosting under Caddy
+  fs.mkdirSync(path.join(DIST_DIR, 'downloads'), { recursive: true });
+  const publicGitkeep = path.join(PUBLIC_DIR, 'downloads', '.gitkeep');
+  const distGitkeep = path.join(DIST_DIR, 'downloads', '.gitkeep');
+  if (fs.existsSync(publicGitkeep) && !fs.existsSync(distGitkeep)) {
+    fs.copyFileSync(publicGitkeep, distGitkeep);
   }
 
   // Generate clean static /public/sitemap.xml, /public/robots.txt, /public/llms.txt and mirror into dist/
@@ -190,7 +226,7 @@ function main() {
   fs.writeFileSync(path.join(DIST_DIR, 'llms.txt'), llmsTxt, 'utf-8');
 
   console.log(
-    `[prerender] Pre-rendered ${routesToPrerender.length} static HTML routes (including /guias/ + ${GUIDES.length} guides, ${APPS.length} apps, ${CATEGORIES.length} categories, trust pages & /404.html) and generated sitemap.xml, robots.txt & llms.txt (lastmod=${SITE_LASTMOD}).`
+    `[prerender] Pre-rendered ${routesToPrerender.length} static HTML routes (including /baixar-app, /guias/ + ${GUIDES.length} guides, ${APPS.length} apps, ${CATEGORIES.length} categories, trust pages & /404.html) and generated sitemap.xml, robots.txt & llms.txt (lastmod=${SITE_LASTMOD}).`
   );
 }
 

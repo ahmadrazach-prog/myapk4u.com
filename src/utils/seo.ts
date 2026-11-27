@@ -14,6 +14,9 @@ export const HOME_SEO_TITLE = 'MyAPK4U — Apps Android, TV Box e Guias de Insta
 export const GUIDES_HUB_TITLE = 'Guias Técnicos de APK, TV Box e Fire TV Stick | MyAPK4U';
 export const GUIDES_HUB_DESCRIPTION =
   'Tutoriais práticos em português para instalar APKs no Fire TV Stick e TV Box sem Play Store, conferir hash SHA-256, resolver erro ao analisar pacote e atualizar apps open-source.';
+export const MOBILE_APP_PAGE_TITLE = 'Baixar App MyAPK4U (Android APK e iPhone/iOS) | MyAPK4U';
+export const MOBILE_APP_PAGE_DESCRIPTION =
+  'Baixe o aplicativo oficial MyAPK4U v1.0.0 para Android (APK direto com SHA-256) ou instale no iPhone e iPad via Safari para acessar códigos Downloader e guias offline.';
 
 export interface SEOConfig {
   title: string;
@@ -345,6 +348,38 @@ export function buildGuideFAQSchema(guide: GuideEntry): Record<string, unknown> 
 }
 
 /**
+ * Builds Schema.org SoftwareApplication JSON-LD for the dedicated /baixar-app page.
+ */
+export function buildMobileAppPageSchema(origin: string = SITE_URL): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'MyAPK4U',
+    alternateName: 'MyAPK4U App',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Android 7.0+, Android TV, Fire OS, iOS (Safari Web App)',
+    softwareVersion: '1.0.0',
+    fileSize: '4.8 MB',
+    dateModified: SITE_LASTMOD,
+    url: `${origin}/baixar-app`,
+    downloadUrl: `${origin}/downloads/myapk4u-app.apk`,
+    installUrl: `${origin}/baixar-app`,
+    inLanguage: 'pt-BR',
+    description: MOBILE_APP_PAGE_DESCRIPTION,
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: origin,
+    },
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'BRL',
+    },
+  };
+}
+
+/**
  * Generates complete static/SSR <head> SEO HTML markup (title, meta description,
  * robots, self-referencing canonical, OpenGraph, Twitter, and JSON-LD scripts) for any route.
  * Zero hreflang tags are emitted; all pages use pt-BR HTML metadata conventions.
@@ -474,6 +509,16 @@ export function buildHeadMarkupForRoute(
       title = `Página Não Encontrada (404) | ${SITE_NAME}`;
       description = t.appDetail.notFoundDesc;
     }
+  } else if (pathNoTrailing === '/baixar-app') {
+    title = MOBILE_APP_PAGE_TITLE;
+    description = MOBILE_APP_PAGE_DESCRIPTION;
+    schemas = [
+      buildMobileAppPageSchema(cleanOrigin),
+      buildBreadcrumbSchema([
+        { name: 'Início', url: `${cleanOrigin}/` },
+        { name: 'Baixar App', url: `${cleanOrigin}/baixar-app` },
+      ]),
+    ];
   } else {
     const trustSlug = pathNoTrailing.replace(/^\//, '');
     const trustPage = getTrustPageBySlug(trustSlug);

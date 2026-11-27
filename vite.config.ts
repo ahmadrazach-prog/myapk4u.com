@@ -9,6 +9,36 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      // Preserves any deployed APK binaries in dist/downloads/ across Vite emptyOutDir cleans
+      // (while still allowing public/downloads/myapk4u-app.apk to override when present).
+      (() => {
+        const preservedApks = new Map<string, Buffer>();
+        return {
+          name: 'preserve-dist-downloads',
+          apply: 'build' as const,
+          buildStart(): void {
+            const distDownloads = path.resolve(__dirname, 'dist/downloads');
+            if (!fs.existsSync(distDownloads)) return;
+            for (const file of fs.readdirSync(distDownloads)) {
+              if (file.toLowerCase().endsWith('.apk')) {
+                preservedApks.set(file, fs.readFileSync(path.join(distDownloads, file)));
+              }
+            }
+          },
+          closeBundle(error?: Error): void {
+            if (error || preservedApks.size === 0) return;
+            const distDownloads = path.resolve(__dirname, 'dist/downloads');
+            fs.mkdirSync(distDownloads, {recursive: true});
+            for (const [file, content] of preservedApks.entries()) {
+              const target = path.join(distDownloads, file);
+              if (!fs.existsSync(target)) {
+                fs.writeFileSync(target, content);
+              }
+            }
+            preservedApks.clear();
+          },
+        };
+      })(),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

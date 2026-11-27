@@ -60,6 +60,7 @@ function isKnownHtmlRoute(rawPath: string): boolean {
     return Boolean(getAppBySlug(slug));
   }
   if (clean === '/guias') return true;
+  if (clean === '/baixar-app') return true;
   if (clean.startsWith('/guias/')) {
     const slug = decodeURIComponent(clean.slice('/guias/'.length));
     return Boolean(getGuideBySlug(slug));
@@ -109,6 +110,7 @@ async function createServer() {
       ...GUIDES.map((guide) =>
         buildUrlEntry(`${baseUrl}/guias/${encodeURIComponent(guide.slug)}`, 'monthly', '0.85')
       ),
+      buildUrlEntry(`${baseUrl}/baixar-app`, 'monthly', '0.8'),
       ...TRUST_PAGE_LIST.map((page) =>
         buildUrlEntry(`${baseUrl}${page.path}`, 'monthly', '0.5')
       ),
@@ -136,6 +138,34 @@ async function createServer() {
       return;
     }
     res.status(404).type('text/plain').send('llms.txt not generated yet.');
+  });
+
+  // Serve Web App Manifest with explicit MIME type
+  app.get('/manifest.webmanifest', (_req, res) => {
+    const manifestPath = path.resolve(
+      __dirname,
+      isProd ? 'dist/manifest.webmanifest' : 'public/manifest.webmanifest'
+    );
+    if (fs.existsSync(manifestPath)) {
+      res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.sendFile(manifestPath);
+      return;
+    }
+    res.status(404).end();
+  });
+
+  // Serve Service Worker with no-cache so browser updates pick up new versions cleanly
+  app.get('/sw.js', (_req, res) => {
+    const swPath = path.resolve(__dirname, isProd ? 'dist/sw.js' : 'public/sw.js');
+    if (fs.existsSync(swPath)) {
+      res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-cache');
+      res.setHeader('Service-Worker-Allowed', '/');
+      res.sendFile(swPath);
+      return;
+    }
+    res.status(404).end();
   });
 
   // APK package metadata download route

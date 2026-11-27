@@ -28,6 +28,15 @@ export function Footer() {
             <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
               {t.footer.about}
             </p>
+            <div>
+              <Link
+                to="/baixar-app"
+                className="inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold whitespace-nowrap shadow-xs transition-colors"
+              >
+                <Smartphone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Baixar App (Android e iOS)</span>
+              </Link>
+            </div>
           </div>
 
           {/* Categories */}
@@ -74,6 +83,14 @@ export function Footer() {
               {t.footer.resourcesTitle}
             </h3>
             <ul className="space-y-2.5 text-sm">
+              <li>
+                <Link
+                  to="/baixar-app"
+                  className="text-emerald-700 dark:text-emerald-400 hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors font-semibold"
+                >
+                  Baixar App
+                </Link>
+              </li>
               <li>
                 <Link
                   to="/guias/"

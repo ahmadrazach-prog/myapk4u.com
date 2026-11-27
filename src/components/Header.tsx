@@ -123,8 +123,16 @@ export function Header() {
           </div>
         </div>
 
-        {/* Zone 3: Language Switcher (BR | ES | EN) + Theme Toggle + Mobile Triggers */}
+        {/* Zone 3: Baixar App CTA + Language Switcher + Theme Toggle + Mobile Triggers */}
         <div className="flex items-center gap-2 shrink-0">
+          <Link
+            to="/baixar-app"
+            className="hidden sm:inline-flex items-center gap-1.5 h-10 px-3.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold whitespace-nowrap shrink-0 shadow-xs transition-colors"
+          >
+            <Smartphone className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Baixar App</span>
+          </Link>
+
           {/* Language Switcher */}
           <div
             role="group"
@@ -230,6 +238,14 @@ export function Header() {
               className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors"
             >
               {t.nav.downloaderCodes}
+            </Link>
+            <Link
+              to="/baixar-app"
+              onClick={() => setMobileMenuOpen(false)}
+              className="mt-2 flex items-center justify-center gap-2 w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors"
+            >
+              <Smartphone className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Baixar App (Android e iOS)</span>
             </Link>
           </div>
         </div>

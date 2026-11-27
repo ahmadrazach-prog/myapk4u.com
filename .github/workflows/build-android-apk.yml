@@ -1,0 +1,129 @@
+name: Build Android APK (Capacitor)
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-android-apk:
+    name: Build MyAPK4U Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install dependencies and build static bundle
+        run: |
+          npm ci
+          npm run build
+
+      - name: Initialize Android project (if not committed) and sync Capacitor
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Prepare optional release keystore
+        id: keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_KEY_ALIAS" ] && [ -n "$ANDROID_KEY_PASSWORD" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/release-keystore.jks
+            echo "has_release_keystore=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_release_keystore=false" >> "$GITHUB_OUTPUT"
+            echo "No release keystore secrets configured; will sign APK with a generated fallback signing key so it is ready to install."
+          fi
+
+      - name: Build Android Release APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease
+
+      - name: Sign and package myapk4u-v1.0.0.apk
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          mkdir -p build-artifacts
+          BUILD_TOOLS_DIR=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          UNSIGNED_APK=$(find android/app/build/outputs/apk/release -name "*.apk" | head -n 1)
+
+          if [ -z "$UNSIGNED_APK" ]; then
+            echo "Release APK not found; building debug APK fallback..."
+            cd android && ./gradlew assembleDebug && cd ..
+            DEBUG_APK=$(find android/app/build/outputs/apk/debug -name "*.apk" | head -n 1)
+            cp "$DEBUG_APK" build-artifacts/myapk4u-v1.0.0.apk
+          else
+            "$BUILD_TOOLS_DIR/zipalign" -v -p 4 "$UNSIGNED_APK" build-artifacts/aligned.apk
+            if [ "${{ steps.keystore.outputs.has_release_keystore }}" = "true" ]; then
+              "$BUILD_TOOLS_DIR/apksigner" sign \
+                --ks android/release-keystore.jks \
+                --ks-pass "pass:${ANDROID_KEYSTORE_PASSWORD}" \
+                --ks-key-alias "${ANDROID_KEY_ALIAS}" \
+                --key-pass "pass:${ANDROID_KEY_PASSWORD}" \
+                --out build-artifacts/myapk4u-v1.0.0.apk \
+                build-artifacts/aligned.apk
+            else
+              keytool -genkeypair -v \
+                -keystore build-artifacts/fallback-debug.jks \
+                -storepass android \
+                -alias myapk4u \
+                -keypass android \
+                -keyalg RSA \
+                -keysize 2048 \
+                -validity 10000 \
+                -dname "CN=MyAPK4U, OU=Mobile, O=MyAPK4U, L=Sao Paulo, ST=SP, C=BR"
+              "$BUILD_TOOLS_DIR/apksigner" sign \
+                --ks build-artifacts/fallback-debug.jks \
+                --ks-pass pass:android \
+                --ks-key-alias myapk4u \
+                --key-pass pass:android \
+                --out build-artifacts/myapk4u-v1.0.0.apk \
+                build-artifacts/aligned.apk
+            fi
+            "$BUILD_TOOLS_DIR/apksigner" verify build-artifacts/myapk4u-v1.0.0.apk
+            rm -f build-artifacts/aligned.apk build-artifacts/fallback-debug.jks
+          fi
+
+          sha256sum build-artifacts/myapk4u-v1.0.0.apk | tee build-artifacts/myapk4u-v1.0.0.apk.sha256
+
+      - name: Upload MyAPK4U APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: myapk4u-v1.0.0-apk
+          path: |
+            build-artifacts/myapk4u-v1.0.0.apk
+            build-artifacts/myapk4u-v1.0.0.apk.sha256
+          retention-days: 30
