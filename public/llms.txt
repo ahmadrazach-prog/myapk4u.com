@@ -43,6 +43,10 @@
 - [Erro ao Analisar o Pacote APK no Android e TV Box: 6 Soluções Reais](https://myapk4u.com/guias/erro-ao-analisar-o-pacote-apk-como-resolver) — Entenda por que o instalador do Android exibe "Houve um problema ao analisar o pacote" (Parse Error) e aplique 6 correções técnicas definitivas para smartphones, TV Boxes e Fire TV Stick.
 - [Como Atualizar Apps Open-Source no Android via F-Droid e Obtainium](https://myapk4u.com/guias/como-atualizar-apps-open-source-android-automaticamente) — Aprenda a automatizar atualizações de aplicativos open-source no Android sem depender da Google Play Store — combinando a curadoria auditável do F-Droid com a velocidade instantânea do Obtainium direto do GitHub.
 
+## Aplicativo Móvel Oficial (Android e iOS)
+
+- [Baixar App MyAPK4U (Android APK e iPhone/iOS)](https://myapk4u.com/baixar-app) — Aplicativo oficial MyAPK4U v1.0.0 para Android (APK direto com SHA-256) e instalação guiada via Safari no iPhone/iPad com guias offline.
+
 ## Transparência Editorial e Páginas Legais
 
 - [Sobre Nós](https://myapk4u.com/sobre) — Conheça o MyAPK4U, nossa metodologia independente de testes em celulares Android, TV Box e Fire TV Stick, e o compromisso editorial com transparência técnica.
