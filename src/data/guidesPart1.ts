@@ -11,7 +11,8 @@ export const GUIDES_PART_1: GuideEntry[] = [
     categoryLabel: 'Fire TV Stick & Fire OS',
     readingTimeMinutes: 8,
     totalTimeIso: 'PT8M',
-    lastUpdated: '2026-11-25',
+    lastUpdated: '2026-11-28',
+    verifiedLastModified: '2026-11-28',
     summary:
       'Passo a passo atualizado para ativar as Opções de Desenvolvedor no Fire OS 7 e 8, configurar o Downloader by AFTVnews e instalar aplicativos oficiais e open-source como SmartTube e Kodi com segurança.',
     introParagraphs: [
@@ -46,7 +47,7 @@ export const GUIDES_PART_1: GuideEntry[] = [
       },
       {
         name: 'Digitar o código numérico curto ou a URL oficial do GitHub Releases',
-        text: 'Na aba "Início" (Home) do Downloader, destaque o campo de texto central e insira o código numérico curto do aplicativo — por exemplo, o código do SmartTube (28544), do Kodi Media Center (35891) ou a URL direta do repositório oficial (como https://f-droid.org/F-Droid.apk). Pressione "Go" para iniciar o redirecionamento e o download seguro via HTTPS.',
+        text: 'Na aba "Início" (Home) do Downloader, destaque o campo de texto central e insira um código numérico curto conferido — por exemplo, o código do SmartTube estável (28544) ou o código AFTVnews do Kodi 21.3 32-bit ARM (2100, específico para armeabi-v7a) — ou digite a URL oficial do desenvolvedor (como https://f-droid.org/F-Droid.apk ou https://kodi.tv/download/android/ para outras arquiteturas). Pressione "Go" para iniciar o redirecionamento e o download seguro via HTTPS.',
         tip: 'Nunca aceite pop-ups ou banners que peçam para atualizar navegadores falsos: sempre confira o domínio final na barra superior antes de confirmar a instalação.',
       },
       {

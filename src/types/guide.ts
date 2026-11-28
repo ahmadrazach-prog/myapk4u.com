@@ -27,6 +27,7 @@ export interface GuideEntry {
   readingTimeMinutes: number;
   totalTimeIso: string; // Schema.org HowTo totalTime, e.g. 'PT10M'
   lastUpdated: string; // ISO YYYY-MM-DD
+  verifiedLastModified?: string; // ISO YYYY-MM-DD (emitted in sitemap/JSON-LD only when verified)
   summary: string;
   introParagraphs: string[];
   prerequisites: string[];

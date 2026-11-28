@@ -5,7 +5,8 @@ import { fileURLToPath } from 'url';
 import { APPS, CATEGORIES, getAppBySlug, getCategoryById } from './src/data/apps.ts';
 import { GUIDES, getGuideBySlug } from './src/data/guides.ts';
 import { TRUST_PAGE_LIST, getTrustPageBySlug } from './src/data/trustPages.ts';
-import { SITE_LASTMOD, SITE_URL } from './src/utils/seo.ts';
+import { MYAPK4U_MOBILE_APP } from './src/data/mobileApp.ts';
+import { HOME_VERIFIED_LASTMOD, SITE_URL } from './src/utils/seo.ts';
 import type { Language } from './src/types/app.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -36,12 +37,17 @@ function escapeXml(value: string): string {
     .replace(/'/g, '&apos;');
 }
 
-function buildUrlEntry(loc: string, changefreq: string, priority: string): string {
+function buildUrlEntry(
+  loc: string,
+  changefreq: string,
+  priority: string,
+  lastmod?: string
+): string {
   const safeLoc = escapeXml(loc);
   return [
     '  <url>',
     `    <loc>${safeLoc}</loc>`,
-    `    <lastmod>${SITE_LASTMOD}</lastmod>`,
+    ...(lastmod ? [`    <lastmod>${escapeXml(lastmod)}</lastmod>`] : []),
     `    <changefreq>${changefreq}</changefreq>`,
     `    <priority>${priority}</priority>`,
     '  </url>',
@@ -94,23 +100,43 @@ async function createServer() {
     res.send(content);
   });
 
-  // Clean /sitemap.xml with lastmod=2026-11-25 and zero hreflang tags
+  // Clean /sitemap.xml emitting lastmod only for genuinely verified modification dates
   app.get('/sitemap.xml', (_req, res) => {
     const baseUrl = getBaseUrl();
 
     const urls: string[] = [
-      buildUrlEntry(`${baseUrl}/`, 'daily', '1.0'),
+      buildUrlEntry(`${baseUrl}/`, 'daily', '1.0', HOME_VERIFIED_LASTMOD),
       ...CATEGORIES.map((cat) =>
-        buildUrlEntry(`${baseUrl}/categoria/${encodeURIComponent(cat.slug)}/`, 'weekly', '0.8')
+        buildUrlEntry(
+          `${baseUrl}/categoria/${encodeURIComponent(cat.slug)}/`,
+          'weekly',
+          '0.8',
+          cat.lastModified
+        )
       ),
       ...APPS.map((entry) =>
-        buildUrlEntry(`${baseUrl}/app/${encodeURIComponent(entry.slug)}`, 'weekly', '0.9')
+        buildUrlEntry(
+          `${baseUrl}/app/${encodeURIComponent(entry.slug)}`,
+          'weekly',
+          '0.9',
+          entry.dateModified
+        )
       ),
       buildUrlEntry(`${baseUrl}/guias/`, 'weekly', '0.85'),
       ...GUIDES.map((guide) =>
-        buildUrlEntry(`${baseUrl}/guias/${encodeURIComponent(guide.slug)}`, 'monthly', '0.85')
+        buildUrlEntry(
+          `${baseUrl}/guias/${encodeURIComponent(guide.slug)}`,
+          'monthly',
+          '0.85',
+          guide.verifiedLastModified
+        )
       ),
-      buildUrlEntry(`${baseUrl}/baixar-app`, 'monthly', '0.8'),
+      buildUrlEntry(
+        `${baseUrl}/baixar-app`,
+        'monthly',
+        '0.8',
+        MYAPK4U_MOBILE_APP.verifiedLastModified
+      ),
       ...TRUST_PAGE_LIST.map((page) =>
         buildUrlEntry(`${baseUrl}${page.path}`, 'monthly', '0.5')
       ),
@@ -168,47 +194,26 @@ async function createServer() {
     res.status(404).end();
   });
 
-  // APK package metadata download route
+  // Direct APK hosting disabled: return 410 Gone with verified official links (never serve fake .apk files)
   app.get('/api/download/:slug', (req, res) => {
     const slug = String(req.params.slug || '').trim();
     const entry = getAppBySlug(slug);
-    if (!entry) {
-      res.status(404).json({ error: 'APK not found' });
-      return;
-    }
-
-    const mirrorParam = req.query.mirror === 'mediafire' ? 'mediafire' : 'primary';
-    const requestedVersion = typeof req.query.v === 'string' ? req.query.v.trim() : '';
-    const matchedPrev = entry.previousVersions.find((v) => v.version === requestedVersion);
-    const version = matchedPrev ? matchedPrev.version : entry.version;
-    const size = matchedPrev ? matchedPrev.size : entry.size;
-
-    const safeFilename = `${entry.slug}-v${version.replace(/[^0-9A-Za-z._-]/g, '')}.apk`;
-    const mirrorInfo = entry.mirrors.find((m) => m.id === mirrorParam) || entry.mirrors[0];
-
-    const payload = [
-      'MYAPK4U (MYAPK4U.COM) PACKAGE METADATA',
-      '======================================',
-      `App Name: ${entry.name}`,
-      `Package: ${entry.packageName}`,
-      `Version: ${version}`,
-      `File Size: ${size}`,
-      `Architecture: ${entry.architecture}`,
-      `Min Android: ${entry.minAndroid}`,
-      `Downloader Code: ${entry.downloaderCode} (${entry.shortUrl})`,
-      `Mirror Host: ${mirrorInfo.hostLabel}`,
-      `SHA-256: ${entry.sha256}`,
-      `Generated At: ${new Date().toISOString()}`,
-    ].join('\n');
-
-    res.setHeader('Content-Type', 'application/vnd.android.package-archive');
-    res.setHeader('Content-Disposition', `attachment; filename="${safeFilename}"`);
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('X-Robots-Tag', 'noindex, nofollow');
-    res.send(payload);
+    res.setHeader('Cache-Control', 'no-store');
+    if (!entry) {
+      res.status(404).json({ error: 'Application not found' });
+      return;
+    }
+    res.status(410).json({
+      error: 'Direct APK hosting is disabled. Use the verified official developer sources below.',
+      app: entry.name,
+      packageName: entry.packageName,
+      officialLinks: entry.officialLinks || [],
+    });
   });
 
-  // Reinforce noindex, follow via HTTP header on all /download/* countdown pages
+  // Reinforce noindex, follow via HTTP header on all /download/* pages
   app.use('/download', (_req, res, next) => {
     res.setHeader('X-Robots-Tag', 'noindex, follow');
     next();
@@ -230,6 +235,26 @@ async function createServer() {
       const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
       res.redirect(301, `${req.path}/${qs}`);
       return;
+    }
+    next();
+  });
+
+  // Strip trailing slash via 301 on canonical non-trailing routes (Express runtime only; live Caddy needs separate config)
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      next();
+      return;
+    }
+    const p = req.path;
+    if (p.length > 1 && p.endsWith('/')) {
+      const stripped = p.replace(/\/+$/, '');
+      const keepsTrailingSlash =
+        stripped === '/guias' || /^\/categoria\/[^/]+$/i.test(stripped);
+      if (!keepsTrailingSlash && isKnownHtmlRoute(stripped)) {
+        const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+        res.redirect(301, `${stripped}${qs}`);
+        return;
+      }
     }
     next();
   });

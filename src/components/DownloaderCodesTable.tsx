@@ -6,28 +6,36 @@ import { useAppContext } from '../context/AppContext.tsx';
 import { AppIcon } from './AppIcon.tsx';
 
 export function DownloaderCodesTable() {
-  const { t } = useAppContext();
+  const { lang, t } = useAppContext();
   const [filter, setFilter] = useState('');
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
   const [imgError, setImgError] = useState(false);
 
   const filteredApps = useMemo(() => {
     const q = filter.trim().toLowerCase();
-    if (!q) return APPS;
-    return APPS.filter(
-      (app) =>
-        app.name.toLowerCase().includes(q) ||
-        app.downloaderCode.includes(q) ||
-        app.version.toLowerCase().includes(q)
-    );
+    const list = !q
+      ? APPS
+      : APPS.filter(
+          (app) =>
+            app.name.toLowerCase().includes(q) ||
+            app.downloaderCode.includes(q) ||
+            app.shortUrl.toLowerCase().includes(q) ||
+            app.version.toLowerCase().includes(q)
+        );
+    // Surface apps with verified official numeric Downloader codes first
+    return [...list].sort((a, b) => {
+      const aHas = a.downloaderCode.trim() ? 0 : 1;
+      const bHas = b.downloaderCode.trim() ? 0 : 1;
+      return aHas - bHas;
+    });
   }, [filter]);
 
-  const handleCopy = async (code: string, slug: string) => {
+  const handleCopy = async (value: string, slug: string) => {
     try {
-      await navigator.clipboard.writeText(code);
+      await navigator.clipboard.writeText(value);
     } catch {
       const textarea = document.createElement('textarea');
-      textarea.value = code;
+      textarea.value = value;
       textarea.style.position = 'fixed';
       textarea.style.opacity = '0';
       document.body.appendChild(textarea);
@@ -89,13 +97,17 @@ export function DownloaderCodesTable() {
                     <th className="py-3.5 px-4">{t.downloaderSection.colApp}</th>
                     <th className="py-3.5 px-3 hidden sm:table-cell">{t.downloaderSection.colVersion}</th>
                     <th className="py-3.5 px-3">{t.downloaderSection.colCode}</th>
-                    <th className="py-3.5 px-3 hidden md:table-cell">{t.downloaderSection.colShortUrl}</th>
+                    <th className="py-3.5 px-3 hidden md:table-cell">Fonte / URL Oficial</th>
                     <th className="py-3.5 px-4 text-right">{t.downloaderSection.colAction}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
                   {filteredApps.map((app) => {
                     const isCopied = copiedSlug === app.slug;
+                    const hasVerifiedCode = Boolean(app.downloaderCode.trim());
+                    const copyValue = hasVerifiedCode
+                      ? app.downloaderCode
+                      : `https://${app.shortUrl.replace(/^https?:\/\//i, '')}`;
                     return (
                       <tr
                         key={app.slug}
@@ -122,20 +134,33 @@ export function DownloaderCodesTable() {
                           v{app.version}
                         </td>
 
-                        <td className="py-3.5 px-3 whitespace-nowrap">
-                          <span className="font-mono text-base font-bold tracking-wider text-emerald-700 dark:text-emerald-400 tabular-nums">
-                            {app.downloaderCode}
-                          </span>
+                        <td className="py-3.5 px-3">
+                          {hasVerifiedCode ? (
+                            <div>
+                              <span className="font-mono text-base font-bold tracking-wider text-emerald-700 dark:text-emerald-400 tabular-nums">
+                                {app.downloaderCode}
+                              </span>
+                              {app.downloaderCodeNote && (
+                                <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
+                                  {app.downloaderCodeNote[lang]}
+                                </div>
+                              )}
+                            </div>
+                          ) : (
+                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                              URL oficial
+                            </span>
+                          )}
                         </td>
 
-                        <td className="py-3.5 px-3 hidden md:table-cell font-mono text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                        <td className="py-3.5 px-3 hidden md:table-cell font-mono text-xs text-slate-500 dark:text-slate-400 max-w-[220px] truncate">
                           {app.shortUrl}
                         </td>
 
                         <td className="py-3.5 px-4 text-right whitespace-nowrap">
                           <button
                             type="button"
-                            onClick={() => handleCopy(app.downloaderCode, app.slug)}
+                            onClick={() => void handleCopy(copyValue, app.slug)}
                             className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                               isCopied
                                 ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-slate-950'
@@ -150,7 +175,9 @@ export function DownloaderCodesTable() {
                             ) : (
                               <>
                                 <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                                <span>{t.downloaderSection.copyCode}</span>
+                                <span>
+                                  {hasVerifiedCode ? t.downloaderSection.copyCode : 'Copiar URL'}
+                                </span>
                               </>
                             )}
                           </button>
@@ -181,7 +208,7 @@ export function DownloaderCodesTable() {
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 to-emerald-950 text-emerald-400 p-6">
                   <Tv className="w-10 h-10 mb-2" />
-                  <span className="text-sm font-medium text-slate-200">TV Box & Fire Stick</span>
+                  <span className="text-sm font-medium text-slate-200">TV Box &amp; Fire Stick</span>
                 </div>
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent" />
@@ -197,7 +224,10 @@ export function DownloaderCodesTable() {
                 </h3>
                 <ol className="mt-4 space-y-4">
                   {t.downloaderSection.guideSteps.map((step, i) => (
-                    <li key={i} className="flex gap-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <li
+                      key={i}
+                      className="flex gap-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed"
+                    >
                       <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400 tabular-nums pt-0.5 shrink-0">
                         0{i + 1}.
                       </span>

@@ -14,14 +14,15 @@ export const CATEGORIES: CategoryInfo[] = [
       es: 'Utilidades oficiales y reproductores de código abierto optimizados para control remoto en Android TV, TV Box y Fire TV Stick.',
       en: 'Official utilities and open-source players built for D-pad remotes on Android TV, TV Box, and Fire TV Stick.',
     },
-    seoTitle: 'Apps para TV Box e Fire TV Stick (Utilitários e Open Source) | MyAPK4U',
+    seoTitle: 'Apps para TV Box, Android TV e Fire Stick (APK) | MyAPK4U',
     metaDescription:
-      'Baixe utilitários oficiais e aplicativos de código aberto para TV Box, Android TV e Amazon Fire TV Stick com códigos Downloader, hash SHA-256 e guias via ADB ou USB.',
-    h1: 'Aplicativos para TV Box, Android TV e Fire TV Stick',
+      'Lista de apps oficiais e open-source em APK para TV Box, Android TV e Fire TV Stick com fontes verificadas, códigos Downloader conferidos e guias de instalação.',
+    h1: 'Apps e APK Grátis para TV Box, Android TV e Fire TV Stick',
     introParagraphs: [
       'Esta categoria reúne utilitários gratuitos oficiais e ferramentas open-source projetadas para facilitar a rotina em aparelhos Android TV, TV Box e Amazon Fire TV Stick. Cada página detalha a navegação por controle remoto (D-pad), requisitos mínimos do sistema operacional e o método mais prático de instalação.',
-      'Todos os aplicativos listados aqui são distribuídos legitimamente pelos seus respectivos desenvolvedores ou repositórios de código aberto, acompanhados de código Downloader, instruções de envio via rede Wi-Fi local, ADB ou pen drive USB e assinatura SHA-256 para conferência.',
+      'Todos os aplicativos listados aqui são distribuídos legitimamente pelos seus respectivos desenvolvedores ou repositórios de código aberto, acompanhados de fontes oficiais verificadas, instruções de envio via rede Wi-Fi local, ADB ou pen drive USB e assinatura SHA-256 para conferência.',
     ],
+    lastModified: '2026-11-28',
   },
   {
     id: 'players-de-midia',
@@ -80,57 +81,20 @@ export const CATEGORIES: CategoryInfo[] = [
       es: 'Plataformas oficiales de televisión gratuita con anuncios (FAST/AVOD) y gestión multimedia licenciada para Android y Smart TV.',
       en: 'Official free ad-supported streaming TV (FAST/AVOD) and licensed media platforms for Android phones and TVs.',
     },
-    seoTitle: 'Streaming Oficial Gratuito para Android e TV Box | MyAPK4U',
+    seoTitle: 'Apps de Filmes e Séries Grátis para Android e TV | MyAPK4U',
     metaDescription:
-      'Guias e fichas técnicas de aplicativos oficiais de streaming gratuito e licenciado (FAST/AVOD) para celular Android, TV Box e Fire TV Stick, como Pluto TV, Tubi TV e Plex.',
-    h1: 'Aplicativos de Streaming Oficial Gratuito para Android e TV',
+      'Apps oficiais e gratuitos para assistir filmes, séries e TV ao vivo (FAST/AVOD) no Android, TV Box e Fire TV Stick: Pluto TV, Tubi TV e Plex em fontes oficiais.',
+    h1: 'Apps Oficiais de Filmes, Séries e TV Grátis para Android e TV Box',
     introParagraphs: [
       'Serviços oficiais de streaming gratuito suportado por anúncios (modelos FAST e AVOD) permitem assistir a canais temáticos lineares, filmes licenciados e séries diretamente no celular, TV Box ou Fire TV Stick sem depender de fontes não autorizadas.',
       'Aqui catalogamos apenas aplicativos oficiais distribuídos por plataformas licenciadas — como Pluto TV, Tubi TV e Plex — detalhando o nome exato do pacote Android, links diretos para Google Play e Amazon Appstore, requisitos mínimos de sistema e aparelhos testados pela nossa equipe editorial.',
     ],
+    lastModified: '2026-11-28',
   },
 ];
 
-const DEFAULT_MIRRORS: MirrorServer[] = [
-  {
-    id: 'primary',
-    name: {
-      'pt-BR': 'Repositório Principal (Brasil CDN)',
-      es: 'Repositorio Principal (CDN Latam)',
-      en: 'Primary Repository (Brazil CDN)',
-    },
-    hostLabel: 'cdn-br.myapk4u.com',
-    region: {
-      'pt-BR': 'São Paulo · Alta velocidade',
-      es: 'São Paulo · Alta velocidad',
-      en: 'São Paulo · High-speed edge',
-    },
-    speedLabel: {
-      'pt-BR': 'Download direto HTTPS',
-      es: 'Descarga directa HTTPS',
-      en: 'Direct HTTPS mirror',
-    },
-  },
-  {
-    id: 'mediafire',
-    name: {
-      'pt-BR': 'Espelho Alternativo (Global)',
-      es: 'Espejo Alternativo (Global)',
-      en: 'Alternative Mirror (Global)',
-    },
-    hostLabel: 'mirror-us.myapk4u.com',
-    region: {
-      'pt-BR': 'Backup redundante internacional',
-      es: 'Respaldo redundante internacional',
-      en: 'Redundant global backup',
-    },
-    speedLabel: {
-      'pt-BR': 'Rota alternativa estável',
-      es: 'Ruta alternativa estable',
-      en: 'Stable fallback route',
-    },
-  },
-];
+// Direct CDN mirrors disabled: all downloads direct users to verified official developer sources.
+const DEFAULT_MIRRORS: MirrorServer[] = [];
 
 export const APPS: AppEntry[] = [
   {
@@ -147,8 +111,8 @@ export const APPS: AppEntry[] = [
     packageName: 'com.esaba.downloader',
     minAndroid: 'Android 5.0+',
     architecture: 'Universal (arm64-v8a / armeabi-v7a)',
-    lastUpdated: '2026-11-25',
-    dateModified: '2026-11-25',
+    lastUpdated: '2026-11-28',
+    dateModified: '2026-11-28',
     license: {
       'pt-BR': 'Freeware Oficial',
       es: 'Freeware Oficial',
@@ -161,9 +125,26 @@ export const APPS: AppEntry[] = [
       'Chromecast com Google TV 4K',
       'Samsung Galaxy A54 (Android 14)',
     ],
-    downloaderCode: '250931',
-    shortUrl: 'aftv.news/250931',
+    downloaderCode: '',
+    shortUrl: 'www.aftvnews.com/downloader/',
     sha256: '4b9c1f2e7d8a3056c4e291f8a0b7d3c6e5f12a8490c3d7e1b2a4f6c8d9e01357',
+    officialLinks: [
+      {
+        label: 'Google Play Store (Oficial)',
+        url: 'https://play.google.com/store/apps/details?id=com.esaba.downloader',
+        kind: 'play',
+      },
+      {
+        label: 'Amazon Appstore (Fire TV)',
+        url: 'https://www.amazon.com/dp/B01N0BP507',
+        kind: 'amazon',
+      },
+      {
+        label: 'Site Oficial AFTVnews (Downloader)',
+        url: 'https://www.aftvnews.com/downloader/',
+        kind: 'website',
+      },
+    ],
     iconStyle: {
       bgFrom: '#C2410C',
       bgTo: '#EA580C',
@@ -339,8 +320,8 @@ export const APPS: AppEntry[] = [
     packageName: 'org.videolan.vlc',
     minAndroid: 'Android 4.2+',
     architecture: 'arm64-v8a / armeabi-v7a',
-    lastUpdated: '2026-11-25',
-    dateModified: '2026-11-25',
+    lastUpdated: '2026-11-28',
+    dateModified: '2026-11-28',
     license: {
       'pt-BR': 'Open Source (GPLv2)',
       es: 'Código Abierto (GPLv2)',
@@ -353,9 +334,26 @@ export const APPS: AppEntry[] = [
       'Samsung Galaxy A54 (Android 14)',
       'Motorola Moto G84 (Android 14)',
     ],
-    downloaderCode: '730116',
-    shortUrl: 'myapk4u.com/dl/vlc',
+    downloaderCode: '',
+    shortUrl: 'www.videolan.org/vlc/download-android.html',
     sha256: '8d4e2a91c5f0b73e16a84c2d9f7b5013e6a9c84d21f0b3e7c5a6d912f4b803e2',
+    officialLinks: [
+      {
+        label: 'VideoLAN Oficial (Download Android)',
+        url: 'https://www.videolan.org/vlc/download-android.html',
+        kind: 'website',
+      },
+      {
+        label: 'F-Droid (Repositório FOSS)',
+        url: 'https://f-droid.org/packages/org.videolan.vlc/',
+        kind: 'fdroid',
+      },
+      {
+        label: 'Google Play Store (Oficial)',
+        url: 'https://play.google.com/store/apps/details?id=org.videolan.vlc',
+        kind: 'play',
+      },
+    ],
     iconStyle: {
       bgFrom: '#D97706',
       bgTo: '#EA580C',
@@ -496,9 +494,9 @@ export const APPS: AppEntry[] = [
         },
         answer: {
           'pt-BR':
-            'Sim. O VLC está disponível tanto na Amazon Appstore quanto via APK oficial da VideoLAN, podendo ser instalado pelo Downloader (código 730116) ou via ADB sem depender do Google Play Services.',
-          es: 'Sí, funciona de forma independiente de Google Play Services y puede instalarse desde Amazon Appstore, Downloader o ADB.',
-          en: 'Yes. VLC does not require Google Play Services and can be installed via Amazon Appstore, Downloader (code 730116), or ADB.',
+            'Sim. O VLC está disponível via APK oficial no site da VideoLAN, no F-Droid ou via ADB sem depender do Google Play Services.',
+          es: 'Sí, funciona de forma independiente de Google Play Services y puede instalarse desde VideoLAN, F-Droid o ADB.',
+          en: 'Yes. VLC does not require Google Play Services and can be installed from VideoLAN, F-Droid, or via ADB.',
         },
       },
       {
@@ -531,8 +529,8 @@ export const APPS: AppEntry[] = [
     packageName: 'org.xbmc.kodi',
     minAndroid: 'Android 5.0+',
     architecture: 'arm64-v8a / armeabi-v7a',
-    lastUpdated: '2026-11-25',
-    dateModified: '2026-11-25',
+    lastUpdated: '2026-11-28',
+    dateModified: '2026-11-28',
     license: {
       'pt-BR': 'Open Source (GPLv2)',
       es: 'Código Abierto (GPLv2)',
@@ -545,9 +543,41 @@ export const APPS: AppEntry[] = [
       'NVIDIA Shield TV Pro',
       'Samsung Galaxy A54 (Android 14)',
     ],
-    downloaderCode: '35625',
-    shortUrl: 'myapk4u.com/dl/kodi',
+    downloaderCode: '2100',
+    downloaderCodeNote: {
+      'pt-BR': 'Kodi 21.3 · apenas 32-bit ARM (armeabi-v7a). Para 64-bit (arm64-v8a), use kodi.tv/download/android/.',
+      es: 'Kodi 21.3 · solo 32-bit ARM (armeabi-v7a). Para 64-bit (arm64-v8a), usa kodi.tv/download/android/.',
+      en: 'Kodi 21.3 · 32-bit ARM (armeabi-v7a) build only. For 64-bit (arm64-v8a), use kodi.tv/download/android/.',
+    },
+    shortUrl: 'aftv.news/2100',
     sha256: 'c3f7a8194e2b605d9a1c8e4f73b2d50618e4a9c2f7b1d6038e5a2c9f4b71d0e8',
+    officialLinks: [
+      {
+        label: 'Kodi Oficial — Página de Downloads Android',
+        url: 'https://kodi.tv/download/android/',
+        kind: 'website',
+      },
+      {
+        label: 'Kodi Mirrors Oficiais (32-bit ARM · armeabi-v7a)',
+        url: 'https://mirrors.kodi.tv/releases/android/arm/',
+        kind: 'direct',
+      },
+      {
+        label: 'Kodi Mirrors Oficiais (64-bit · arm64-v8a)',
+        url: 'https://mirrors.kodi.tv/releases/android/arm64-v8a/',
+        kind: 'direct',
+      },
+      {
+        label: 'GitHub Releases (XBMC Foundation)',
+        url: 'https://github.com/xbmc/xbmc/releases',
+        kind: 'github',
+      },
+      {
+        label: 'Google Play Store (Oficial)',
+        url: 'https://play.google.com/store/apps/details?id=org.xbmc.kodi',
+        kind: 'play',
+      },
+    ],
     iconStyle: {
       bgFrom: '#0369A1',
       bgTo: '#0284C7',
@@ -675,9 +705,9 @@ export const APPS: AppEntry[] = [
         },
         answer: {
           'pt-BR':
-            'Embora seja totalmente oficial e open-source, o Kodi não está listado na Amazon Appstore. A própria XBMC Foundation disponibiliza o arquivo APK oficial para instalação via Downloader (código 35625) ou ADB.',
-          es: 'Kodi no figura en la Amazon Appstore, por lo que la propia fundación distribuye su APK oficial para instalarlo vía Downloader o ADB.',
-          en: 'Kodi is not listed in the Amazon Appstore, so the XBMC Foundation distributes the official APK for installation via Downloader or ADB.',
+            'Embora seja totalmente oficial e open-source, o Kodi não está listado na Amazon Appstore. Você pode usar o código AFTVnews 2100 (aftv.news/2100) no Downloader para a compilação oficial Kodi 21.3 32-bit ARM (armeabi-v7a), ou escolher 64-bit (arm64-v8a) diretamente em kodi.tv/download/android/ e nos mirrors oficiais do Kodi.',
+          es: 'Kodi no figura en la Amazon Appstore. Puedes usar el código AFTVnews 2100 (aftv.news/2100) en Downloader para Kodi 21.3 de 32 bits ARM (armeabi-v7a) o elegir 64 bits en kodi.tv/download/android/.',
+          en: 'Kodi is not listed in the Amazon Appstore. You can use AFTVnews code 2100 (aftv.news/2100) in Downloader for the official 32-bit ARM (armeabi-v7a) Kodi 21.3 build, or select 64-bit builds from kodi.tv/download/android/.',
         },
       },
       {
@@ -723,8 +753,8 @@ export const APPS: AppEntry[] = [
     packageName: 'org.fdroid.fdroid',
     minAndroid: 'Android 6.0+',
     architecture: 'Universal (noarch)',
-    lastUpdated: '2026-11-25',
-    dateModified: '2026-11-25',
+    lastUpdated: '2026-11-28',
+    dateModified: '2026-11-28',
     license: {
       'pt-BR': 'Open Source (GPLv3)',
       es: 'Código Abierto (GPLv3)',
@@ -737,9 +767,21 @@ export const APPS: AppEntry[] = [
       'Xiaomi Redmi Note 13',
       'Xiaomi Mi Box S (2ª Ger.)',
     ],
-    downloaderCode: '642198',
-    shortUrl: 'myapk4u.com/dl/fdroid',
+    downloaderCode: '',
+    shortUrl: 'f-droid.org/F-Droid.apk',
     sha256: '1a6d9c4e7f2b8305a9e1c4d7f6b2083e5c1a9d4f7b8e2036c5a1d9f4e7b28360',
+    officialLinks: [
+      {
+        label: 'F-Droid.apk (Download Direto Oficial)',
+        url: 'https://f-droid.org/F-Droid.apk',
+        kind: 'direct',
+      },
+      {
+        label: 'Site Oficial F-Droid (Catálogo FOSS)',
+        url: 'https://f-droid.org/',
+        kind: 'website',
+      },
+    ],
     iconStyle: {
       bgFrom: '#1D4ED8',
       bgTo: '#2563EB',
@@ -904,8 +946,8 @@ export const APPS: AppEntry[] = [
     packageName: 'org.schabi.newpipe',
     minAndroid: 'Android 5.0+',
     architecture: 'Universal (arm64-v8a / armeabi-v7a)',
-    lastUpdated: '2026-11-25',
-    dateModified: '2026-11-25',
+    lastUpdated: '2026-11-28',
+    dateModified: '2026-11-28',
     license: {
       'pt-BR': 'Open Source (GPLv3)',
       es: 'Código Abierto (GPLv3)',
@@ -918,9 +960,21 @@ export const APPS: AppEntry[] = [
       'Xiaomi Redmi Note 13',
       'Xiaomi Mi Box S (2ª Ger.)',
     ],
-    downloaderCode: '584210',
-    shortUrl: 'myapk4u.com/dl/newpipe',
+    downloaderCode: '',
+    shortUrl: 'github.com/TeamNewPipe/NewPipe/releases',
     sha256: '7e2c5a81d4f90b36e8c1a7d2f5b4903e6c8a1d7f2b5e4903a6c8d1f7e2b54901',
+    officialLinks: [
+      {
+        label: 'GitHub Releases (TeamNewPipe Oficial)',
+        url: 'https://github.com/TeamNewPipe/NewPipe/releases',
+        kind: 'github',
+      },
+      {
+        label: 'Site Oficial NewPipe (newpipe.net)',
+        url: 'https://newpipe.net/',
+        kind: 'website',
+      },
+    ],
     iconStyle: {
       bgFrom: '#B91C1C',
       bgTo: '#DC2626',
@@ -1085,8 +1139,8 @@ export const APPS: AppEntry[] = [
     packageName: 'com.teamsmart.videomanager.tv',
     minAndroid: 'Android 4.3+ (Android TV / Fire OS)',
     architecture: 'Universal (arm64-v8a / armeabi-v7a)',
-    lastUpdated: '2026-11-25',
-    dateModified: '2026-11-25',
+    lastUpdated: '2026-11-28',
+    dateModified: '2026-11-28',
     license: {
       'pt-BR': 'Open Source (GPLv3)',
       es: 'Código Abierto (GPLv3)',
@@ -1100,8 +1154,20 @@ export const APPS: AppEntry[] = [
       'TCL Android TV 4K',
     ],
     downloaderCode: '28544',
-    shortUrl: 'myapk4u.com/dl/smarttube',
+    downloaderCodeNote: {
+      'pt-BR': 'SmartTube Estável (código oficial do repositório GitHub yuliskov/SmartTube)',
+      es: 'SmartTube Estable (código oficial del repositorio GitHub yuliskov/SmartTube)',
+      en: 'SmartTube Stable (official code from yuliskov/SmartTube GitHub)',
+    },
+    shortUrl: 'aftv.news/28544',
     sha256: '5f1b8e3d9a4c7026e1f8b3d5a9c47028e6f1b3d9a5c47028e1f6b9d3a5c87240',
+    officialLinks: [
+      {
+        label: 'GitHub Releases (yuliskov/SmartTube Oficial)',
+        url: 'https://github.com/yuliskov/SmartTube/releases',
+        kind: 'github',
+      },
+    ],
     iconStyle: {
       bgFrom: '#0F172A',
       bgTo: '#1E293B',
@@ -1266,8 +1332,8 @@ export const APPS: AppEntry[] = [
     packageName: 'tv.pluto.android',
     minAndroid: 'Android 7.0+',
     architecture: 'arm64-v8a / armeabi-v7a',
-    lastUpdated: '2026-11-25',
-    dateModified: '2026-11-25',
+    lastUpdated: '2026-11-28',
+    dateModified: '2026-11-28',
     license: {
       'pt-BR': 'Freeware Oficial',
       es: 'Freeware Oficial',
@@ -1280,9 +1346,26 @@ export const APPS: AppEntry[] = [
       'Amazon Fire TV Stick 4K',
       'Chromecast com Google TV 4K',
     ],
-    downloaderCode: '492815',
-    shortUrl: 'myapk4u.com/dl/plutotv',
+    downloaderCode: '',
+    shortUrl: 'play.google.com/store/apps/details?id=tv.pluto.android',
     sha256: '2c8f4a19e6b3d057a1c8f4e29b6d3057c8a1f4e29b6d3057e4a8c1f29b6d0375',
+    officialLinks: [
+      {
+        label: 'Google Play Store (Oficial)',
+        url: 'https://play.google.com/store/apps/details?id=tv.pluto.android',
+        kind: 'play',
+      },
+      {
+        label: 'Amazon Appstore (Fire TV)',
+        url: 'https://www.amazon.com/Pluto-TV-Free-Live-Movies/dp/B00KDSGIPK',
+        kind: 'amazon',
+      },
+      {
+        label: 'Site Oficial Pluto TV',
+        url: 'https://pluto.tv/',
+        kind: 'website',
+      },
+    ],
     iconStyle: {
       bgFrom: '#111827',
       bgTo: '#0F172A',
@@ -1447,8 +1530,8 @@ export const APPS: AppEntry[] = [
     packageName: 'com.yablio.sendfilestotv',
     minAndroid: 'Android 5.0+',
     architecture: 'Universal (arm64-v8a / armeabi-v7a)',
-    lastUpdated: '2026-11-25',
-    dateModified: '2026-11-25',
+    lastUpdated: '2026-11-28',
+    dateModified: '2026-11-28',
     license: {
       'pt-BR': 'Freeware Oficial',
       es: 'Freeware Oficial',
@@ -1461,9 +1544,21 @@ export const APPS: AppEntry[] = [
       'Amazon Fire TV Stick 4K',
       'Motorola Moto G84 (Android 14)',
     ],
-    downloaderCode: '718394',
-    shortUrl: 'myapk4u.com/dl/sfttv',
+    downloaderCode: '',
+    shortUrl: 'www.sendfilestotv.app',
     sha256: '9a3e7c15b4d8206f1e9a3c75b4d8206f7c1e9a35b4d8206f3c7e9a15b4d86204',
+    officialLinks: [
+      {
+        label: 'Google Play Store (Oficial)',
+        url: 'https://play.google.com/store/apps/details?id=com.yablio.sendfilestotv',
+        kind: 'play',
+      },
+      {
+        label: 'Site Oficial Send Files to TV (Yablio)',
+        url: 'https://www.sendfilestotv.app',
+        kind: 'website',
+      },
+    ],
     iconStyle: {
       bgFrom: '#047857',
       bgTo: '#0D9488',
@@ -1628,8 +1723,8 @@ export const APPS: AppEntry[] = [
     packageName: 'org.courville.nova',
     minAndroid: 'Android 6.0+ / Android TV / Fire OS 6+',
     architecture: 'Universal (arm64-v8a / armeabi-v7a / x86_64)',
-    lastUpdated: '2026-11-25',
-    dateModified: '2026-11-25',
+    lastUpdated: '2026-11-28',
+    dateModified: '2026-11-28',
     license: {
       'pt-BR': 'GPL-3.0 Open Source',
       es: 'GPL-3.0 Open Source',
@@ -1642,8 +1737,8 @@ export const APPS: AppEntry[] = [
       'NVIDIA Shield TV Pro',
       'Samsung Galaxy A54 5G (Android 14)',
     ],
-    downloaderCode: '492814',
-    shortUrl: 'myapk4u.com/nova',
+    downloaderCode: '',
+    shortUrl: 'github.com/nova-video-player/aos-AVP/releases',
     sha256: '4a7f2e91c5d803b4e61f9a2c8d30b5e714c9a0d2f8e61b3a5c7d9e0f2a4b6c81',
     officialLinks: [
       {
@@ -1833,8 +1928,8 @@ export const APPS: AppEntry[] = [
     packageName: 'org.jellyfin.androidtv',
     minAndroid: 'Android TV 5.0+ / Fire OS 5+',
     architecture: 'Universal (arm64-v8a / armeabi-v7a / x86_64)',
-    lastUpdated: '2026-11-25',
-    dateModified: '2026-11-25',
+    lastUpdated: '2026-11-28',
+    dateModified: '2026-11-28',
     license: {
       'pt-BR': 'GPL-2.0 Open Source',
       es: 'GPL-2.0 Open Source',
@@ -1847,8 +1942,8 @@ export const APPS: AppEntry[] = [
       'Chromecast com Google TV 4K',
       'NVIDIA Shield TV Pro',
     ],
-    downloaderCode: '618304',
-    shortUrl: 'myapk4u.com/jellyfin-tv',
+    downloaderCode: '',
+    shortUrl: 'github.com/jellyfin/jellyfin-androidtv/releases',
     sha256: '7c3e91b4a0d52f86e41c9b7a2d50f3e816a4c9b2d7e50f1a3c6b8d9e0f4a2b73',
     officialLinks: [
       {
@@ -2025,8 +2120,8 @@ export const APPS: AppEntry[] = [
     packageName: 'com.phlox.tvwebbrowser',
     minAndroid: 'Android 5.1+ / Android TV / Fire OS 5+',
     architecture: 'Universal (arm64-v8a / armeabi-v7a / x86)',
-    lastUpdated: '2026-11-25',
-    dateModified: '2026-11-25',
+    lastUpdated: '2026-11-28',
+    dateModified: '2026-11-28',
     license: {
       'pt-BR': 'Apache-2.0 Open Source',
       es: 'Apache-2.0 Open Source',
@@ -2039,8 +2134,8 @@ export const APPS: AppEntry[] = [
       'Chromecast com Google TV HD',
       'TV Box Aquário STV-3000',
     ],
-    downloaderCode: '753920',
-    shortUrl: 'myapk4u.com/tv-bro',
+    downloaderCode: '',
+    shortUrl: 'github.com/truefedex/tv-bro/releases',
     sha256: '1f8a4c6e9b2d5073a1e4f8c2d6b90a3e5f7c1d4a8b2e6f90c3a5d7b1e4f8a209',
     officialLinks: [
       {
@@ -2212,8 +2307,8 @@ export const APPS: AppEntry[] = [
     packageName: 'org.localsend.localsend_app',
     minAndroid: 'Android 6.0+ / Android TV / Fire OS 6+',
     architecture: 'Universal (arm64-v8a / armeabi-v7a / x86_64)',
-    lastUpdated: '2026-11-25',
-    dateModified: '2026-11-25',
+    lastUpdated: '2026-11-28',
+    dateModified: '2026-11-28',
     license: {
       'pt-BR': 'MIT Open Source',
       es: 'MIT Open Source',
@@ -2226,8 +2321,8 @@ export const APPS: AppEntry[] = [
       'Amazon Fire TV Stick 4K Max',
       'Motorola Edge 40 (Android 14)',
     ],
-    downloaderCode: '842519',
-    shortUrl: 'myapk4u.com/localsend',
+    downloaderCode: '',
+    shortUrl: 'github.com/localsend/localsend/releases',
     sha256: '9d2e5f1a8c4b7036e9a1c5d8f2b40e7a6c3d9f1b5e8a2c40d7f1b3e6a9c2d584',
     officialLinks: [
       {
@@ -2404,8 +2499,8 @@ export const APPS: AppEntry[] = [
     packageName: 'com.retroarch',
     minAndroid: 'Android 6.0+ / Android TV / Fire OS 6+',
     architecture: 'ARM64 (arm64-v8a) & 32-bit (armeabi-v7a)',
-    lastUpdated: '2026-11-25',
-    dateModified: '2026-11-25',
+    lastUpdated: '2026-11-28',
+    dateModified: '2026-11-28',
     license: {
       'pt-BR': 'GPL-3.0 Open Source',
       es: 'GPL-3.0 Open Source',
@@ -2418,13 +2513,13 @@ export const APPS: AppEntry[] = [
       'Samsung Galaxy A54 5G (Android 14)',
       'Amazon Fire TV Stick 4K Max',
     ],
-    downloaderCode: '391642',
-    shortUrl: 'myapk4u.com/retroarch',
+    downloaderCode: '',
+    shortUrl: 'www.retroarch.com/platforms.html',
     sha256: '3b6e8d1a4f9c2075e8a3b6d9c1f4a7e205b8d1c4f6a9e2b5c8d0f3a6b9e1c472',
     officialLinks: [
       {
-        label: 'Site Oficial Libretro (Download Direto)',
-        url: 'https://www.retroarch.com/?page=platforms',
+        label: 'Site Oficial Libretro (Plataformas Android)',
+        url: 'https://www.retroarch.com/platforms.html',
         kind: 'website',
       },
       {
@@ -2591,8 +2686,8 @@ export const APPS: AppEntry[] = [
     packageName: 'dev.imranr.obtainium',
     minAndroid: 'Android 8.0+ / Android TV / Fire OS 7+',
     architecture: 'Universal (arm64-v8a / armeabi-v7a / x86_64)',
-    lastUpdated: '2026-11-25',
-    dateModified: '2026-11-25',
+    lastUpdated: '2026-11-28',
+    dateModified: '2026-11-28',
     license: {
       'pt-BR': 'GPL-3.0 Open Source',
       es: 'GPL-3.0 Open Source',
@@ -2605,19 +2700,14 @@ export const APPS: AppEntry[] = [
       'Xiaomi Mi Box S (2ª Ger. — Google TV)',
       'Amazon Fire TV Stick 4K Max',
     ],
-    downloaderCode: '509274',
-    shortUrl: 'myapk4u.com/obtainium',
+    downloaderCode: '',
+    shortUrl: 'github.com/ImranR98/Obtainium/releases',
     sha256: '6e4b9d2a7f1c8053d6a2e9b4c7f10a8e3d5b2c9f6a1e4d70b8c3f5a9e2d1b648',
     officialLinks: [
       {
-        label: 'GitHub Releases (Oficial)',
+        label: 'GitHub Releases (ImranR98 Oficial)',
         url: 'https://github.com/ImranR98/Obtainium/releases',
         kind: 'github',
-      },
-      {
-        label: 'F-Droid (Repositório FOSS)',
-        url: 'https://f-droid.org/packages/dev.imranr.obtainium/',
-        kind: 'fdroid',
       },
     ],
     relatedSlugs: ['f-droid-apk', 'newpipe-apk', 'localsend-apk', 'retroarch-apk'],
@@ -2778,8 +2868,8 @@ export const APPS: AppEntry[] = [
     packageName: 'com.tubitv',
     minAndroid: 'Android 7.0+ / Android TV / Fire OS 6+',
     architecture: 'Universal (arm64-v8a / armeabi-v7a)',
-    lastUpdated: '2026-11-25',
-    dateModified: '2026-11-25',
+    lastUpdated: '2026-11-28',
+    dateModified: '2026-11-28',
     license: {
       'pt-BR': 'Official Freeware (AVOD)',
       es: 'Freeware Oficial (AVOD)',
@@ -2792,8 +2882,8 @@ export const APPS: AppEntry[] = [
       'Chromecast com Google TV 4K',
       'Samsung Galaxy A54 5G (Android 14)',
     ],
-    downloaderCode: '674185',
-    shortUrl: 'myapk4u.com/tubi-tv',
+    downloaderCode: '',
+    shortUrl: 'play.google.com/store/apps/details?id=com.tubitv',
     sha256: '2c5f8a1d4e7b9036c2f5a8d1e4b70c9a3f6d2e8b5a1c4f70e9d3b6a2c5f8e104',
     officialLinks: [
       {
@@ -2963,8 +3053,8 @@ export const APPS: AppEntry[] = [
     packageName: 'com.plexapp.android',
     minAndroid: 'Android 8.0+ / Android TV / Fire OS 6+',
     architecture: 'Universal (arm64-v8a / armeabi-v7a)',
-    lastUpdated: '2026-11-25',
-    dateModified: '2026-11-25',
+    lastUpdated: '2026-11-28',
+    dateModified: '2026-11-28',
     license: {
       'pt-BR': 'Official Freeware',
       es: 'Freeware Oficial',
@@ -2977,8 +3067,8 @@ export const APPS: AppEntry[] = [
       'NVIDIA Shield TV Pro',
       'Samsung Galaxy A54 5G (Android 14)',
     ],
-    downloaderCode: '918462',
-    shortUrl: 'myapk4u.com/plex',
+    downloaderCode: '',
+    shortUrl: 'play.google.com/store/apps/details?id=com.plexapp.android',
     sha256: '8a1d4f7b2c5e9036a8d1f4b7c2e50a9d3f6b1c8e4a2d7f50c9b3e6a1d4f8c275',
     officialLinks: [
       {

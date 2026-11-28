@@ -1,0 +1,226 @@
+# myAPK4U — Phase 1 Keyword Mapping, Batch 07 (KW0601–KW0700)
+
+## Instructions
+
+Continue the existing myAPK4U Phase 1 SEO keyword-to-page mapping project. Analyze the supplied source code and the 100 exact keyword records below.
+
+### 1. Preserve the existing project decisions
+
+Website: https://myapk4u.com  
+Platform: Node.js  
+Primary market: Brazil  
+Primary language: Brazilian Portuguese (pt-BR)  
+Secondary language: English, only if the website architecture supports it.
+
+Cumulative baseline after Batches 01–06:
+
+- TARGET: 21
+- MERGE: 112
+- EXCLUDE: 114
+- DEFERRED: 353
+- Total: 600
+
+Carry forward all previous decisions and diagnostic flags. Do not reclassify previous batches unless a demonstrable source-code or factual error requires it. If an earlier decision needs correction, flag it separately and explain why.
+
+### 2. Inspect the actual website source
+
+Verify the actual Node.js project files and identify:
+
+- Existing app-specific routes and page components.
+- Actual page content, titles, meta descriptions, H1/H2 headings.
+- Canonical URLs and indexability.
+- Sitemap and robots directives.
+- Internal links and category relationships.
+- Whether an English route structure and valid hreflang implementation actually exist.
+- Whether the named apps are genuinely represented by existing pages, app entries, or guides.
+
+Do not invent routes, canonical URLs, app listings, or page content. Do not assume a target page exists merely because the keyword data names one.
+
+Previously reported source-code findings for other apps must not be treated as proof about these apps. Verify My Family Cinema, Eppi Cinema, and Futemax TV independently in the supplied source.
+
+### 3. Classification rules
+
+Classify every supplied keyword into exactly one status:
+
+- **TARGET:** A keyword or coherent keyword group worth targeting on a verified, relevant existing page.
+- **MERGE:** A duplicate, close variant, or modifier that should be consolidated into another keyword/page rather than targeted independently.
+- **EXCLUDE:** Irrelevant, misleading, redundant, unsupported, or unsuitable for the website.
+- **DEFERRED:** Potentially relevant, but cannot be mapped responsibly until a route, content, language, legitimacy, or other requirement is verified.
+
+Rules:
+
+- Map only to verified existing pages.
+- Do not create pages or routes during this phase.
+- Do not assign a keyword to an unverified URL.
+- Do not create multiple targets for near-identical download/install/update/latest-version variants.
+- Do not force English keywords onto Portuguese pages.
+- If `/en/` and appropriate hreflang are absent or unverified, defer English keywords.
+- Do not assume Android compatibility or TV Box compatibility without evidence.
+- Do not make unsupported claims about latest versions, free access, security, compatibility, or official distribution.
+- Do not promote unauthorized, modified, cracked, or pirated APKs.
+- Verify whether any app download source is legitimate and authorized before recommending download-oriented targeting.
+- Treat the site as a curated app directory/guide hub, not a full Android app store.
+- Preserve the distinction between app-specific search intent and generic APK discovery intent.
+- Do not invent search volume, keyword difficulty, trends, or Google ranking data.
+
+All supplied volume fields say NOT MEASURED. They are research suggestions, not verified Google queries. Keep them unmeasured unless actual Google Keyword Planner or Search Console evidence is supplied. Do not assign the previously reported 46 GSC impressions to individual keywords.
+
+### 4. App-specific checks for this batch
+
+**My Family Cinema (KW0601–KW0638):**
+- Verify whether a real existing My Family Cinema page or app entry exists.
+- Verify canonical, content, indexability, and internal linking.
+- Check whether the site has an authorized and verifiable source for the app.
+- Do not assume that an app page exists because the target label says so.
+- Treat English keywords according to the actual language architecture.
+
+**Eppi Cinema (KW0639–KW0686):**
+- Verify whether a real existing Eppi Cinema page or app entry exists.
+- Check source legitimacy, route, canonical, content, and indexability.
+- Do not assume availability, safety, compatibility, or authorization.
+- Do not create a new page or route.
+
+**Futemax TV (KW0687–KW0700):**
+- Verify whether a real existing Futemax TV page or app entry exists.
+- Check source legitimacy, route, canonical, content, and indexability.
+- Do not make unsupported streaming, availability, or compatibility claims.
+- Do not create a new page or route.
+
+### 5. Exact keyword records — process all 100
+
+The following records are the authoritative input for Batch 07. Preserve every ID and original keyword phrase exactly. Do not rewrite, normalize, translate, remove, or generate replacement keywords.
+
+```text
+KW0601	App-specific: My Family Cinema	baixar my family cinema atualização	Português (Brasil)	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0602	App-specific: My Family Cinema	mfc apk download	Português (Brasil)	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0603	App-specific: My Family Cinema	mfc apk instalar	Português (Brasil)	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0604	App-specific: My Family Cinema	mfc apk última versão	Português (Brasil)	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0605	App-specific: My Family Cinema	mfc apk para tv box	Português (Brasil)	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0606	App-specific: My Family Cinema	mfc apk atualização	Português (Brasil)	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0607	App-specific: My Family Cinema	my family cinema para android download	Português (Brasil)	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0608	App-specific: My Family Cinema	my family cinema para android instalar	Português (Brasil)	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0609	App-specific: My Family Cinema	my family cinema para android última versão	Português (Brasil)	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0610	App-specific: My Family Cinema	my family cinema para android para tv box	Português (Brasil)	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0611	App-specific: My Family Cinema	my family cinema para android atualização	Português (Brasil)	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0612	App-specific: My Family Cinema	my family cinema app download	Português (Brasil)	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0613	App-specific: My Family Cinema	my family cinema app instalar	Português (Brasil)	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0614	App-specific: My Family Cinema	my family cinema app última versão	Português (Brasil)	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0615	App-specific: My Family Cinema	my family cinema app para tv box	Português (Brasil)	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0616	App-specific: My Family Cinema	my family cinema app atualização	Português (Brasil)	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0617	App-specific: My Family Cinema	My Family Cinema APK install	English	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0618	App-specific: My Family Cinema	My Family Cinema APK latest version	English	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0619	App-specific: My Family Cinema	My Family Cinema APK for TV box	English	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0620	App-specific: My Family Cinema	My Family Cinema APK update	English	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0621	App-specific: My Family Cinema	download My Family Cinema download	English	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0622	App-specific: My Family Cinema	download My Family Cinema install	English	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0623	App-specific: My Family Cinema	download My Family Cinema latest version	English	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0624	App-specific: My Family Cinema	download My Family Cinema for TV box	English	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0625	App-specific: My Family Cinema	download My Family Cinema update	English	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0626	App-specific: My Family Cinema	MFC APK install	English	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0627	App-specific: My Family Cinema	MFC APK latest version	English	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0628	App-specific: My Family Cinema	MFC APK for TV box	English	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0629	App-specific: My Family Cinema	MFC APK update	English	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0630	App-specific: My Family Cinema	My Family Cinema for Android download	English	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0631	App-specific: My Family Cinema	My Family Cinema for Android install	English	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0632	App-specific: My Family Cinema	My Family Cinema for Android latest version	English	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0633	App-specific: My Family Cinema	My Family Cinema for Android for TV box	English	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0634	App-specific: My Family Cinema	My Family Cinema for Android update	English	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0635	App-specific: My Family Cinema	My Family Cinema app install	English	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0636	App-specific: My Family Cinema	My Family Cinema app latest version	English	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0637	App-specific: My Family Cinema	My Family Cinema app for TV box	English	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0638	App-specific: My Family Cinema	My Family Cinema app update	English	Navigational / Transactional	My Family Cinema app page	P2	My Family Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0639	App-specific: Eppi Cinema	eppi cinema apk download	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0640	App-specific: Eppi Cinema	eppi cinema apk instalar	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0641	App-specific: Eppi Cinema	eppi cinema apk última versão	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0642	App-specific: Eppi Cinema	eppi cinema apk para tv box	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0643	App-specific: Eppi Cinema	eppi cinema apk atualização	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0644	App-specific: Eppi Cinema	baixar eppi cinema download	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0645	App-specific: Eppi Cinema	baixar eppi cinema instalar	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0646	App-specific: Eppi Cinema	baixar eppi cinema última versão	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0647	App-specific: Eppi Cinema	baixar eppi cinema para tv box	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0648	App-specific: Eppi Cinema	baixar eppi cinema atualização	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0649	App-specific: Eppi Cinema	eppi cinema para android download	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0650	App-specific: Eppi Cinema	eppi cinema para android instalar	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0651	App-specific: Eppi Cinema	eppi cinema para android última versão	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0652	App-specific: Eppi Cinema	eppi cinema para android para tv box	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0653	App-specific: Eppi Cinema	eppi cinema para android atualização	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0654	App-specific: Eppi Cinema	eppi cinema app download	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0655	App-specific: Eppi Cinema	eppi cinema app instalar	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0656	App-specific: Eppi Cinema	eppi cinema app última versão	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0657	App-specific: Eppi Cinema	eppi cinema app para tv box	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0658	App-specific: Eppi Cinema	eppi cinema app atualização	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0659	App-specific: Eppi Cinema	eppi cinema versão atualizada download	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0660	App-specific: Eppi Cinema	eppi cinema versão atualizada instalar	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0661	App-specific: Eppi Cinema	eppi cinema versão atualizada última versão	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0662	App-specific: Eppi Cinema	eppi cinema versão atualizada para tv box	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0663	App-specific: Eppi Cinema	eppi cinema versão atualizada atualização	Português (Brasil)	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0664	App-specific: Eppi Cinema	Eppi Cinema APK install	English	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0665	App-specific: Eppi Cinema	Eppi Cinema APK latest version	English	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0666	App-specific: Eppi Cinema	Eppi Cinema APK for TV box	English	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0667	App-specific: Eppi Cinema	Eppi Cinema APK update	English	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0668	App-specific: Eppi Cinema	download Eppi Cinema download	English	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0669	App-specific: Eppi Cinema	download Eppi Cinema install	English	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0670	App-specific: Eppi Cinema	download Eppi Cinema latest version	English	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0671	App-specific: Eppi Cinema	download Eppi Cinema for TV box	English	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0672	App-specific: Eppi Cinema	download Eppi Cinema update	English	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0673	App-specific: Eppi Cinema	Eppi Cinema for Android download	English	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0674	App-specific: Eppi Cinema	Eppi Cinema for Android install	English	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0675	App-specific: Eppi Cinema	Eppi Cinema for Android latest version	English	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0676	App-specific: Eppi Cinema	Eppi Cinema for Android for TV box	English	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0677	App-specific: Eppi Cinema	Eppi Cinema for Android update	English	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0678	App-specific: Eppi Cinema	Eppi Cinema app install	English	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0679	App-specific: Eppi Cinema	Eppi Cinema app latest version	English	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0680	App-specific: Eppi Cinema	Eppi Cinema app for TV box	English	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0681	App-specific: Eppi Cinema	Eppi Cinema app update	English	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0682	App-specific: Eppi Cinema	Eppi Cinema latest version download	English	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0683	App-specific: Eppi Cinema	Eppi Cinema latest version install	English	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0684	App-specific: Eppi Cinema	Eppi Cinema latest version latest version	English	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0685	App-specific: Eppi Cinema	Eppi Cinema latest version for TV box	English	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0686	App-specific: Eppi Cinema	Eppi Cinema latest version update	English	Navigational / Transactional	Eppi Cinema app page	P3	Eppi Cinema APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0687	App-specific: Futemax TV	futemax tv apk download	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0688	App-specific: Futemax TV	futemax tv apk instalar	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0689	App-specific: Futemax TV	futemax tv apk última versão	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0690	App-specific: Futemax TV	futemax tv apk para tv box	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0691	App-specific: Futemax TV	futemax tv apk atualização	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0692	App-specific: Futemax TV	baixar futemax tv download	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0693	App-specific: Futemax TV	baixar futemax tv instalar	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0694	App-specific: Futemax TV	baixar futemax tv última versão	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0695	App-specific: Futemax TV	baixar futemax tv para tv box	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0696	App-specific: Futemax TV	baixar futemax tv atualização	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0697	App-specific: Futemax TV	futemax apk download	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0698	App-specific: Futemax TV	futemax apk instalar	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0699	App-specific: Futemax TV	futemax apk última versão	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0700	App-specific: Futemax TV	futemax apk para tv box	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+```
+
+**Important:** The source rows above must be treated as the exact input. If any record appears malformed or has missing fields, flag it; do not silently repair or reconstruct it. Preserve the original wording.
+
+### 6. Required output
+
+Return:
+
+1. Confirmation that all 100 IDs KW0601–KW0700 were processed exactly once.
+2. A decision table listing every ID, original keyword phrase, status, verified target page/URL (or “none verified”), and a concise reason.
+3. Batch 07 totals for TARGET, MERGE, EXCLUDE, and DEFERRED. The four counts must sum to exactly 100.
+4. Updated cumulative totals after Batch 07. They must sum to exactly 700 and use the baseline:
+   - TARGET: 21
+   - MERGE: 112
+   - EXCLUDE: 114
+   - DEFERRED: 353
+5. Diagnostic flags: duplicate/stutter phrases, intent overlaps, language gaps, absent routes, missing canonical/content/indexability evidence, unsupported claims, and potential cannibalization.
+6. A list of verified existing pages that can legitimately receive TARGET or MERGE keywords.
+7. A list of deferred opportunities and the exact evidence needed to resolve each one.
+8. Any data-quality issues in the supplied records, without changing their original wording.
+
+### 7. Phase restrictions
+
+This is Phase 1 analysis only.
+
+- Do not edit, create, delete, or deploy website files.
+- Do not modify page titles, metadata, content, routes, or schema.
+- Do not request indexing.
+- Do not claim that any website changes have been completed.
+- Preserve all diagnostics for final consolidation after Batch 10.
+- Do not produce final consolidated Deliverables C–F yet. Those remain on hold until all 1,000 keywords in all 10 batches have been processed and reconciled.
+
+At the end, clearly state whether Batch 07 is fully reconciled and whether the project is ready for Batch 08 (KW0701–KW0800).

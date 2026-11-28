@@ -4,8 +4,9 @@ import { fileURLToPath } from 'url';
 import { APPS, CATEGORIES } from '../src/data/apps.ts';
 import { GUIDES } from '../src/data/guides.ts';
 import { TRUST_PAGE_LIST } from '../src/data/trustPages.ts';
+import { MYAPK4U_MOBILE_APP } from '../src/data/mobileApp.ts';
 import { injectPrerenderedHtml, renderRoute } from '../src/entry-server.tsx';
-import { SITE_LASTMOD, SITE_URL } from '../src/utils/seo.ts';
+import { HOME_VERIFIED_LASTMOD, SITE_URL } from '../src/utils/seo.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -31,12 +32,17 @@ function escapeXml(value: string): string {
 }
 
 function buildSitemapXml(origin: string): string {
-  const buildEntry = (loc: string, changefreq: string, priority: string) => {
+  const buildEntry = (
+    loc: string,
+    changefreq: string,
+    priority: string,
+    lastmod?: string
+  ) => {
     const safeLoc = escapeXml(loc);
     return [
       '  <url>',
       `    <loc>${safeLoc}</loc>`,
-      `    <lastmod>${SITE_LASTMOD}</lastmod>`,
+      ...(lastmod ? [`    <lastmod>${escapeXml(lastmod)}</lastmod>`] : []),
       `    <changefreq>${changefreq}</changefreq>`,
       `    <priority>${priority}</priority>`,
       '  </url>',
@@ -44,18 +50,38 @@ function buildSitemapXml(origin: string): string {
   };
 
   const urls = [
-    buildEntry(`${origin}/`, 'daily', '1.0'),
+    buildEntry(`${origin}/`, 'daily', '1.0', HOME_VERIFIED_LASTMOD),
     ...CATEGORIES.map((cat) =>
-      buildEntry(`${origin}/categoria/${encodeURIComponent(cat.slug)}/`, 'weekly', '0.8')
+      buildEntry(
+        `${origin}/categoria/${encodeURIComponent(cat.slug)}/`,
+        'weekly',
+        '0.8',
+        cat.lastModified
+      )
     ),
     ...APPS.map((app) =>
-      buildEntry(`${origin}/app/${encodeURIComponent(app.slug)}`, 'weekly', '0.9')
+      buildEntry(
+        `${origin}/app/${encodeURIComponent(app.slug)}`,
+        'weekly',
+        '0.9',
+        app.dateModified
+      )
     ),
     buildEntry(`${origin}/guias/`, 'weekly', '0.85'),
     ...GUIDES.map((guide) =>
-      buildEntry(`${origin}/guias/${encodeURIComponent(guide.slug)}`, 'monthly', '0.85')
+      buildEntry(
+        `${origin}/guias/${encodeURIComponent(guide.slug)}`,
+        'monthly',
+        '0.85',
+        guide.verifiedLastModified
+      )
     ),
-    buildEntry(`${origin}/baixar-app`, 'monthly', '0.8'),
+    buildEntry(
+      `${origin}/baixar-app`,
+      'monthly',
+      '0.8',
+      MYAPK4U_MOBILE_APP.verifiedLastModified
+    ),
     ...TRUST_PAGE_LIST.map((page) =>
       buildEntry(`${origin}${page.path}`, 'monthly', '0.5')
     ),
@@ -106,7 +132,7 @@ function buildLlmsTxt(origin: string): string {
     '',
     `- Site Principal: ${origin}/`,
     `- Idioma Editorial: pt-BR (Português do Brasil)`,
-    `- Última Atualização do Catálogo: ${SITE_LASTMOD}`,
+    `- Revisão P1 do Catálogo: ${HOME_VERIFIED_LASTMOD}`,
     `- Sitemap XML: ${origin}/sitemap.xml`,
     '',
     '## Categorias do Catálogo',
@@ -122,9 +148,9 @@ function buildLlmsTxt(origin: string): string {
     `- [Central de Guias Técnicos](${origin}/guias/) — Todos os tutoriais de instalação APK, verificação SHA-256, comparação de players e correção de erros no Android, TV Box e Fire TV Stick.`,
     ...guideLines,
     '',
-    '## Aplicativo Móvel Oficial (Android e iOS)',
+    '## Web App Oficial (PWA para Android e iOS)',
     '',
-    `- [Baixar App MyAPK4U (Android APK e iPhone/iOS)](${origin}/baixar-app) — Aplicativo oficial MyAPK4U v1.0.0 para Android (APK direto com SHA-256) e instalação guiada via Safari no iPhone/iPad com guias offline.`,
+    `- [Instalar Web App MyAPK4U (Android e iOS via PWA)](${origin}/baixar-app) — Instalação oficial via Progressive Web App (PWA) no Android (Chrome/Edge) e iPhone/iPad via Safari com guias em cache offline. Nenhum APK nativo próprio está publicado no momento.`,
     '',
     '## Transparência Editorial e Páginas Legais',
     '',
@@ -226,7 +252,7 @@ function main() {
   fs.writeFileSync(path.join(DIST_DIR, 'llms.txt'), llmsTxt, 'utf-8');
 
   console.log(
-    `[prerender] Pre-rendered ${routesToPrerender.length} static HTML routes (including /baixar-app, /guias/ + ${GUIDES.length} guides, ${APPS.length} apps, ${CATEGORIES.length} categories, trust pages & /404.html) and generated sitemap.xml, robots.txt & llms.txt (lastmod=${SITE_LASTMOD}).`
+    `[prerender] Pre-rendered ${routesToPrerender.length} static HTML routes (including /baixar-app, /guias/ + ${GUIDES.length} guides, ${APPS.length} apps, ${CATEGORIES.length} categories, trust pages & /404.html) and generated sitemap.xml, robots.txt & llms.txt.`
   );
 }
 

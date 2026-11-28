@@ -1,0 +1,241 @@
+# myAPK4U SEO Keyword Mapping — Batch 09 (KW0801–KW0900)
+
+## Project context
+
+Website: https://myapk4u.com  
+Platform: Node.js  
+Primary market: Brazil  
+Primary language: Brazilian Portuguese (pt-BR)  
+Secondary language: English, only if supported by verified website architecture.
+
+This is Batch 09 of 10. Analyze the 100 exact keyword records included at the end of this prompt.
+
+## 1. Mandatory data integrity
+
+- Process all 100 records, KW0801–KW0900, exactly once.
+- Preserve every keyword ID and keyword phrase exactly.
+- Do not omit, rewrite, shorten, normalize, translate, or reconstruct records.
+- Do not invent missing data or metrics.
+- If an ID is missing or duplicated, report it.
+- Confirm all 100 IDs have been processed before completing the batch.
+
+## 2. Website and route verification
+
+Inspect the actual Node.js project and verify:
+
+- Existing routes and page components.
+- Existing Xuper TV app page or listing.
+- Existing app update information and installation/troubleshooting guides.
+- Canonical URLs, titles, meta descriptions, H1 and page content.
+- Indexability, robots directives, sitemap inclusion and internal links.
+- Whether English routes and hreflang actually exist.
+
+Map keywords only to verified existing, relevant, indexable pages. Do not invent URLs or assume a page exists because a keyword names it.
+
+## 3. Keyword group analysis
+
+**KW0801–KW0829: Xuper TV**
+
+Verify whether an Xuper TV page, app entry, or guide exists. Check whether any distribution source is legitimate and authorized. Do not make unsupported claims about official status, safety, latest versions, free downloads, or compatibility. If evidence or a relevant page is missing, use DEFERRED or EXCLUDE as appropriate.
+
+**KW0830–KW0879: APK updates and latest versions**
+
+Separate generic update intent from app-specific update intent. Do not map generic phrases indiscriminately to every app page. Identify unnatural combinations and duplicates. Do not claim an APK is safe, free, or the latest version without evidence.
+
+**KW0880–KW0900: Installation and troubleshooting**
+
+Check for existing Android APK installation, updating, TV Box installation, and unknown-source guides. Distinguish general Android instructions from TV Box-specific instructions. Include appropriate security cautions in any relevant existing content assessment. Do not imply that enabling unknown sources makes an APK safe.
+
+## 4. Language rules
+
+- Prioritize Brazilian Portuguese.
+- Do not force English keywords into Portuguese-only pages.
+- Do not assume `/en/` or hreflang exists.
+- If no verified English landing page and localization support exist, classify English terms as DEFERRED or otherwise appropriately.
+
+## 5. Classification
+
+Assign exactly one status to each record:
+
+- TARGET — suitable for a verified existing page.
+- MERGE — close variation that belongs with another keyword or target page.
+- EXCLUDE — irrelevant, misleading, unnatural, unsupported, or unsuitable.
+- DEFERRED — potentially relevant but not currently targetable because of missing pages, evidence, or localization.
+
+For each record, provide its ID, exact phrase, status, verified target URL or “None — not verified,” intent, relationship to other keywords, and concise decision reason.
+
+Do not inflate TARGET counts or recommend new pages during this phase.
+
+## 6. Search metrics
+
+All supplied volume fields are marked:
+
+“NOT MEASURED — validate in Google Keyword Planner.”
+
+Treat the phrases as research suggestions, not verified Google queries. Do not invent search volume, keyword difficulty, CPC, trends, rankings, or GSC metrics. Do not distribute website-level GSC impressions among individual keywords.
+
+## 7. Previous cumulative baseline
+
+| Status | Total after Batch 08 |
+|---|---:|
+| TARGET | 21 |
+| MERGE | 112 |
+| EXCLUDE | 128 |
+| DEFERRED | 539 |
+| TOTAL | 800 |
+
+Do not change previous decisions. Add only Batch 09 results.
+
+## 8. Required output
+
+A. Classification table covering all 100 records, preserving IDs and phrases.
+
+B. Batch 09 counts for TARGET, MERGE, EXCLUDE, and DEFERRED. They must total exactly 100.
+
+C. Updated cumulative counts. They must total exactly 900.
+
+D. Diagnostic flags covering:
+- Cannibalization.
+- Duplicate or machine-generated phrases.
+- Unsupported download, safety, compatibility, and latest-version claims.
+- Missing Xuper TV page or authorization evidence.
+- Generic update-intent mapping risks.
+- Installation and troubleshooting content gaps.
+- English-language architecture limitations.
+
+E. Verified existing target URLs and assigned keyword IDs. Never include unverified URLs.
+
+F. Deferred opportunities and evidence required before reconsideration.
+
+G. Reconciliation confirming all IDs KW0801–KW0900 were processed exactly once.
+
+## 9. Strict Phase 1 restrictions
+
+Analysis and mapping only. DO NOT modify code, create or delete files, create pages or routes, edit metadata, change canonicals, modify sitemap or robots.txt, change internal links, deploy, or submit indexing requests.
+
+Keep final consolidated Deliverables C–F on hold until Batch 10 is processed and reconciled.
+
+State clearly that no website changes or deployment were performed.
+
+## 10. Final validation
+
+Before declaring completion, verify:
+1. All 100 IDs are present exactly once.
+2. Batch counts total 100.
+3. Cumulative counts total 900.
+4. Previous decisions remain unchanged.
+5. No invented metrics or URLs appear.
+6. No website files or metadata were modified.
+
+If validation fails, report the discrepancy instead of claiming successful completion.
+
+---
+
+# ORIGINAL SOURCE DATA — ALL 100 KEYWORDS
+
+The following records are the exact source data supplied for Batch 09. Preserve the IDs and keyword phrases.
+
+```text
+KW0801	App-specific: Xuper TV	xuper tv app atualização	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0802	App-specific: Xuper TV	xuper tv versão atualizada download	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0803	App-specific: Xuper TV	xuper tv versão atualizada instalar	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0804	App-specific: Xuper TV	xuper tv versão atualizada última versão	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0805	App-specific: Xuper TV	xuper tv versão atualizada para tv box	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0806	App-specific: Xuper TV	xuper tv versão atualizada atualização	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0807	App-specific: Xuper TV	Xuper TV APK install	English	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0808	App-specific: Xuper TV	Xuper TV APK latest version	English	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0809	App-specific: Xuper TV	Xuper TV APK for TV box	English	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0810	App-specific: Xuper TV	Xuper TV APK update	English	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0811	App-specific: Xuper TV	download Xuper TV download	English	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0812	App-specific: Xuper TV	download Xuper TV install	English	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0813	App-specific: Xuper TV	download Xuper TV latest version	English	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0814	App-specific: Xuper TV	download Xuper TV for TV box	English	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0815	App-specific: Xuper TV	download Xuper TV update	English	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0816	App-specific: Xuper TV	Xuper TV for Android download	English	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0817	App-specific: Xuper TV	Xuper TV for Android install	English	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0818	App-specific: Xuper TV	Xuper TV for Android latest version	English	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0819	App-specific: Xuper TV	Xuper TV for Android for TV box	English	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0820	App-specific: Xuper TV	Xuper TV for Android update	English	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0821	App-specific: Xuper TV	Xuper TV app install	English	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0822	App-specific: Xuper TV	Xuper TV app latest version	English	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0823	App-specific: Xuper TV	Xuper TV app for TV box	English	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0824	App-specific: Xuper TV	Xuper TV app update	English	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0825	App-specific: Xuper TV	Xuper TV latest version download	English	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0826	App-specific: Xuper TV	Xuper TV latest version install	English	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0827	App-specific: Xuper TV	Xuper TV latest version latest version	English	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0828	App-specific: Xuper TV	Xuper TV latest version for TV box	English	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0829	App-specific: Xuper TV	Xuper TV latest version update	English	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0830	Atualizações e versões	apk atualizado download	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0831	Atualizações e versões	apk atualizado para android	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0832	Atualizações e versões	apk atualizado baixar grátis	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0833	Atualizações e versões	apk atualizado instalação	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0834	Atualizações e versões	apk atualizado atualização segura	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0835	Atualizações e versões	última versão apk download	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0836	Atualizações e versões	última versão apk para android	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0837	Atualizações e versões	última versão apk baixar grátis	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0838	Atualizações e versões	última versão apk instalação	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0839	Atualizações e versões	última versão apk atualização segura	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0840	Atualizações e versões	atualizar aplicativo android download	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0841	Atualizações e versões	atualizar aplicativo android para android	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0842	Atualizações e versões	atualizar aplicativo android baixar grátis	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0843	Atualizações e versões	atualizar aplicativo android instalação	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0844	Atualizações e versões	atualizar aplicativo android atualização segura	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0845	Atualizações e versões	nova versão do aplicativo download	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0846	Atualizações e versões	nova versão do aplicativo para android	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0847	Atualizações e versões	nova versão do aplicativo baixar grátis	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0848	Atualizações e versões	nova versão do aplicativo instalação	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0849	Atualizações e versões	nova versão do aplicativo atualização segura	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0850	Atualizações e versões	versão mais recente apk download	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0851	Atualizações e versões	versão mais recente apk para android	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0852	Atualizações e versões	versão mais recente apk baixar grátis	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0853	Atualizações e versões	versão mais recente apk instalação	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0854	Atualizações e versões	versão mais recente apk atualização segura	Português (Brasil)	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0855	Atualizações e versões	updated APK download	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0856	Atualizações e versões	updated APK for Android	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0857	Atualizações e versões	updated APK free download	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0858	Atualizações e versões	updated APK installation	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0859	Atualizações e versões	updated APK safe update	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0860	Atualizações e versões	latest APK version download	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0861	Atualizações e versões	latest APK version for Android	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0862	Atualizações e versões	latest APK version free download	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0863	Atualizações e versões	latest APK version installation	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0864	Atualizações e versões	latest APK version safe update	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0865	Atualizações e versões	update Android app download	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0866	Atualizações e versões	update Android app for Android	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0867	Atualizações e versões	update Android app free download	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0868	Atualizações e versões	update Android app installation	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0869	Atualizações e versões	update Android app safe update	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0870	Atualizações e versões	new app version download	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0871	Atualizações e versões	new app version for Android	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0872	Atualizações e versões	new app version free download	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0873	Atualizações e versões	new app version installation	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0874	Atualizações e versões	new app version safe update	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0875	Atualizações e versões	most recent APK download	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0876	Atualizações e versões	most recent APK for Android	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0877	Atualizações e versões	most recent APK free download	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0878	Atualizações e versões	most recent APK installation	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0879	Atualizações e versões	most recent APK safe update	English	Transactional / Informational	Relevant individual app pages	P1	última versão, atualização, versão atualizada								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0880	Instalação e solução de problemas	como instalar apk no android	Português (Brasil)	Informational	Blog / Guides (new content opportunity)	P2	como instalar apk, apk não instala								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0881	Instalação e solução de problemas	como instalar apk passo a passo	Português (Brasil)	Informational	Blog / Guides (new content opportunity)	P2	como instalar apk, apk não instala								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0882	Instalação e solução de problemas	como instalar apk solução	Português (Brasil)	Informational	Blog / Guides (new content opportunity)	P2	como instalar apk, apk não instala								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0883	Instalação e solução de problemas	como instalar apk sem erro	Português (Brasil)	Informational	Blog / Guides (new content opportunity)	P2	como instalar apk, apk não instala								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0884	Instalação e solução de problemas	como instalar apk guia completo	Português (Brasil)	Informational	Blog / Guides (new content opportunity)	P2	como instalar apk, apk não instala								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0885	Instalação e solução de problemas	apk não instala no android	Português (Brasil)	Informational	Blog / Guides (new content opportunity)	P2	como instalar apk, apk não instala								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0886	Instalação e solução de problemas	apk não instala passo a passo	Português (Brasil)	Informational	Blog / Guides (new content opportunity)	P2	como instalar apk, apk não instala								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0887	Instalação e solução de problemas	apk não instala solução	Português (Brasil)	Informational	Blog / Guides (new content opportunity)	P2	como instalar apk, apk não instala								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0888	Instalação e solução de problemas	apk não instala sem erro	Português (Brasil)	Informational	Blog / Guides (new content opportunity)	P2	como instalar apk, apk não instala								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0889	Instalação e solução de problemas	apk não instala guia completo	Português (Brasil)	Informational	Blog / Guides (new content opportunity)	P2	como instalar apk, apk não instala								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0890	Instalação e solução de problemas	como atualizar apk no android	Português (Brasil)	Informational	Blog / Guides (new content opportunity)	P2	como instalar apk, apk não instala								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0891	Instalação e solução de problemas	como atualizar apk passo a passo	Português (Brasil)	Informational	Blog / Guides (new content opportunity)	P2	como instalar apk, apk não instala								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0892	Instalação e solução de problemas	como atualizar apk solução	Português (Brasil)	Informational	Blog / Guides (new content opportunity)	P2	como instalar apk, apk não instala								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0893	Instalação e solução de problemas	como atualizar apk sem erro	Português (Brasil)	Informational	Blog / Guides (new content opportunity)	P2	como instalar apk, apk não instala								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0894	Instalação e solução de problemas	como atualizar apk guia completo	Português (Brasil)	Informational	Blog / Guides (new content opportunity)	P2	como instalar apk, apk não instala								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0895	Instalação e solução de problemas	instalar aplicativo na tv box no android	Português (Brasil)	Informational	Blog / Guides (new content opportunity)	P2	como instalar apk, apk não instala								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0896	Instalação e solução de problemas	instalar aplicativo na tv box passo a passo	Português (Brasil)	Informational	Blog / Guides (new content opportunity)	P2	como instalar apk, apk não instala								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0897	Instalação e solução de problemas	instalar aplicativo na tv box solução	Português (Brasil)	Informational	Blog / Guides (new content opportunity)	P2	como instalar apk, apk não instala								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0898	Instalação e solução de problemas	instalar aplicativo na tv box sem erro	Português (Brasil)	Informational	Blog / Guides (new content opportunity)	P2	como instalar apk, apk não instala								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0899	Instalação e solução de problemas	instalar aplicativo na tv box guia completo	Português (Brasil)	Informational	Blog / Guides (new content opportunity)	P2	como instalar apk, apk não instala								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0900	Instalação e solução de problemas	permitir fontes desconhecidas android no android	Português (Brasil)	Informational	Blog / Guides (new content opportunity)	P2	como instalar apk, apk não instala								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+```
+
+**End of Batch 09 source data.**

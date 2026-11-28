@@ -1,0 +1,375 @@
+# myAPK4U SEO Keyword Mapping — Batch 06 (KW0501–KW0600)
+
+You are continuing Phase 1 of the myAPK4U SEO keyword-to-page mapping project.
+
+## 1. Project context
+
+- Website: https://myapk4u.com
+- Platform: Node.js
+- Primary target market: Brazil
+- Primary language: Brazilian Portuguese
+- Secondary language: English, only if the actual website architecture supports it.
+- myAPK4U is a curated app directory and guide hub, not a full Android app store.
+- Use only routes and pages verified in the supplied source code.
+- Do not invent URLs, search volumes, keyword difficulty, traffic, rankings, or Google Search Console metrics.
+- Every keyword in this batch has volume marked NOT MEASURED. These are research suggestions, not verified Google queries.
+
+## 2. Previous cumulative decisions — Batches 01–05
+
+| Status | Count |
+|---|---:|
+| TARGET | 21 |
+| MERGE | 112 |
+| EXCLUDE | 103 |
+| DEFERRED | 264 |
+| Total | 500 |
+
+Preserve all previous decisions. Do not reclassify earlier batches.
+
+## 3. Batch 06 scope
+
+Analyze exactly 100 records: KW0501–KW0600.
+
+App groups:
+- KW0501–KW0543: TV Express
+- KW0544–KW0591: RedPlay
+- KW0592–KW0600: My Family Cinema
+
+## 4. Mandatory source-code verification
+
+Inspect the supplied Node.js project and verify separately for each app:
+
+1. Whether an actual app route exists.
+2. Whether an app entry or guide exists.
+3. Whether the route is included in sitemap generation or sitemap files.
+4. Whether the page has a meaningful title, meta description, H1, and substantive content.
+5. Its canonical URL and indexability.
+6. Whether the app is actually listed in the site's current app directory.
+7. Whether a legitimate and authorized download or publisher source is documented.
+
+Do not assume an app exists just because a keyword row proposes an app page.
+
+If an app route, page, or authorized source cannot be verified, do not assign its keywords to a fictional URL. Use DEFERRED or EXCLUDE as appropriate.
+
+Distinguish "not found in inspected files" from "does not exist anywhere."
+
+## 5. Classification rules
+
+Use exactly these four statuses:
+
+- TARGET: A keyword with distinct, relevant intent that belongs on a verified existing page.
+- MERGE: A relevant variation that should be consolidated into another keyword/page rather than targeted separately.
+- EXCLUDE: Irrelevant, malformed, misleading, unsupported, or unsuitable keyword.
+- DEFERRED: Potentially relevant, but requires a missing route, verified content, localization, authorization evidence, or further validation.
+
+For every row, preserve the exact keyword ID and exact keyword phrase.
+
+## 6. App-specific safeguards
+
+### TV Express
+- Do not assume a TV Express page or route exists.
+- Verify the app's actual presence in the source.
+- Treat download, install, update, latest-version, Android, and TV Box variants as possible intent variations, not automatically separate pages.
+- Do not claim TV Box compatibility without evidence.
+- Do not promote unauthorized or unverified APK distribution.
+
+### RedPlay
+- Do not assume a RedPlay page or route exists.
+- Verify the app's actual presence and available content.
+- Consolidate repetitive download/install/update variations where intent is the same.
+- Do not claim legitimacy, safety, compatibility, or current version without evidence.
+- Do not promote unauthorized or unverified APK distribution.
+
+### My Family Cinema
+- Do not assume a My Family Cinema page or route exists.
+- Verify the app's actual presence, content, and authorized source.
+- Do not make unsupported claims about licensing, available content, safety, compatibility, or download availability.
+
+## 7. Language and localization
+
+- Prioritize Brazilian Portuguese.
+- Do not assign English keywords to Portuguese-only pages as if they were equivalent language targets.
+- If English routes and hreflang are not verified, classify English keywords as DEFERRED or MERGE only when there is a defensible existing-page rationale.
+- Do not create new pages during this phase.
+
+## 8. Keyword quality control
+
+- Identify redundant combinations and generated phrases.
+- Examples include repeated modifiers such as "latest version latest version" and awkward combinations of download/install/update terms.
+- Merge near-identical queries when their intent is the same.
+- Do not treat every variation as a separate target.
+- Do not fabricate search demand or claim that a keyword is popular.
+
+## 9. Required output
+
+### A. Source verification summary
+
+For each of the three apps, report:
+- Route found: yes/no
+- App entry or guide found: yes/no
+- Sitemap evidence: yes/no
+- Canonical and indexability verified: yes/no
+- Authorized source verified: yes/no
+- Evidence: exact source paths or files inspected
+
+### B. Complete keyword classification
+
+Provide a complete 100-row table with:
+- Keyword ID
+- Exact keyword
+- Language
+- Status (TARGET / MERGE / EXCLUDE / DEFERRED)
+- Verified target URL or "None — not verified"
+- Primary keyword / merge destination, where applicable
+- Reason
+
+Do not omit any ID.
+
+### C. Batch 06 totals
+
+Report the number of TARGET, MERGE, EXCLUDE, and DEFERRED rows. The four counts must sum to exactly 100.
+
+### D. Diagnostic findings
+
+Identify:
+- Cannibalization risks
+- Duplicate and malformed phrases
+- Unsupported app or download claims
+- Missing routes/content
+- English localization gaps
+- Source-code verification limitations
+
+### E. Cumulative totals after Batch 06
+
+Add Batch 06 counts to the previous cumulative baseline:
+
+- TARGET = 21 + Batch 06 TARGET
+- MERGE = 112 + Batch 06 MERGE
+- EXCLUDE = 103 + Batch 06 EXCLUDE
+- DEFERRED = 264 + Batch 06 DEFERRED
+
+The cumulative total must equal 600.
+
+## 10. Strict project boundary
+
+This is Phase 1 analysis only.
+
+- Do not edit source code.
+- Do not create or delete pages.
+- Do not modify titles, metadata, canonicals, sitemap, robots.txt, or schema.
+- Do not deploy anything.
+- Do not claim any website changes were made.
+
+Final Deliverables C–F remain on hold until all 10 batches are processed.
+
+---
+
+# EXACT BATCH 06 KEYWORD DATA — ALL 100 RECORDS
+
+The following records are the complete source dataset. Analyze every row exactly as supplied. Do not omit, rewrite, paraphrase, reconstruct, or generate replacement keywords.
+
+KW0501 | App-specific: TV Express | baixar tv express download | Português (Brasil) | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0502 | App-specific: TV Express | baixar tv express instalar | Português (Brasil) | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0503 | App-specific: TV Express | baixar tv express última versão | Português (Brasil) | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0504 | App-specific: TV Express | baixar tv express para tv box | Português (Brasil) | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0505 | App-specific: TV Express | baixar tv express atualização | Português (Brasil) | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0506 | App-specific: TV Express | tv express para android download | Português (Brasil) | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0507 | App-specific: TV Express | tv express para android instalar | Português (Brasil) | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0508 | App-specific: TV Express | tv express para android última versão | Português (Brasil) | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0509 | App-specific: TV Express | tv express para android para tv box | Português (Brasil) | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0510 | App-specific: TV Express | tv express para android atualização | Português (Brasil) | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0511 | App-specific: TV Express | tv express app download | Português (Brasil) | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0512 | App-specific: TV Express | tv express app instalar | Português (Brasil) | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0513 | App-specific: TV Express | tv express app última versão | Português (Brasil) | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0514 | App-specific: TV Express | tv express app para tv box | Português (Brasil) | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0515 | App-specific: TV Express | tv express app atualização | Português (Brasil) | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0516 | App-specific: TV Express | tv express versão atualizada download | Português (Brasil) | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0517 | App-specific: TV Express | tv express versão atualizada instalar | Português (Brasil) | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0518 | App-specific: TV Express | tv express versão atualizada última versão | Português (Brasil) | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0519 | App-specific: TV Express | tv express versão atualizada para tv box | Português (Brasil) | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0520 | App-specific: TV Express | tv express versão atualizada atualização | Português (Brasil) | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0521 | App-specific: TV Express | TV Express APK install | English | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0522 | App-specific: TV Express | TV Express APK latest version | English | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0523 | App-specific: TV Express | TV Express APK for TV box | English | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0524 | App-specific: TV Express | TV Express APK update | English | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0525 | App-specific: TV Express | download TV Express download | English | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0526 | App-specific: TV Express | download TV Express install | English | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0527 | App-specific: TV Express | download TV Express latest version | English | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0528 | App-specific: TV Express | download TV Express for TV box | English | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0529 | App-specific: TV Express | download TV Express update | English | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0530 | App-specific: TV Express | TV Express for Android download | English | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0531 | App-specific: TV Express | TV Express for Android install | English | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0532 | App-specific: TV Express | TV Express for Android latest version | English | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0533 | App-specific: TV Express | TV Express for Android for TV box | English | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0534 | App-specific: TV Express | TV Express for Android update | English | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0535 | App-specific: TV Express | TV Express app install | English | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0536 | App-specific: TV Express | TV Express app latest version | English | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0537 | App-specific: TV Express | TV Express app for TV box | English | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0538 | App-specific: TV Express | TV Express app update | English | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0539 | App-specific: TV Express | TV Express latest version download | English | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0540 | App-specific: TV Express | TV Express latest version install | English | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0541 | App-specific: TV Express | TV Express latest version latest version | English | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0542 | App-specific: TV Express | TV Express latest version for TV box | English | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0543 | App-specific: TV Express | TV Express latest version update | English | Navigational / Transactional | TV Express app page | P2 | TV Express APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0544 | App-specific: RedPlay | redplay apk download | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0545 | App-specific: RedPlay | redplay apk instalar | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0546 | App-specific: RedPlay | redplay apk última versão | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0547 | App-specific: RedPlay | redplay apk para tv box | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0548 | App-specific: RedPlay | redplay apk atualização | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0549 | App-specific: RedPlay | baixar redplay download | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0550 | App-specific: RedPlay | baixar redplay instalar | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0551 | App-specific: RedPlay | baixar redplay última versão | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0552 | App-specific: RedPlay | baixar redplay para tv box | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0553 | App-specific: RedPlay | baixar redplay atualização | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0554 | App-specific: RedPlay | redplay para android download | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0555 | App-specific: RedPlay | redplay para android instalar | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0556 | App-specific: RedPlay | redplay para android última versão | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0557 | App-specific: RedPlay | redplay para android para tv box | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0558 | App-specific: RedPlay | redplay para android atualização | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0559 | App-specific: RedPlay | redplay app download | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0560 | App-specific: RedPlay | redplay app instalar | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0561 | App-specific: RedPlay | redplay app última versão | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0562 | App-specific: RedPlay | redplay app para tv box | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0563 | App-specific: RedPlay | redplay app atualização | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0564 | App-specific: RedPlay | redplay versão atualizada download | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0565 | App-specific: RedPlay | redplay versão atualizada instalar | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0566 | App-specific: RedPlay | redplay versão atualizada última versão | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0567 | App-specific: RedPlay | redplay versão atualizada para tv box | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0568 | App-specific: RedPlay | redplay versão atualizada atualização | Português (Brasil) | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0569 | App-specific: RedPlay | RedPlay APK install | English | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0570 | App-specific: RedPlay | RedPlay APK latest version | English | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0571 | App-specific: RedPlay | RedPlay APK for TV box | English | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0572 | App-specific: RedPlay | RedPlay APK update | English | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0573 | App-specific: RedPlay | download RedPlay download | English | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0574 | App-specific: RedPlay | download RedPlay install | English | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0575 | App-specific: RedPlay | download RedPlay latest version | English | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0576 | App-specific: RedPlay | download RedPlay for TV box | English | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0577 | App-specific: RedPlay | download RedPlay update | English | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0578 | App-specific: RedPlay | RedPlay for Android download | English | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0579 | App-specific: RedPlay | RedPlay for Android install | English | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0580 | App-specific: RedPlay | RedPlay for Android latest version | English | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0581 | App-specific: RedPlay | RedPlay for Android for TV box | English | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0582 | App-specific: RedPlay | RedPlay for Android update | English | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0583 | App-specific: RedPlay | RedPlay app install | English | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0584 | App-specific: RedPlay | RedPlay app latest version | English | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0585 | App-specific: RedPlay | RedPlay app for TV box | English | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0586 | App-specific: RedPlay | RedPlay app update | English | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0587 | App-specific: RedPlay | RedPlay latest version download | English | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0588 | App-specific: RedPlay | RedPlay latest version install | English | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0589 | App-specific: RedPlay | RedPlay latest version latest version | English | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0590 | App-specific: RedPlay | RedPlay latest version for TV box | English | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0591 | App-specific: RedPlay | RedPlay latest version update | English | Navigational / Transactional | RedPlay app page | P2 | RedPlay APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0592 | App-specific: My Family Cinema | my family cinema apk download | Português (Brasil) | Navigational / Transactional | My Family Cinema app page | P2 | My Family Cinema APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0593 | App-specific: My Family Cinema | my family cinema apk instalar | Português (Brasil) | Navigational / Transactional | My Family Cinema app page | P2 | My Family Cinema APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0594 | App-specific: My Family Cinema | my family cinema apk última versão | Português (Brasil) | Navigational / Transactional | My Family Cinema app page | P2 | My Family Cinema APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0595 | App-specific: My Family Cinema | my family cinema apk para tv box | Português (Brasil) | Navigational / Transactional | My Family Cinema app page | P2 | My Family Cinema APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0596 | App-specific: My Family Cinema | my family cinema apk atualização | Português (Brasil) | Navigational / Transactional | My Family Cinema app page | P2 | My Family Cinema APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0597 | App-specific: My Family Cinema | baixar my family cinema download | Português (Brasil) | Navigational / Transactional | My Family Cinema app page | P2 | My Family Cinema APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0598 | App-specific: My Family Cinema | baixar my family cinema instalar | Português (Brasil) | Navigational / Transactional | My Family Cinema app page | P2 | My Family Cinema APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0599 | App-specific: My Family Cinema | baixar my family cinema última versão | Português (Brasil) | Navigational / Transactional | My Family Cinema app page | P2 | My Family Cinema APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+KW0600 | App-specific: My Family Cinema | baixar my family cinema para tv box | Português (Brasil) | Navigational / Transactional | My Family Cinema app page | P2 | My Family Cinema APK | NOT MEASURED — validate in Google Keyword Planner | Research suggestion — not verified as a Google query | Validate volume and intent; map only to the most relevant existing page | Target page label only; confirm canonical URL
+
+---
+
+## Final instruction
+
+Process all 100 exact records above. Return the complete classification table, evidence-based diagnostics, Batch 06 totals, and cumulative totals after Batch 06. Ensure all 100 IDs are accounted for exactly once. Do not modify the website or release final Deliverables C–F before Batch 10.

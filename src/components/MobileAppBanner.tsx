@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Download, Share, Smartphone, WifiOff, X } from 'lucide-react';
-import { MYAPK4U_MOBILE_APP } from '../data/mobileApp.ts';
+import { Share, Smartphone, WifiOff, X } from 'lucide-react';
 import { usePWAInstall } from '../hooks/usePWAInstall.ts';
-import { trackApkDownload } from '../utils/analytics.ts';
 import { IOSInstallModal } from './IOSInstallModal.tsx';
 
 const DISMISS_STORAGE_KEY = 'myapk4u_mobile_banner_dismissed_until';
@@ -11,7 +9,7 @@ const DISMISS_DAYS = 7;
 
 export function MobileAppBanner() {
   const location = useLocation();
-  const { isInstalled, isIOS, isAndroid } = usePWAInstall();
+  const { isInstallable, isInstalled, isIOS, isAndroid, promptPWAInstall } = usePWAInstall();
   const [mounted, setMounted] = useState(false);
   const [dismissed, setDismissed] = useState(true);
   const [iosModalOpen, setIosModalOpen] = useState(false);
@@ -48,15 +46,6 @@ export function MobileAppBanner() {
     }
   };
 
-  const handleAndroidBannerDownload = () => {
-    trackApkDownload({
-      apk_name: `${MYAPK4U_MOBILE_APP.name} App v${MYAPK4U_MOBILE_APP.version}`,
-      apk_category: 'app-oficial',
-      file_type: 'apk',
-      page_location: `${window.location.origin}${location.pathname}`,
-    });
-  };
-
   if (!mounted) return null;
 
   const isDownloadAppPage = location.pathname.replace(/\/+$/, '') === '/baixar-app';
@@ -77,7 +66,7 @@ export function MobileAppBanner() {
 
       {showInstallBanner && (
         <aside
-          aria-label="Instalar aplicativo MyAPK4U"
+          aria-label="Instalar Web App MyAPK4U"
           className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-lg"
         >
           <div className="max-w-3xl mx-auto px-3 py-2 flex items-center justify-between gap-2.5">
@@ -91,30 +80,38 @@ export function MobileAppBanner() {
               />
               <div className="min-w-0">
                 <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
-                  App MyAPK4U {isIOS ? 'no iOS' : `v${MYAPK4U_MOBILE_APP.version}`}
+                  Web App MyAPK4U {isIOS ? 'no iOS' : '(PWA)'}
                 </p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                   {isIOS
-                    ? 'Códigos Downloader e guias offline'
+                    ? 'Atalho via Safari + guias offline'
                     : isAndroid
-                      ? 'APK oficial leve + guias offline'
-                      : 'Android APK e Web App para iPhone'}
+                      ? 'Instale pelo navegador + guias offline'
+                      : 'Web App (PWA) para Android e iOS'}
                 </p>
               </div>
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0">
-              {isAndroid ? (
+              {isIOS ? (
+                <button
+                  type="button"
+                  onClick={() => setIosModalOpen(true)}
+                  className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+                >
+                  <Share className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Instalar no iOS</span>
+                </button>
+              ) : isInstallable ? (
                 <>
-                  <a
-                    href={MYAPK4U_MOBILE_APP.downloadHref}
-                    download={MYAPK4U_MOBILE_APP.downloadFilename}
-                    onClick={handleAndroidBannerDownload}
-                    className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
+                  <button
+                    type="button"
+                    onClick={() => void promptPWAInstall()}
+                    className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
                   >
-                    <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Baixar APK</span>
-                  </a>
+                    <Smartphone className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Instalar PWA</span>
+                  </button>
                   <Link
                     to="/baixar-app"
                     className="min-h-[40px] inline-flex items-center px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium whitespace-nowrap shrink-0 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
@@ -122,29 +119,20 @@ export function MobileAppBanner() {
                     Guia
                   </Link>
                 </>
-              ) : isIOS ? (
-                <button
-                  type="button"
-                  onClick={() => setIosModalOpen(true)}
-                  className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
-                >
-                  <Share className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Instalar App no iOS</span>
-                </button>
               ) : (
                 <Link
                   to="/baixar-app"
                   className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
                 >
                   <Smartphone className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Baixar App</span>
+                  <span>Instalar PWA</span>
                 </Link>
               )}
 
               <button
                 type="button"
                 onClick={handleDismiss}
-                aria-label="Dispensar aviso de aplicativo por 7 dias"
+                aria-label="Dispensar aviso de Web App por 7 dias"
                 className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />

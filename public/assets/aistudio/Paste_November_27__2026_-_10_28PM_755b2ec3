@@ -1,0 +1,341 @@
+# myAPK4U — Phase 1 Keyword Reconciliation, Batch 08
+
+## Task
+
+Analyze and reconcile Batch 08 (KW0701–KW0800) against the existing myAPK4U website source code and the decisions from Batches 01–07.
+
+This is a **read-only SEO analysis**. Do not modify source code, pages, metadata, routes, sitemap, robots.txt, or deployment settings.
+
+## Website and project context
+
+- Website: https://myapk4u.com
+- Platform: Node.js
+- Primary market and language: Brazil, Brazilian Portuguese (pt-BR)
+- Secondary language: English, only if the website has verified English routes and correct localization/hreflang implementation.
+- myAPK4U is a curated directory and guide hub featuring 16 apps, including open-source and official apps. It is not a full Android app store.
+- The homepage `/` owns broad, generic Portuguese APK discovery intent.
+- Existing category routes known from prior analysis:
+  - `/categoria/tv-box-fire-stick/`
+  - `/categoria/players-de-midia/`
+  - `/categoria/codigo-aberto/`
+  - `/categoria/streaming-oficial/`
+- `/baixar-app` is exclusively for the MyAPK4U mobile app.
+- Do not assume that an app-specific route exists. Verify it in the actual source code.
+- Do not assume `/en/` or English hreflang routes exist. They were not verified in previous analysis.
+
+## Cumulative baseline before Batch 08
+
+| Status | Previous total |
+|---|---:|
+| TARGET | 21 |
+| MERGE | 112 |
+| EXCLUDE | 121 |
+| DEFERRED | 446 |
+| **Total processed** | **700** |
+
+Preserve all previous decisions and diagnostic flags from Batches 01–07. Do not reclassify earlier keywords unless you identify a material contradiction; if so, report it separately and explain the evidence.
+
+## Required classification
+
+Classify every keyword into exactly one of these four statuses:
+
+- **TARGET** — A keyword or tightly related keyword group that should target a verified, existing, relevant, indexable page.
+- **MERGE** — A close variant, duplicate, or overlapping phrase that should be consolidated into another keyword group and not treated as a separate page target.
+- **EXCLUDE** — Irrelevant, misleading, off-brand, unsupported, unsafe, unauthorized, or otherwise unsuitable for myAPK4U.
+- **DEFERRED** — Potentially relevant, but cannot be responsibly targeted until a missing route, content, language, authorization, compatibility, or other evidence requirement is verified.
+
+Every keyword ID from KW0701 through KW0800 must appear exactly once in the classification output. Preserve each exact keyword phrase and ID.
+
+## Website verification requirements
+
+Inspect the actual project source code and available files, including relevant areas such as:
+
+- `src/`
+- `public/`
+- `scripts/`
+- `server.ts`
+- `index.html`
+- Actual routing configuration
+- App data, content records, and page components
+- Metadata generation
+- Canonical tags
+- Sitemap and robots directives
+- Internal links
+- Language and hreflang implementation
+- Indexability and rendering behavior
+
+For every possible TARGET, verify:
+
+1. The exact existing URL and route.
+2. That the page actually exists in the source code.
+3. That the page has relevant, substantive content.
+4. That its canonical URL is correct.
+5. That it is indexable and not blocked or marked noindex.
+6. That its content genuinely satisfies the keyword's search intent.
+7. That it does not create cannibalization with another existing page.
+8. That any download or installation claims are supported by evidence.
+
+Do not invent URLs, page content, canonical URLs, app listings, or source-code findings. If a route cannot be verified, do not classify the keyword as TARGET for that route.
+
+## App-specific safeguards
+
+This batch includes Futemax TV, Magis TV, and Xuper TV.
+
+For each app:
+
+- Check whether the app is actually present in the website's data and content.
+- Check whether a corresponding existing page or guide exists.
+- Check whether a legitimate and authorized distribution source can be established from the available evidence.
+- Do not treat the existence of a third-party APK download site as proof of authorization.
+- Do not encourage or promote unauthorized access to copyrighted sports, television, films, or other content.
+- Do not recommend distributing potentially infringing, modified, repackaged, or unverified APK files.
+- Do not claim that an APK is safe, official, malware-free, current, or authorized without verifiable evidence.
+- Do not claim that an app works on Android, Android TV, TV Box, or Fire TV unless compatibility is substantiated.
+- Do not create a page simply because the keyword has transactional intent.
+- Where authorization or legitimacy cannot be established, use EXCLUDE or DEFERRED as appropriate and explain why.
+
+### Futemax TV
+
+Evaluate KW0701–KW0733. Check for a real existing Futemax TV page and evidence of legitimate distribution. The keywords include update, installation, Android, TV Box, and English variants.
+
+### Magis TV
+
+Evaluate KW0734–KW0781. Apply the same checks. Do not assume the brand or app has an authorized distribution source simply because users search for its APK.
+
+### Xuper TV
+
+Evaluate KW0782–KW0800. Apply the same checks, including whether an existing app page or guide is present and whether distribution is authorized.
+
+## Language and intent rules
+
+- Prioritize pt-BR because Brazil is the primary target market.
+- Do not map English keywords to Portuguese-only pages merely because the app name is the same.
+- English keywords may be TARGET only if an appropriate English landing page, correct canonical, and valid localization/hreflang setup are verified.
+- Otherwise classify English keywords as DEFERRED or EXCLUDE, with a reason.
+- Merge repetitive variations such as download/install/update/latest-version phrases when they share the same intent and landing page.
+- Do not create separate page targets for mechanically generated keyword variations.
+- Identify unnatural or duplicated phrases, including repeated modifiers such as “latest version latest version.”
+- Do not confuse a search phrase's apparent intent with evidence of actual Google search demand.
+
+## Search volume and GSC safeguards
+
+All 100 supplied records have the following status:
+
+**NOT MEASURED — validate in Google Keyword Planner**
+
+They are research suggestions, not verified Google queries.
+
+- Do not invent monthly search volume.
+- Do not invent keyword difficulty, CPC, trends, or ranking potential.
+- Do not represent these phrases as confirmed Google searches.
+- Do not assign the website's historical 46 impressions or zero clicks to individual keywords.
+- Keep measured GSC data, Keyword Planner estimates, and unverified research suggestions clearly separated.
+
+## Exact Batch 08 source data
+
+Treat the following records as the authoritative input. Preserve every ID, keyword phrase, language, intent, target-page label, priority, and research note exactly. Do not reconstruct, normalize, shorten, or silently omit records.
+
+```text
+KW0701	App-specific: Futemax TV	futemax apk atualização	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0702	App-specific: Futemax TV	futemax para android download	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0703	App-specific: Futemax TV	futemax para android instalar	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0704	App-specific: Futemax TV	futemax para android última versão	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0705	App-specific: Futemax TV	futemax para android para tv box	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0706	App-specific: Futemax TV	futemax para android atualização	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0707	App-specific: Futemax TV	futemax tv app download	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0708	App-specific: Futemax TV	futemax tv app instalar	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0709	App-specific: Futemax TV	futemax tv app última versão	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0710	App-specific: Futemax TV	futemax tv app para tv box	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0711	App-specific: Futemax TV	futemax tv app atualização	Português (Brasil)	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0712	App-specific: Futemax TV	Futemax TV APK install	English	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0713	App-specific: Futemax TV	Futemax TV APK latest version	English	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0714	App-specific: Futemax TV	Futemax TV APK for TV box	English	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0715	App-specific: Futemax TV	Futemax TV APK update	English	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0716	App-specific: Futemax TV	download Futemax TV download	English	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0717	App-specific: Futemax TV	download Futemax TV install	English	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0718	App-specific: Futemax TV	download Futemax TV latest version	English	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0719	App-specific: Futemax TV	download Futemax TV for TV box	English	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0720	App-specific: Futemax TV	download Futemax TV update	English	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0721	App-specific: Futemax TV	Futemax APK install	English	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0722	App-specific: Futemax TV	Futemax APK latest version	English	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0723	App-specific: Futemax TV	Futemax APK for TV box	English	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0724	App-specific: Futemax TV	Futemax APK update	English	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0725	App-specific: Futemax TV	Futemax for Android download	English	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0726	App-specific: Futemax TV	Futemax for Android install	English	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0727	App-specific: Futemax TV	Futemax for Android latest version	English	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0728	App-specific: Futemax TV	Futemax for Android for TV box	English	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0729	App-specific: Futemax TV	Futemax for Android update	English	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0730	App-specific: Futemax TV	Futemax TV app install	English	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0731	App-specific: Futemax TV	Futemax TV app latest version	English	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0732	App-specific: Futemax TV	Futemax TV app for TV box	English	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0733	App-specific: Futemax TV	Futemax TV app update	English	Navigational / Transactional	Futemax TV app page	P3	Futemax TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0734	App-specific: Magis TV	magis tv apk download	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0735	App-specific: Magis TV	magis tv apk instalar	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0736	App-specific: Magis TV	magis tv apk última versão	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0737	App-specific: Magis TV	magis tv apk para tv box	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0738	App-specific: Magis TV	magis tv apk atualização	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0739	App-specific: Magis TV	baixar magis tv download	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0740	App-specific: Magis TV	baixar magis tv instalar	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0741	App-specific: Magis TV	baixar magis tv última versão	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0742	App-specific: Magis TV	baixar magis tv para tv box	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0743	App-specific: Magis TV	baixar magis tv atualização	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0744	App-specific: Magis TV	magis tv para android download	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0745	App-specific: Magis TV	magis tv para android instalar	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0746	App-specific: Magis TV	magis tv para android última versão	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0747	App-specific: Magis TV	magis tv para android para tv box	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0748	App-specific: Magis TV	magis tv para android atualização	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0749	App-specific: Magis TV	magis tv app download	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0750	App-specific: Magis TV	magis tv app instalar	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0751	App-specific: Magis TV	magis tv app última versão	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0752	App-specific: Magis TV	magis tv app para tv box	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0753	App-specific: Magis TV	magis tv app atualização	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0754	App-specific: Magis TV	magis tv versão atualizada download	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0755	App-specific: Magis TV	magis tv versão atualizada instalar	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0756	App-specific: Magis TV	magis tv versão atualizada última versão	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0757	App-specific: Magis TV	magis tv versão atualizada para tv box	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0758	App-specific: Magis TV	magis tv versão atualizada atualização	Português (Brasil)	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0759	App-specific: Magis TV	Magis TV APK install	English	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0760	App-specific: Magis TV	Magis TV APK latest version	English	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0761	App-specific: Magis TV	Magis TV APK for TV box	English	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0762	App-specific: Magis TV	Magis TV APK update	English	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate in Google Keyword Planner	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0763	App-specific: Magis TV	download Magis TV download	English	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0764	App-specific: Magis TV	download Magis TV install	English	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate volume and intent	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0765	App-specific: Magis TV	download Magis TV latest version	English	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate volume and intent	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0766	App-specific: Magis TV	download Magis TV for TV box	English	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate volume and intent	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0767	App-specific: Magis TV	download Magis TV update	English	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate volume and intent	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0768	App-specific: Magis TV	Magis TV for Android download	English	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate volume and intent	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0769	App-specific: Magis TV	Magis TV for Android install	English	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate volume and intent	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0770	App-specific: Magis TV	Magis TV for Android latest version	English	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate volume and intent	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0771	App-specific: Magis TV	Magis TV for Android for TV box	English	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate volume and intent	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0772	App-specific: Magis TV	Magis TV for Android update	English	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate volume and intent	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0773	App-specific: Magis TV	Magis TV app install	English	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate volume and intent	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0774	App-specific: Magis TV	Magis TV app latest version	English	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate volume and intent	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0775	App-specific: Magis TV	Magis TV app for TV box	English	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate volume and intent	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0776	App-specific: Magis TV	Magis TV app update	English	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate volume and intent	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0777	App-specific: Magis TV	Magis TV latest version download	English	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate volume and intent	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0778	App-specific: Magis TV	Magis TV latest version install	English	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate volume and intent	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0779	App-specific: Magis TV	Magis TV latest version latest version	English	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate volume and intent	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0780	App-specific: Magis TV	Magis TV latest version for TV box	English	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate volume and intent	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0781	App-specific: Magis TV	Magis TV latest version update	English	Navigational / Transactional	Magis TV app page	P2	Magis TV APK								NOT MEASURED — validate volume and intent	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0782	App-specific: Xuper TV	xuper tv apk download	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0783	App-specific: Xuper TV	xuper tv apk instalar	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0784	App-specific: Xuper TV	xuper tv apk última versão	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0785	App-specific: Xuper TV	xuper tv apk para tv box	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0786	App-specific: Xuper TV	xuper tv apk atualização	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0787	App-specific: Xuper TV	baixar xuper tv download	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Research suggestion — not verified as a Google query	Validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0788	App-specific: Xuper TV	baixar xuper tv instalar	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0789	App-specific: Xuper TV	baixar xuper tv última versão	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0790	App-specific: Xuper TV	baixar xuper tv para tv box	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0791	App-specific: Xuper TV	baixar xuper tv atualização	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0792	App-specific: Xuper TV	xuper tv para android download	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0793	App-specific: Xuper TV	xuper tv para android instalar	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0794	App-specific: Xuper TV	xuper tv para android última versão	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevante existing page	Target page label only; confirm canonical URL
+KW0795	App-specific: Xuper TV	xuper tv para android para tv box	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0796	App-specific: Xuper TV	xuper tv para android atualização	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0797	App-specific: Xuper TV	xuper tv app download	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0798	App-specific: Xuper TV	xuper tv app instalar	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0799	App-specific: Xuper TV	xuper tv app última versão	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+KW0800	App-specific: Xuper TV	xuper tv app para tv box	Português (Brasil)	Navigational / Transactional	Xuper TV app page	P3	Xuper TV APK								NOT MEASURED — validate volume and intent; map only to the most relevant existing page	Target page label only; confirm canonical URL
+```
+
+**Important data-integrity note:** The source records above must be checked against the original user-provided batch before finalizing. If any line appears incomplete or differs from the original source, do not silently repair it or invent missing fields. Report the affected IDs and request the exact original rows if necessary. Do not claim that the source data is perfectly preserved if it is not.
+
+## Required output format
+
+### A. Batch reconciliation table
+
+Provide one row for every ID KW0701–KW0800 with:
+
+- Keyword ID
+- Exact keyword phrase
+- Language
+- Search intent
+- Classification: TARGET / MERGE / EXCLUDE / DEFERRED
+- Primary keyword group, if applicable
+- Verified existing target URL, or `NONE`
+- Reason for classification
+- Evidence / source-code file or route inspected
+
+Do not omit IDs. Do not collapse multiple IDs into a single row.
+
+### B. Target-page mapping
+
+For every TARGET group, report:
+
+- Primary keyword
+- Supporting keyword IDs
+- Exact verified existing URL
+- Existing page title and H1, if available
+- Search intent
+- Why this page is the correct destination
+- Canonical and indexability verification
+- Content gaps, if any
+
+If there are no valid TARGETs, explicitly state that.
+
+### C. Merge, exclusion, and deferral diagnostics
+
+List:
+
+- All MERGE IDs and their parent keyword group
+- All EXCLUDE IDs and specific reasons
+- All DEFERRED IDs and the exact evidence needed to reconsider them
+- Duplicate or unnatural phrases
+- Cannibalization risks
+- Unsupported app or download claims
+- Language/localization gaps
+- Authorization or distribution concerns
+
+### D. Batch counts and cumulative totals
+
+Count all four statuses. The batch counts must add to exactly 100.
+
+Update the cumulative totals using this baseline:
+
+- Previous TARGET: 21
+- Previous MERGE: 112
+- Previous EXCLUDE: 121
+- Previous DEFERRED: 446
+
+The new cumulative total must add to exactly 800.
+
+Use this format:
+
+| Status | Batch 08 | Cumulative after Batch 08 |
+|---|---:|---:|
+| TARGET | | |
+| MERGE | | |
+| EXCLUDE | | |
+| DEFERRED | | |
+| **TOTAL** | **100** | **800** |
+
+If the classification counts do not add to 100, stop and reconcile the missing or duplicated IDs before presenting the result.
+
+### E. Diagnostic flags for final consolidation
+
+Preserve all significant findings for the final report after Batch 10, including:
+
+- Homepage/category/app-page cannibalization prevention
+- Off-brand and unsupported app-store terms
+- Generated duplicate and stuttered phrases
+- English-language landing-page gaps
+- Missing app routes or content
+- Unverified or unauthorized APK distribution
+- Unsupported compatibility, safety, version, or download claims
+- Any new issue discovered in Batch 08
+
+Do not discard previous batch diagnostics.
+
+## Phase control
+
+This is Batch 08 of 10.
+
+- Process only KW0701–KW0800 in this batch.
+- Do not produce final Deliverables C–F yet.
+- Do not modify website files or metadata.
+- Do not create new routes or pages.
+- Do not deploy anything.
+- Do not request indexing.
+- Do not claim that any website changes have been made.
+
+At the end, report whether Batch 08 is fully reconciled and whether the project is ready for Batch 09 (KW0801–KW0900).

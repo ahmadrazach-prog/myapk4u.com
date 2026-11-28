@@ -39,51 +39,62 @@ type DeviceTab = 'android' | 'tvbox' | 'firestick';
 
 function getInstallSteps(app: AppEntry, device: DeviceTab, lang: Language): string[] {
   const filename = `${app.slug}-v${app.version}.apk`;
+  const hasCode = Boolean(app.downloaderCode.trim());
+  const officialUrl = `https://${app.shortUrl.replace(/^https?:\/\//i, '')}`;
+  const codeNote = app.downloaderCodeNote ? ` (${app.downloaderCodeNote[lang]})` : '';
 
   if (lang === 'pt-BR') {
     if (device === 'android') {
       return [
-        `Toque no botão verde "Baixar APK Direto" acima para abrir a página de download e salvar o arquivo ${filename} (${app.size}).`,
-        'Confira a assinatura SHA-256 exibida abaixo antes de instalar para garantir a integridade do pacote.',
-        'No seu smartphone Android, acesse Configurações > Segurança (ou Privacidade) e ative "Instalar apps desconhecidos" para o navegador ou gerenciador de arquivos utilizado.',
-        `Abra a pasta Downloads, toque sobre ${filename} e confirme em "Instalar" para concluir a configuração do ${app.shortName} v${app.version}.`,
+        `Toque no botão verde acima para abrir a página de fontes oficiais verificadas de ${app.shortName} (Google Play, F-Droid, GitHub Releases ou site oficial de ${app.developer}).`,
+        'Se optar pelo arquivo APK oficial fora da Play Store, confira a arquitetura compatível e valide a assinatura SHA-256 antes de instalar.',
+        'No smartphone Android, acesse Configurações > Segurança (ou Privacidade) e ative "Instalar apps desconhecidos" apenas para o navegador ou gerenciador utilizado.',
+        `Abra o instalador oficial baixado e confirme em "Instalar" para concluir a configuração do ${app.shortName} v${app.version}.`,
       ];
     }
     if (device === 'tvbox') {
       return [
-        `Método 1 (Código Downloader): na TV Box ou Android TV, instale o app gratuito "Downloader by AFTVnews", ative "Instalar apps desconhecidos" para ele em Configurações > Segurança e Restrições, digite o código ${app.downloaderCode} no campo URL e pressione "Go".`,
-        `Método 2 (Pen Drive USB ou Wi-Fi local): copie ${filename} para um pen drive FAT32 (ou envie do celular usando o app Send Files to TV) e abra o instalador pelo gerenciador de arquivos da TV Box.`,
+        hasCode
+          ? `Método 1 (Código Downloader): na TV Box ou Android TV, instale o app gratuito "Downloader by AFTVnews", ative "Instalar apps desconhecidos" para ele em Configurações > Segurança e Restrições, digite o código ${app.downloaderCode}${codeNote} no campo URL e pressione "Go".`
+          : `Método 1 (Downloader com URL oficial): na TV Box ou Android TV, abra o app gratuito "Downloader by AFTVnews", ative "Instalar apps desconhecidos" para ele nas configurações e digite a URL oficial ${officialUrl} no campo de endereço.`,
+        `Método 2 (Pen Drive USB ou Wi-Fi local): baixe o instalador oficial no computador ou celular, copie ${filename} para um pen drive FAT32 (ou envie usando Send Files to TV / LocalSend) e abra pelo gerenciador de arquivos da TV Box.`,
         `Método 3 (ADB via PC): ative a Depuração USB/Rede nas Opções do Desenvolvedor da TV Box, conecte via terminal com \`adb connect IP_DA_TV:5555\` e execute \`adb install ${filename}\`.`,
         `Conclua a instalação e abra o ${app.shortName} v${app.version} diretamente na tela inicial da sua TV Box com suporte ao controle remoto.`,
       ];
     }
     return [
-      'No Amazon Fire TV Stick, vá em Configurações > Meu Fire TV > Opções para desenvolvedores (se não aparecer, abra "Informações" e clique 7 vezes no nome do Fire TV Stick) e ative "Depuração ADB" e "Instalar aplicativos desconhecidos".',
-      `Método 1 (Código Downloader): instale o app gratuito "Downloader" na Amazon Appstore, ative a permissão de apps desconhecidos para ele, digite o código ${app.downloaderCode} (ou ${app.shortUrl}) e clique em "Go".`,
-      `Método 2 (ADB pelo computador): descubra o endereço IP em Configurações > Meu Fire TV > Informações > Rede, conecte-se com \`adb connect IP_DO_FIRESTICK:5555\` e envie o pacote com \`adb install ${filename}\`.`,
-      `Método 3 (Cabo USB OTG): com um adaptador OTG e pen drive FAT32, transfira ${filename} para o armazenamento interno e instale pelo gerenciador de arquivos.`,
+      'No Amazon Fire TV Stick, vá em Configurações > Meu Fire TV > Opções para desenvolvedores (se não aparecer, abra "Informações" e clique 7 vezes no nome do Fire TV Stick) e ative "Instalar aplicativos desconhecidos".',
+      hasCode
+        ? `Método 1 (Código Downloader): instale o app gratuito "Downloader" na Amazon Appstore, ative a permissão de apps desconhecidos para ele, digite o código ${app.downloaderCode} (${app.shortUrl}${codeNote}) e clique em "Go".`
+        : `Método 1 (Loja Oficial ou Downloader): verifique se o aplicativo está disponível na Amazon Appstore ou abra o app "Downloader" e acesse diretamente a fonte oficial ${officialUrl}.`,
+      `Método 2 (ADB pelo computador): descubra o endereço IP em Configurações > Meu Fire TV > Informações > Rede, conecte-se com \`adb connect IP_DO_FIRESTICK:5555\` e envie o pacote oficial com \`adb install ${filename}\`.`,
+      `Método 3 (Cabo USB OTG): com um adaptador OTG e pen drive FAT32, transfira o instalador oficial para o armazenamento interno e instale pelo gerenciador de arquivos.`,
     ];
   }
 
   if (lang === 'es') {
     if (device === 'android') {
       return [
-        `Pulsa el botón verde "Descargar APK" arriba para obtener el archivo ${filename} (${app.size}) y comprueba el hash SHA-256.`,
+        `Pulsa el botón verde arriba para abrir las fuentes oficiales verificadas de ${app.shortName} (Google Play, F-Droid, GitHub Releases o sitio oficial de ${app.developer}).`,
+        'Si descargas el APK oficial fuera de Play Store, comprueba la arquitectura y valida el hash SHA-256.',
         'En tu celular Android, entra a Ajustes > Seguridad y activa "Instalar apps desconocidas" para tu navegador.',
-        `Abre la carpeta Descargas y toca el archivo ${filename}.`,
-        `Pulsa "Instalar" y espera unos segundos para abrir ${app.shortName} v${app.version}.`,
+        `Abre el instalador oficial descargado y pulsa "Instalar" para abrir ${app.shortName} v${app.version}.`,
       ];
     }
     if (device === 'tvbox') {
       return [
-        `Método 1 (Código Downloader): instala "Downloader by AFTVnews", habilita fuentes desconocidas en Ajustes, escribe el código ${app.downloaderCode} y selecciona "Go".`,
-        `Método 2 (USB / Wi-Fi local): copia ${filename} en una memoria USB FAT32 o envíalo con Send Files to TV e instálalo desde el gestor de archivos.`,
+        hasCode
+          ? `Método 1 (Código Downloader): instala "Downloader by AFTVnews", habilita fuentes desconocidas en Ajustes, escribe el código ${app.downloaderCode}${codeNote} y selecciona "Go".`
+          : `Método 1 (Downloader con URL oficial): abre "Downloader by AFTVnews", habilita fuentes desconocidas e ingresa la URL oficial ${officialUrl}.`,
+        `Método 2 (USB / Wi-Fi local): descarga el APK oficial, cópialo en una memoria USB FAT32 o envíalo con Send Files to TV e instálalo desde el gestor de archivos.`,
         `Método 3 (ADB): activa la depuración ADB en tu TV Box y ejecuta \`adb connect IP:5555\` seguido de \`adb install ${filename}\`.`,
       ];
     }
     return [
-      'En Fire TV Stick entra en Configuración > Mi Fire TV > Opciones para desarrolladores y activa "Depuración ADB" e "Instalar apps desconocidas".',
-      `Método 1 (Downloader): ingresa el código ${app.downloaderCode} en la app Downloader y confirma la instalación de ${app.shortName}.`,
+      'En Fire TV Stick entra en Configuración > Mi Fire TV > Opciones para desarrolladores y activa "Instalar apps desconocidas".',
+      hasCode
+        ? `Método 1 (Downloader): ingresa el código ${app.downloaderCode}${codeNote} en la app Downloader y confirma la instalación de ${app.shortName}.`
+        : `Método 1 (Tienda oficial o Downloader): instálalo desde Amazon Appstore o ingresa la URL oficial ${officialUrl} en la app Downloader.`,
       `Método 2 (ADB / USB OTG): conecta desde tu PC con \`adb connect IP:5555\` y ejecuta \`adb install ${filename}\`, o usa un adaptador USB OTG.`,
     ];
   }
@@ -91,23 +102,27 @@ function getInstallSteps(app: AppEntry, device: DeviceTab, lang: Language): stri
   // English
   if (device === 'android') {
     return [
-      `Tap the green "Direct APK Download" button above to save ${filename} (${app.size}) and verify its SHA-256 checksum.`,
+      `Tap the green button above to open verified official download sources for ${app.shortName} (Google Play, F-Droid, GitHub Releases, or ${app.developer}'s official website).`,
+      'When sideloading an official APK release, verify the matching CPU architecture and SHA-256 checksum.',
       'On your Android phone, open Settings > Security & Privacy and enable "Install unknown apps" for your browser.',
-      `Open your Downloads folder and tap ${filename}.`,
-      `Tap "Install" and launch ${app.shortName} v${app.version} from your app drawer.`,
+      `Open the official downloaded installer and tap "Install" to launch ${app.shortName} v${app.version}.`,
     ];
   }
   if (device === 'tvbox') {
     return [
-      `Method 1 (Downloader Code): install "Downloader by AFTVnews", grant Install Unknown Apps in Settings, type code ${app.downloaderCode}, and select "Go".`,
-      `Method 2 (USB Drive / Local Wi-Fi): copy ${filename} onto a FAT32 USB drive (or send it via Send Files to TV) and open it with your TV Box file manager.`,
+      hasCode
+        ? `Method 1 (Downloader Code): install "Downloader by AFTVnews", grant Install Unknown Apps in Settings, type code ${app.downloaderCode}${codeNote}, and select "Go".`
+        : `Method 1 (Downloader with Official URL): open "Downloader by AFTVnews", grant Install Unknown Apps in Settings, and enter the official URL ${officialUrl}.`,
+      `Method 2 (USB Drive / Local Wi-Fi): download the official APK on a PC or phone, copy it onto a FAT32 USB drive (or send via Send Files to TV / LocalSend), and open it with your TV Box file manager.`,
       `Method 3 (ADB): enable ADB Debugging in Developer Options, connect with \`adb connect TV_IP:5555\`, and run \`adb install ${filename}\`.`,
     ];
   }
   return [
-    'On Amazon Fire TV Stick, open Settings > My Fire TV > Developer Options (click your device name 7 times under About if hidden) and enable ADB Debugging and Install Unknown Apps.',
-    `Method 1 (Downloader Code): open the free Downloader app, enter ${app.downloaderCode} (or ${app.shortUrl}), press "Go", and confirm installation.`,
-    `Method 2 (ADB / USB OTG): run \`adb connect FIRESTICK_IP:5555\` then \`adb install ${filename}\` from your PC, or sideload from a FAT32 drive using a USB OTG cable.`,
+    'On Amazon Fire TV Stick, open Settings > My Fire TV > Developer Options (click your device name 7 times under About if hidden) and enable Install Unknown Apps.',
+    hasCode
+      ? `Method 1 (Downloader Code): open the free Downloader app, enter ${app.downloaderCode} (${app.shortUrl}${codeNote}), press "Go", and confirm installation.`
+      : `Method 1 (Official Store or Downloader): install from the Amazon Appstore when available, or enter the official source URL ${officialUrl} inside Downloader.`,
+    `Method 2 (ADB / USB OTG): run \`adb connect FIRESTICK_IP:5555\` then \`adb install ${filename}\` from your PC, or sideload the official APK from a FAT32 drive using a USB OTG cable.`,
   ];
 }
 
@@ -182,12 +197,17 @@ export function AppDetailPage() {
     return <NotFoundPage />;
   }
 
+  const hasVerifiedDownloaderCode = Boolean(app.downloaderCode.trim());
+  const downloaderCopyTarget = hasVerifiedDownloaderCode
+    ? app.downloaderCode
+    : `https://${app.shortUrl.replace(/^https?:\/\//i, '')}`;
+
   const handleCopyDownloader = async () => {
     try {
-      await navigator.clipboard.writeText(app.downloaderCode);
+      await navigator.clipboard.writeText(downloaderCopyTarget);
     } catch {
       const ta = document.createElement('textarea');
-      ta.value = app.downloaderCode;
+      ta.value = downloaderCopyTarget;
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
@@ -372,18 +392,33 @@ export function AppDetailPage() {
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-slate-800 rounded-xl p-4 sm:p-5">
               <div className="sm:col-span-5">
                 <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  {t.appDetail.downloaderCodeLabel}
+                  {hasVerifiedDownloaderCode
+                    ? t.appDetail.downloaderCodeLabel
+                    : 'Método oficial no Downloader'}
                 </div>
-                <div className="mt-1 font-mono text-3xl font-extrabold tracking-widest text-emerald-700 dark:text-emerald-400 tabular-nums">
-                  {app.downloaderCode}
-                </div>
+                {hasVerifiedDownloaderCode ? (
+                  <>
+                    <div className="mt-1 font-mono text-3xl font-extrabold tracking-widest text-emerald-700 dark:text-emerald-400 tabular-nums">
+                      {app.downloaderCode}
+                    </div>
+                    {app.downloaderCodeNote && (
+                      <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-snug">
+                        {app.downloaderCodeNote[lang]}
+                      </p>
+                    )}
+                  </>
+                ) : (
+                  <div className="mt-1 text-sm font-bold text-slate-900 dark:text-white">
+                    Sem código curto numérico — use a URL oficial ao lado
+                  </div>
+                )}
               </div>
 
               <div className="sm:col-span-4 sm:border-l sm:border-slate-200 sm:dark:border-slate-800 sm:pl-4">
                 <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  {t.appDetail.shortUrlLabel}
+                  {hasVerifiedDownloaderCode ? t.appDetail.shortUrlLabel : 'URL Oficial Verificada'}
                 </div>
-                <div className="mt-1 font-mono text-sm font-semibold text-slate-800 dark:text-slate-200 truncate">
+                <div className="mt-1 font-mono text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 truncate">
                   {app.shortUrl}
                 </div>
               </div>
@@ -406,7 +441,7 @@ export function AppDetailPage() {
                   ) : (
                     <>
                       <Copy className="w-4 h-4" aria-hidden="true" />
-                      <span>{t.appDetail.copyCodeBtn}</span>
+                      <span>{hasVerifiedDownloaderCode ? t.appDetail.copyCodeBtn : 'Copiar URL'}</span>
                     </>
                   )}
                 </button>

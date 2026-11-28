@@ -9,6 +9,7 @@ import { formatIsoDate } from '../data/translations.ts';
 import {
   buildOrganizationSchema,
   buildWebsiteSchema,
+  HOME_SEO_DESCRIPTION,
   HOME_SEO_TITLE,
   SITE_URL,
   useSEO,
@@ -59,13 +60,13 @@ export function HomePage() {
   }, [urlCat]);
 
   const seoJsonLd = useMemo(
-    () => [buildOrganizationSchema(SITE_URL), buildWebsiteSchema(SITE_URL, t.hero.subtitle)],
-    [t.hero.subtitle]
+    () => [buildOrganizationSchema(SITE_URL), buildWebsiteSchema(SITE_URL, HOME_SEO_DESCRIPTION)],
+    []
   );
 
   useSEO({
     title: HOME_SEO_TITLE,
-    description: t.hero.subtitle,
+    description: HOME_SEO_DESCRIPTION,
     path: '/',
     lang: 'pt-BR',
     jsonLd: seoJsonLd,
@@ -348,7 +349,7 @@ export function HomePage() {
                             <Hash className="w-3 h-3 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                             <span>{t.catalog.downloaderLabel}:</span>
                             <strong className="text-emerald-700 dark:text-emerald-400">
-                              {app.downloaderCode}
+                              {app.downloaderCode || 'URL oficial'}
                             </strong>
                           </span>
                           <span className="tabular-nums text-[11px] text-slate-400">

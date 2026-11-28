@@ -181,7 +181,7 @@ export function CategoryPage() {
                       <Hash className="w-3 h-3 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                       <span>Downloader:</span>
                       <strong className="text-emerald-700 dark:text-emerald-400">
-                        {app.downloaderCode}
+                        {app.downloaderCode || 'URL oficial'}
                       </strong>
                     </div>
                   </div>

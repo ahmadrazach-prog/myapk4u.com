@@ -44,7 +44,7 @@ export interface MirrorServer {
 export interface OfficialSourceLink {
   label: string;
   url: string;
-  kind: 'github' | 'fdroid' | 'play' | 'amazon' | 'website';
+  kind: 'github' | 'fdroid' | 'play' | 'amazon' | 'website' | 'direct';
 }
 
 export type AppGlyph =
@@ -72,7 +72,7 @@ export interface AppEntry {
   language?: Language;
   primaryLanguage?: Language;
   lastUpdatedLabel?: string;
-  dateModified?: string; // ISO YYYY-MM-DD
+  dateModified?: string; // ISO YYYY-MM-DD (only when verified)
   seoTitle?: LocalizedText;
   metaDescription?: LocalizedText;
   relatedSlugs?: string[];
@@ -88,8 +88,9 @@ export interface AppEntry {
   license: LocalizedText;
   devices: DeviceType[];
   testedDevices: string[];
-  downloaderCode: string;
-  shortUrl: string;
+  downloaderCode: string; // Empty string when no verified official short code exists
+  downloaderCodeNote?: LocalizedText;
+  shortUrl: string; // Verified official URL or aftv.news short URL
   sha256: string;
   officialLinks?: OfficialSourceLink[];
   iconStyle: {
@@ -116,4 +117,5 @@ export interface CategoryInfo {
   metaDescription: string;
   h1: string;
   introParagraphs: [string, string];
+  lastModified?: string; // ISO YYYY-MM-DD (set only when verified)
 }

@@ -6,17 +6,21 @@ import { getGuideBySlug, GUIDES } from '../data/guides.ts';
 import { getTrustPageBySlug } from '../data/trustPages.ts';
 import { getCurrentMonthYear, TRANSLATIONS } from '../data/translations.ts';
 
+import { MYAPK4U_MOBILE_APP } from '../data/mobileApp.ts';
+
 export const SITE_NAME = 'MyAPK4U';
 export const SITE_DOMAIN = 'myapk4u.com';
 export const SITE_URL = 'https://myapk4u.com';
-export const SITE_LASTMOD = '2026-11-25';
-export const HOME_SEO_TITLE = 'MyAPK4U — Apps Android, TV Box e Guias de Instalação';
+export const HOME_VERIFIED_LASTMOD = '2026-11-28';
+export const HOME_SEO_TITLE = 'MyAPK4U — Baixar APK Grátis para Android, TV Box e Fire TV';
+export const HOME_SEO_DESCRIPTION =
+  'Encontre aplicativos Android gratuitos para TV Box e Fire TV Stick, consulte fontes oficiais de download e siga nossos guias de instalação em português.';
 export const GUIDES_HUB_TITLE = 'Guias Técnicos de APK, TV Box e Fire TV Stick | MyAPK4U';
 export const GUIDES_HUB_DESCRIPTION =
   'Tutoriais práticos em português para instalar APKs no Fire TV Stick e TV Box sem Play Store, conferir hash SHA-256, resolver erro ao analisar pacote e atualizar apps open-source.';
-export const MOBILE_APP_PAGE_TITLE = 'Baixar App MyAPK4U (Android APK e iPhone/iOS) | MyAPK4U';
+export const MOBILE_APP_PAGE_TITLE = 'Instalar Web App MyAPK4U (Android e iOS via PWA) | MyAPK4U';
 export const MOBILE_APP_PAGE_DESCRIPTION =
-  'Baixe o aplicativo oficial MyAPK4U v1.0.0 para Android (APK direto com SHA-256) ou instale no iPhone e iPad via Safari para acessar códigos Downloader e guias offline.';
+  'Instale o Web App oficial MyAPK4U (PWA) no Android (Chrome/Edge) ou no iPhone e iPad via Safari para consultar fontes oficiais de download, códigos Downloader e guias offline.';
 
 export interface SEOConfig {
   title: string;
@@ -187,7 +191,7 @@ export function buildSoftwareAppSchema(
     operatingSystem: `${app.minAndroid}, Android TV, Fire OS`,
     applicationCategory: categoryMap[app.category] || 'MultimediaApplication',
     softwareVersion: app.version,
-    dateModified: SITE_LASTMOD,
+    ...(app.dateModified ? { dateModified: app.dateModified } : {}),
     fileSize: app.size,
     url: `${origin}/app/${app.slug}`,
     description: app.metaDescription?.[lang] || app.summary[lang],
@@ -261,7 +265,7 @@ export function buildOrganizationSchema(origin: string = SITE_URL): Record<strin
  */
 export function buildWebsiteSchema(
   origin: string = SITE_URL,
-  description: string = TRANSLATIONS['pt-BR'].hero.subtitle
+  description: string = HOME_SEO_DESCRIPTION
 ): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
@@ -290,7 +294,6 @@ export function buildGuidesHubSchema(origin: string = SITE_URL): Record<string, 
     description: GUIDES_HUB_DESCRIPTION,
     url: `${origin}/guias/`,
     inLanguage: 'pt-BR',
-    dateModified: SITE_LASTMOD,
     mainEntity: {
       '@type': 'ItemList',
       itemListElement: GUIDES.map((guide, idx) => ({
@@ -305,6 +308,7 @@ export function buildGuidesHubSchema(origin: string = SITE_URL): Record<string, 
 
 /**
  * Builds Schema.org HowTo JSON-LD for technical tutorial pages (/guias/<slug>).
+ * Emits dateModified only when verifiedLastModified is present.
  */
 export function buildHowToSchema(
   guide: GuideEntry,
@@ -317,7 +321,7 @@ export function buildHowToSchema(
     description: guide.metaDescription,
     inLanguage: 'pt-BR',
     totalTime: guide.totalTimeIso,
-    dateModified: SITE_LASTMOD,
+    ...(guide.verifiedLastModified ? { dateModified: guide.verifiedLastModified } : {}),
     url: `${origin}/guias/${guide.slug}`,
     step: guide.steps.map((step, idx) => ({
       '@type': 'HowToStep',
@@ -348,21 +352,19 @@ export function buildGuideFAQSchema(guide: GuideEntry): Record<string, unknown> 
 }
 
 /**
- * Builds Schema.org SoftwareApplication JSON-LD for the dedicated /baixar-app page.
+ * Builds Schema.org WebApplication JSON-LD for the dedicated /baixar-app PWA page.
  */
 export function buildMobileAppPageSchema(origin: string = SITE_URL): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
+    '@type': 'WebApplication',
     name: 'MyAPK4U',
-    alternateName: 'MyAPK4U App',
+    alternateName: 'MyAPK4U Web App (PWA)',
     applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'Android 7.0+, Android TV, Fire OS, iOS (Safari Web App)',
-    softwareVersion: '1.0.0',
-    fileSize: '4.8 MB',
-    dateModified: SITE_LASTMOD,
+    operatingSystem: 'Android (Chrome / Edge PWA), iOS / iPadOS (Safari Web App)',
+    browserRequirements: 'Requer navegador moderno com suporte a Progressive Web App (PWA)',
+    dateModified: MYAPK4U_MOBILE_APP.verifiedLastModified,
     url: `${origin}/baixar-app`,
-    downloadUrl: `${origin}/downloads/myapk4u-app.apk`,
     installUrl: `${origin}/baixar-app`,
     inLanguage: 'pt-BR',
     description: MOBILE_APP_PAGE_DESCRIPTION,
@@ -397,14 +399,14 @@ export function buildHeadMarkupForRoute(
   const { month, year } = getCurrentMonthYear(lang);
 
   let title = HOME_SEO_TITLE;
-  let description = TRANSLATIONS['pt-BR'].hero.subtitle;
+  let description = HOME_SEO_DESCRIPTION;
   let ogType: 'website' | 'article' = 'website';
   let noIndex = false;
   let schemas: Record<string, unknown>[] = [];
 
   if (pathNoTrailing === '/') {
     title = HOME_SEO_TITLE;
-    description = TRANSLATIONS['pt-BR'].hero.subtitle;
+    description = HOME_SEO_DESCRIPTION;
     schemas = [
       buildOrganizationSchema(cleanOrigin),
       buildWebsiteSchema(cleanOrigin, description),
@@ -516,7 +518,7 @@ export function buildHeadMarkupForRoute(
       buildMobileAppPageSchema(cleanOrigin),
       buildBreadcrumbSchema([
         { name: 'Início', url: `${cleanOrigin}/` },
-        { name: 'Baixar App', url: `${cleanOrigin}/baixar-app` },
+        { name: 'Instalar Web App', url: `${cleanOrigin}/baixar-app` },
       ]),
     ];
   } else {
