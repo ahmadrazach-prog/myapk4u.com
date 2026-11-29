@@ -16,6 +16,7 @@ export interface TrustPageDefinition {
   h1: string;
   subtitle: string;
   lastUpdated: string;
+  verifiedLastModified?: string;
   sections: TrustSection[];
 }
 
@@ -25,13 +26,14 @@ export const TRUST_PAGES: Record<TrustPageSlug, TrustPageDefinition> = {
     path: '/sobre',
     navLabel: 'Sobre Nós',
     breadcrumbLabel: 'Sobre Nós',
-    seoTitle: 'Sobre Nós — Metodologia de Testes e Equipe | MyAPK4U',
+    seoTitle: 'Sobre Nós — Metodologia Editorial e Equipe | MyAPK4U',
     metaDescription:
-      'Conheça o MyAPK4U, nossa metodologia independente de testes em celulares Android, TV Box e Fire TV Stick, e o compromisso editorial com transparência técnica.',
+      'Conheça o MyAPK4U, nossa metodologia editorial baseada em documentação oficial de desenvolvedores e o compromisso com transparência técnica.',
     h1: 'Sobre o MyAPK4U',
     subtitle:
       'Portal independente dedicado à documentação técnica, guias de instalação e catálogos informativos de aplicativos Android, TV Box e Fire TV Stick no Brasil.',
-    lastUpdated: '2026-11-25',
+    lastUpdated: '2026-11-28',
+    verifiedLastModified: '2026-11-28',
     sections: [
       {
         heading: 'Nossa Missão Editorial',
@@ -41,21 +43,17 @@ export const TRUST_PAGES: Record<TrustPageSlug, TrustPageDefinition> = {
         ],
       },
       {
-        heading: 'Metodologia de Testes em Smartphones Android e TV Box',
+        heading: 'Nossa metodologia editorial',
         paragraphs: [
-          'Antes de publicar ou atualizar qualquer guia e ficha técnica no MyAPK4U, executamos uma bateria padronizada de verificações em hardware físico e ambientes controlados para garantir que as instruções funcionem na prática.',
-        ],
-        bullets: [
-          'Smartphones Android (Android 10 ao Android 15): conferimos o fluxo real de instalação fora da Play Store, permissões solicitadas, abertura inicial e consumo médio de armazenamento em aparelhos intermediários e de entrada.',
-          'TV Box, Android TV e Amazon Fire TV Stick: validamos a navegação completa usando exclusivamente o controle remoto direcional (D-pad), a legibilidade da interface em telas 1080p/4K e a compatibilidade com o fluxo do aplicativo Downloader by AFTVnews.',
-          'Documentação de Integridade: registramos versão exata, nome do pacote, arquitetura da CPU e checksum SHA-256 para que cada leitor possa validar o arquivo antes de prosseguir com a instalação no próprio dispositivo.',
-          'Revisão Periódica de Versões: revisamos periodicamente nosso catálogo para atualizar requisitos de Android, corrigir instruções desatualizadas e manter o histórico de compilações anteriores para aparelhos mais antigos.',
+          'O MyAPK4U pesquisa aplicativos Android utilizando documentação dos desenvolvedores, informações oficiais de lançamento e fontes de distribuição reconhecidas.',
+          'Nossa equipe revisa informações sobre funcionalidades, requisitos de sistema, compatibilidade declarada e instruções de instalação antes de publicar ou atualizar o conteúdo.',
+          'As informações de compatibilidade são baseadas nas fontes consultadas e não representam necessariamente testes realizados em dispositivos físicos. Recomendamos verificar os requisitos e as informações mais recentes diretamente com o desenvolvedor antes da instalação.',
         ],
       },
       {
         heading: 'Perfil Editorial',
         paragraphs: [
-          'Rafael Mendes — Editor Técnico Android & TV Box: especialista em sistemas embarcados Android, dispositivos de mídia doméstica (Android TV, Google TV e Fire OS) e documentação técnica voltada ao consumidor brasileiro. Com mais de oito anos acompanhando o ecossistema móvel e hardware de TV Box, coordena a revisão das fichas técnicas, testes de compatibilidade com controles remotos e atualização dos guias passo a passo publicados no MyAPK4U.',
+          'Rafael Mendes — Editor Técnico Android & TV Box: especialista em sistemas embarcados Android, dispositivos de mídia doméstica (Android TV, Google TV e Fire OS) e documentação técnica voltada ao consumidor brasileiro. Com mais de oito anos acompanhando o ecossistema móvel e hardware de TV Box, coordena a revisão das fichas técnicas, a conferência de compatibilidade declarada em fontes oficiais e a atualização dos guias passo a passo publicados no MyAPK4U.',
           'O MyAPK4U é um projeto editorial independente e não possui vínculo comercial, societário ou de representação oficial com desenvolvedores de aplicativos ou fabricantes de hardware citados nas páginas informativas.',
         ],
       },

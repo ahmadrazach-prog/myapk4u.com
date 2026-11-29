@@ -138,7 +138,7 @@ async function createServer() {
         MYAPK4U_MOBILE_APP.verifiedLastModified
       ),
       ...TRUST_PAGE_LIST.map((page) =>
-        buildUrlEntry(`${baseUrl}${page.path}`, 'monthly', '0.5')
+        buildUrlEntry(`${baseUrl}${page.path}`, 'monthly', '0.5', page.verifiedLastModified)
       ),
     ];
 

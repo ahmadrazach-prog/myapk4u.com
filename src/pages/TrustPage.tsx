@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  BookOpen,
   CheckCircle2,
   ChevronRight,
   Mail,
   Scale,
   Send,
-  Smartphone,
-  Tv,
+  ShieldCheck,
   UserCheck,
 } from 'lucide-react';
 import { TRUST_PAGES, TRUST_PAGE_LIST, type TrustPageSlug } from '../data/trustPages.ts';
@@ -98,34 +98,34 @@ export function TrustPage({ slug }: TrustPageProps) {
             </p>
           </header>
 
-          {/* Editorial & Testing Highlights on /sobre */}
+          {/* Editorial Methodology Highlights on /sobre */}
           {slug === 'sobre' && (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <Smartphone className="w-5 h-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                <BookOpen className="w-5 h-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                 <div className="mt-2 text-sm font-bold text-slate-900 dark:text-white">
-                  Testes em Smartphones
+                  Fontes Oficiais
                 </div>
                 <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Validação real de instalação, permissões e requisitos em Android 10 ao 15.
+                  Pesquisa baseada em documentação dos desenvolvedores e notas oficiais de lançamento.
                 </p>
               </div>
               <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <Tv className="w-5 h-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                 <div className="mt-2 text-sm font-bold text-slate-900 dark:text-white">
-                  Hardware TV Box & Fire OS
+                  Revisão Editorial
                 </div>
                 <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Verificação de navegação por controle remoto (D-pad) e fluxo via app Downloader.
+                  Conferência de funcionalidades, requisitos, compatibilidade declarada e instruções.
                 </p>
               </div>
               <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
                 <UserCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                 <div className="mt-2 text-sm font-bold text-slate-900 dark:text-white">
-                  Editoria Independente
+                  Transparência Técnica
                 </div>
                 <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Sem notas fabricadas ou selos enganosos; foco em dados técnicos e SHA-256.
+                  Sem notas fabricadas ou selos enganosos; confira requisitos atuais com o desenvolvedor.
                 </p>
               </div>
             </div>

@@ -83,7 +83,7 @@ function buildSitemapXml(origin: string): string {
       MYAPK4U_MOBILE_APP.verifiedLastModified
     ),
     ...TRUST_PAGE_LIST.map((page) =>
-      buildEntry(`${origin}${page.path}`, 'monthly', '0.5')
+      buildEntry(`${origin}${page.path}`, 'monthly', '0.5', page.verifiedLastModified)
     ),
   ];
 
