@@ -1,0 +1,36 @@
+	# --- MyAPK4U SEO rebuild: legacy URL handling (added by deploy.sh) ---
+	# Old modded / unofficial app pages -> 410 Gone
+	@gone path_regexp gone ^(/es)?/(app|download)/(spotify-premium-apk|unitv-apk|youcine-apk|tv-express-apk|redplay-apk|my-family-cinema-mfc-apk|eppi-cinema-apk|futemax-tv-apk|magis-tv-apk|xuper-tv-apk)/?$
+	header @gone X-Robots-Tag "noindex"
+	respond @gone "410 Gone" 410
+
+	# Old ?categoria= URLs -> new category pages
+	@cat1 query categoria=streaming-tv
+	redir @cat1 /categoria/streaming-oficial/ 301
+	@cat2 query categoria=musica-audio
+	redir @cat2 /categoria/players-de-midia/ 301
+	@cat3 query categoria=tvbox-smarttv
+	redir @cat3 /categoria/tv-box-fire-stick/ 301
+	@cat4 query categoria=ferramentas
+	redir @cat4 /categoria/codigo-aberto/ 301
+
+	# Old ?lang=es URLs -> real Spanish URLs
+	@langes_home {
+		path /
+		query lang=es
+	}
+	redir @langes_home /es/ 301
+	@langes_app {
+		path_regexp langapp ^/app/([^/]+)$
+		query lang=es
+	}
+	redir @langes_app /es/app/{re.langapp.1} 301
+	@langother query lang=*
+	redir @langother {path} 301
+
+	# Trailing-slash pages keep their slash
+	redir /es /es/ 301
+	redir /guias /guias/ 301
+	@cat_noslash path_regexp catslash ^/categoria/[^/]+$
+	redir @cat_noslash {path}/ 301
+	# --- end of MyAPK4U SEO rebuild rules ---
