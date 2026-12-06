@@ -15,6 +15,10 @@ import { APPS } from '../src/data/apps.ts';
 // slug -> direct URL of the exact APK matching app.version in src/data/apps.ts
 const OFFICIAL_FILES: Record<string, string> = {
   'f-droid-apk': 'https://f-droid.org/F-Droid.apk',
+  'newpipe-apk': 'https://github.com/TeamNewPipe/NewPipe/releases/download/v0.29.3/NewPipe_v0.29.3.apk',
+  'jellyfin-android-tv-apk': 'https://github.com/jellyfin/jellyfin-androidtv/releases/download/v0.20.1/jellyfin-androidtv-v0.20.1-release.apk',
+  'kodi-apk': 'https://mirrors.kodi.tv/releases/android/arm64-v8a/kodi-21.3-Omega-arm64-v8a.apk',
+  'vlc-for-android-apk': 'https://get.videolan.org/vlc-android/3.7.1/VLC-Android-3.7.1-arm64-v8a.apk',
 };
 
 const OUT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src/data/verifiedHashes.ts');
