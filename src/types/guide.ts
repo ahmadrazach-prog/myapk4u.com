@@ -22,6 +22,7 @@ export interface GuideEntry {
   title: string;
   shortTitle: string;
   seoTitle: string;
+  h1?: string; // optional on-page heading when it should differ from `title`/seoTitle
   metaDescription: string;
   categoryLabel: string;
   readingTimeMinutes: number;

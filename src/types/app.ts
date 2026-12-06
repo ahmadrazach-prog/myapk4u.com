@@ -87,11 +87,10 @@ export interface AppEntry {
   lastUpdated: string; // ISO YYYY-MM-DD
   license: LocalizedText;
   devices: DeviceType[];
-  testedDevices: string[];
+  testedDevices: string[]; // leave empty unless the devices were really tested
   downloaderCode: string; // Empty string when no verified official short code exists
   downloaderCodeNote?: LocalizedText;
   shortUrl: string; // Verified official URL or aftv.news short URL
-  sha256: string;
   officialLinks?: OfficialSourceLink[];
   iconStyle: {
     bgFrom: string;

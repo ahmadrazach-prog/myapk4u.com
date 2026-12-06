@@ -1,19 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link as RouterLink, useLocation } from 'react-router-dom';
+import { Link } from './LocLink.tsx';
+import { LAUNCHED_LANGS, isTranslatedRoute, localizePath, stripLangPrefix } from '../utils/lang.ts';
 import { ChevronDown, Menu, Moon, Search, Smartphone, Sun, X } from 'lucide-react';
 import { CATEGORIES } from '../data/apps.ts';
 import { useAppContext } from '../context/AppContext.tsx';
 import type { Language } from '../types/app.ts';
 import { SearchBar } from './SearchBar.tsx';
 
-const LANG_OPTIONS: Array<{ code: Language; label: string }> = [
-  { code: 'pt-BR', label: 'BR' },
-  { code: 'es', label: 'ES' },
-  { code: 'en', label: 'EN' },
-];
+const LANG_LABELS: Partial<Record<Language, string>> = { 'pt-BR': 'BR', es: 'ES' };
 
 export function Header() {
-  const { lang, setLang, theme, toggleTheme, t } = useAppContext();
+  const { lang, theme, toggleTheme, t } = useAppContext();
   const location = useLocation();
   const [catOpen, setCatOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -102,12 +100,14 @@ export function Header() {
               )}
             </div>
 
-            <Link
+            {lang === 'pt-BR' && (
+<Link
               to="/guias/"
               className="text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors whitespace-nowrap shrink-0 py-2"
             >
               Guias
             </Link>
+)}
 
             <Link
               to="/#codigos-downloader"
@@ -125,39 +125,48 @@ export function Header() {
 
         {/* Zone 3: Baixar App CTA + Language Switcher + Theme Toggle + Mobile Triggers */}
         <div className="flex items-center gap-2 shrink-0">
-          <Link
+          {lang === 'pt-BR' && (
+<Link
             to="/baixar-app"
             className="hidden sm:inline-flex items-center gap-1.5 h-10 px-3.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold whitespace-nowrap shrink-0 shadow-xs transition-colors"
           >
             <Smartphone className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Baixar App</span>
           </Link>
+)}
 
-          {/* Language Switcher */}
-          <div
-            role="group"
-            aria-label="Language switcher"
-            className="inline-flex items-center bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-0.5"
-          >
-            {LANG_OPTIONS.map((opt) => {
-              const active = lang === opt.code;
-              return (
-                <button
-                  key={opt.code}
-                  type="button"
-                  onClick={() => setLang(opt.code)}
-                  aria-pressed={active}
-                  className={`px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    active
-                      ? 'bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              );
-            })}
-          </div>
+          {/* Language Switcher: plain links to the equivalent URL, only where a translation exists */}
+          {(() => {
+            const basePath = stripLangPrefix(location.pathname);
+            const options = LAUNCHED_LANGS.filter((code) => isTranslatedRoute(basePath, code));
+            if (options.length < 2) return null;
+            return (
+              <nav
+                aria-label="Language switcher"
+                className="inline-flex items-center bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-0.5"
+              >
+                {options.map((code) => {
+                  const active = lang === code;
+                  return (
+                    <RouterLink
+                      key={code}
+                      to={localizePath(`${basePath}${location.search}${location.hash}`, code)}
+                      hrefLang={code}
+                      lang={code}
+                      aria-current={active ? 'true' : undefined}
+                      className={`px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                        active
+                          ? 'bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 shadow-xs'
+                          : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                      }`}
+                    >
+                      {LANG_LABELS[code]}
+                    </RouterLink>
+                  );
+                })}
+              </nav>
+            );
+          })()}
 
           {/* Theme Toggle */}
           <button
@@ -225,13 +234,15 @@ export function Header() {
             ))}
           </div>
           <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1">
-            <Link
+            {lang === 'pt-BR' && (
+<Link
               to="/guias/"
               onClick={() => setMobileMenuOpen(false)}
               className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors"
             >
               Guias Técnicos
             </Link>
+)}
             <Link
               to="/#codigos-downloader"
               onClick={() => scrollToSection('codigos-downloader')}
@@ -239,7 +250,8 @@ export function Header() {
             >
               {t.nav.downloaderCodes}
             </Link>
-            <Link
+            {lang === 'pt-BR' && (
+<Link
               to="/baixar-app"
               onClick={() => setMobileMenuOpen(false)}
               className="mt-2 flex items-center justify-center gap-2 w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors"
@@ -247,6 +259,7 @@ export function Header() {
               <Smartphone className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Baixar App (Android e iOS)</span>
             </Link>
+)}
           </div>
         </div>
       )}

@@ -189,6 +189,7 @@ export interface UIStrings {
     breadcrumbHome: string;
     h1Prefix: string;
     h1Updated: string;
+    h1Tagline: string;
     developerBy: string;
     verifiedSafe: string;
     downloadDirectCta: string;
@@ -324,6 +325,7 @@ export const TRANSLATIONS: Record<Language, UIStrings> = {
       breadcrumbHome: COMMON_TRANSLATIONS['pt-BR'].home,
       h1Prefix: COMMON_TRANSLATIONS['pt-BR'].download,
       h1Updated: 'Atualizado',
+      h1Tagline: 'ficha técnica, fonte oficial e guia de instalação',
       developerBy: 'Desenvolvedor:',
       verifiedSafe: COMMON_TRANSLATIONS['pt-BR'].verifiedSafe,
       downloadDirectCta: 'Baixar APK Direto',
@@ -457,6 +459,7 @@ export const TRANSLATIONS: Record<Language, UIStrings> = {
       breadcrumbHome: COMMON_TRANSLATIONS.es.home,
       h1Prefix: COMMON_TRANSLATIONS.es.download,
       h1Updated: 'Actualizado',
+      h1Tagline: 'ficha técnica, fuente oficial y guía de instalación',
       developerBy: 'Desarrollador:',
       verifiedSafe: COMMON_TRANSLATIONS.es.verifiedSafe,
       downloadDirectCta: COMMON_TRANSLATIONS.es.downloadApk,
@@ -590,6 +593,7 @@ export const TRANSLATIONS: Record<Language, UIStrings> = {
       breadcrumbHome: COMMON_TRANSLATIONS.en.home,
       h1Prefix: COMMON_TRANSLATIONS.en.download,
       h1Updated: 'Updated',
+      h1Tagline: 'tech specs, official source and install guide',
       developerBy: 'Developer:',
       verifiedSafe: COMMON_TRANSLATIONS.en.verifiedSafe,
       downloadDirectCta: 'Direct APK Download',

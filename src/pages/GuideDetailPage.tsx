@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '../components/LocLink.tsx';
 import {
   ArrowRight,
   BookOpen,
@@ -124,7 +125,7 @@ export function GuideDetailPage() {
             </div>
 
             <h1 className="mt-3 text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
-              {guide.title}
+              {guide.h1 ?? guide.title}
             </h1>
 
             <p className="mt-4 text-base text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -422,8 +423,7 @@ export function GuideDetailPage() {
                   Equipe Editorial MyAPK4U — Especialistas em Android &amp; TV Box
                 </div>
                 <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Tutorial revisado e validado em hardware físico Android, TV Box e Amazon Fire TV
-                  Stick seguindo nossa metodologia editorial independente.
+                  Tutorial revisado com base na documentação e nas fontes oficiais de cada aplicativo.
                 </p>
               </div>
             </div>

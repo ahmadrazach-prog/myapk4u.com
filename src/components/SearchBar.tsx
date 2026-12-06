@@ -1,8 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { Link } from './LocLink.tsx';
 import { Search, X, ArrowUpRight, Hash } from 'lucide-react';
 import { APPS } from '../data/apps.ts';
 import { useAppContext } from '../context/AppContext.tsx';
+import { localizePath } from '../utils/lang.ts';
 import { matchesAppQuery } from '../utils/search.ts';
 import { AppIcon } from './AppIcon.tsx';
 
@@ -70,7 +72,7 @@ export function SearchBar({
     }
     setActiveIndex(-1);
     onSelectComplete?.();
-    navigate(`/app/${slug}`);
+    navigate(localizePath(`/app/${slug}`, lang));
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {

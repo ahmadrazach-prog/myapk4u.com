@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './LocLink.tsx';
 import { Check, Copy, Search, Tv } from 'lucide-react';
 import { APPS } from '../data/apps.ts';
 import { useAppContext } from '../context/AppContext.tsx';

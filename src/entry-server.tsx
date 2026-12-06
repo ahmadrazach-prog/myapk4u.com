@@ -41,9 +41,10 @@ export function renderRoute(
 export function injectPrerenderedHtml(
   template: string,
   headMarkup: string,
-  appHtml: string
+  appHtml: string,
+  lang: Language = 'pt-BR'
 ): string {
-  let output = template.replace(/<html\s+lang="[^"]*"/i, '<html lang="pt-BR"');
+  let output = template.replace(/<html\s+lang="[^"]*"/i, `<html lang="${lang}"`);
 
   const headBlockRegex = /<!--app-head-start-->[\s\S]*?<!--app-head-end-->/;
   if (headBlockRegex.test(output)) {

@@ -265,6 +265,7 @@ export const GUIDES_PART_2: GuideEntry[] = [
   },
   {
     slug: 'como-atualizar-apps-open-source-android-automaticamente',
+    h1: 'Atualizar apps open-source no Android com F-Droid e Obtainium',
     title: 'Como Atualizar Apps Open-Source no Android via F-Droid e Obtainium',
     shortTitle: 'Atualizar Apps Open-Source com F-Droid e Obtainium',
     seoTitle: 'Como Atualizar Apps Open-Source no Android via F-Droid e Obtainium | MyAPK4U',

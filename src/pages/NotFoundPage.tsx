@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LocLink.tsx';
 import { ArrowLeft, Compass, FolderOpen } from 'lucide-react';
 import { CATEGORIES } from '../data/apps.ts';
 import { SITE_NAME, useSEO } from '../utils/seo.ts';

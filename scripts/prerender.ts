@@ -7,6 +7,7 @@ import { TRUST_PAGE_LIST } from '../src/data/trustPages.ts';
 import { MYAPK4U_MOBILE_APP } from '../src/data/mobileApp.ts';
 import { injectPrerenderedHtml, renderRoute } from '../src/entry-server.tsx';
 import { HOME_VERIFIED_LASTMOD, SITE_URL } from '../src/utils/seo.ts';
+import { buildSitemapXml } from '../src/utils/sitemap.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -20,80 +21,6 @@ function resolveSiteOrigin(): string {
     return raw.replace(/\/+$/, '');
   }
   return SITE_URL;
-}
-
-function escapeXml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
-}
-
-function buildSitemapXml(origin: string): string {
-  const buildEntry = (
-    loc: string,
-    changefreq: string,
-    priority: string,
-    lastmod?: string
-  ) => {
-    const safeLoc = escapeXml(loc);
-    return [
-      '  <url>',
-      `    <loc>${safeLoc}</loc>`,
-      ...(lastmod ? [`    <lastmod>${escapeXml(lastmod)}</lastmod>`] : []),
-      `    <changefreq>${changefreq}</changefreq>`,
-      `    <priority>${priority}</priority>`,
-      '  </url>',
-    ].join('\n');
-  };
-
-  const urls = [
-    buildEntry(`${origin}/`, 'daily', '1.0', HOME_VERIFIED_LASTMOD),
-    ...CATEGORIES.map((cat) =>
-      buildEntry(
-        `${origin}/categoria/${encodeURIComponent(cat.slug)}/`,
-        'weekly',
-        '0.8',
-        cat.lastModified
-      )
-    ),
-    ...APPS.map((app) =>
-      buildEntry(
-        `${origin}/app/${encodeURIComponent(app.slug)}`,
-        'weekly',
-        '0.9',
-        app.dateModified
-      )
-    ),
-    buildEntry(`${origin}/guias/`, 'weekly', '0.85'),
-    ...GUIDES.map((guide) =>
-      buildEntry(
-        `${origin}/guias/${encodeURIComponent(guide.slug)}`,
-        'monthly',
-        '0.85',
-        guide.verifiedLastModified
-      )
-    ),
-    buildEntry(
-      `${origin}/baixar-app`,
-      'monthly',
-      '0.8',
-      MYAPK4U_MOBILE_APP.verifiedLastModified
-    ),
-    ...TRUST_PAGE_LIST.map((page) =>
-      buildEntry(`${origin}${page.path}`, 'monthly', '0.5', page.verifiedLastModified)
-    ),
-  ];
-
-  return [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...urls,
-    '</urlset>',
-    '',
-  ].join('\n');
 }
 
 function buildRobotsTxt(origin: string): string {
@@ -216,16 +143,22 @@ function main() {
       outFile: path.join(DIST_DIR, page.slug, 'index.html'),
     })),
     { url: '/404', outFile: path.join(DIST_DIR, '404.html') },
+    // Spanish (phase 1): home + app pages only
+    { url: '/es/', outFile: path.join(DIST_DIR, 'es', 'index.html') },
+    ...APPS.map((app) => ({
+      url: `/es/app/${app.slug}`,
+      outFile: path.join(DIST_DIR, 'es', 'app', app.slug, 'index.html'),
+    })),
   ];
 
   // Clean stale route directories without touching dist/downloads/
-  for (const dirName of ['app', 'categoria', 'download', 'guias', 'baixar-app']) {
+  for (const dirName of ['app', 'categoria', 'download', 'guias', 'baixar-app', 'es']) {
     fs.rmSync(path.join(DIST_DIR, dirName), { recursive: true, force: true });
   }
 
   for (const route of routesToPrerender) {
-    const { appHtml, headMarkup } = renderRoute(route.url, origin);
-    const finalHtml = injectPrerenderedHtml(template, headMarkup, appHtml);
+    const { appHtml, headMarkup, lang } = renderRoute(route.url, origin);
+    const finalHtml = injectPrerenderedHtml(template, headMarkup, appHtml, lang);
     fs.mkdirSync(path.dirname(route.outFile), { recursive: true });
     fs.writeFileSync(route.outFile, finalHtml, 'utf-8');
   }

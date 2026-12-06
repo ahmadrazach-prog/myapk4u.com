@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LocLink.tsx';
 import { ArrowRight, BookOpen, ChevronRight, Clock, Layers, Wrench } from 'lucide-react';
 import { GUIDES } from '../data/guides.ts';
 import { getAppBySlug } from '../data/apps.ts';
@@ -66,8 +66,7 @@ export function GuidesHubPage() {
             Guias Técnicos de Instalação APK, TV Box, Fire TV Stick e Segurança
           </h1>
           <p className="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-            Reunimos tutoriais práticos e aprofundados, testados em aparelhos físicos Android,
-            TV Box e Amazon Fire TV Stick. Cada guia apresenta instruções passo a passo, tabelas
+            Reunimos tutoriais práticos e aprofundados para Android, TV Box e Amazon Fire TV Stick. Cada guia apresenta instruções passo a passo, tabelas
             comparativas, comandos reais de verificação SHA-256 e ADB, além de links diretos para os
             aplicativos oficiais e de código aberto citados.
           </p>

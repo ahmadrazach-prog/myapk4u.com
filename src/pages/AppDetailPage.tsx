@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '../components/LocLink.tsx';
 import {
   ArrowRight,
   BookOpen,
@@ -19,6 +20,8 @@ import {
   Tv,
   UserCheck,
 } from 'lucide-react';
+import { getChrome } from '../data/chrome.ts';
+import { getVerifiedHash } from '../data/verifiedHashes.ts';
 import { APPS, getAppBySlug, getCategoryById } from '../data/apps.ts';
 import { getComplementaryCategoryApps, getGuidesForApp } from '../data/guides.ts';
 import { useAppContext } from '../context/AppContext.tsx';
@@ -152,15 +155,19 @@ export function AppDetailPage() {
 
   const { month, year } = getCurrentMonthYear(lang);
   const category = app ? getCategoryById(app.category) : undefined;
+  const verifiedHash = app ? getVerifiedHash(app) : undefined;
+  const chrome = getChrome(lang);
   const origin = SITE_URL;
 
-  const dynamicH1 = app
-    ? app.seoTitle?.[lang] ||
-      `${t.appDetail.h1Prefix} ${app.name} v${app.version} ${t.appDetail.h1Updated} ${month} ${year}`
+  const titleBase = app
+    ? `${t.appDetail.h1Prefix} ${app.name} v${app.version} ${t.appDetail.h1Updated} ${month} ${year}`
     : t.appDetail.notFoundTitle;
 
+  // H1 is intentionally different from the <title>: app name + what the page offers.
+  const dynamicH1 = app ? `${app.name}: ${t.appDetail.h1Tagline}` : t.appDetail.notFoundTitle;
+
   const seoTitle = app
-    ? app.seoTitle?.[lang] || `${dynamicH1} | ${SITE_NAME}`
+    ? app.seoTitle?.[lang] || `${titleBase} | ${SITE_NAME}`
     : `${t.appDetail.notFoundTitle} | ${SITE_NAME}`;
 
   const seoDescription = app
@@ -187,7 +194,7 @@ export function AppDetailPage() {
     title: seoTitle,
     description: seoDescription,
     path: app ? `/app/${app.slug}` : `/app/${slug || ''}`,
-    lang: 'pt-BR',
+    lang,
     ogType: 'article',
     jsonLd: seoJsonLd,
     noIndex: !app,
@@ -221,10 +228,10 @@ export function AppDetailPage() {
 
   const handleCopySha256 = async () => {
     try {
-      await navigator.clipboard.writeText(app.sha256);
+      await navigator.clipboard.writeText(verifiedHash?.sha256 ?? '');
     } catch {
       const ta = document.createElement('textarea');
-      ta.value = app.sha256;
+      ta.value = verifiedHash?.sha256 ?? '';
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
@@ -612,7 +619,7 @@ adb install -r ${app.slug}-v${app.version}.apk`}
             aria-labelledby="tested-devices-heading"
             className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6"
           >
-            {/* Tested Devices Block */}
+            {app.testedDevices.length > 0 && (
             <div>
               <div className="flex items-center gap-2.5">
                 <MonitorCheck
@@ -646,7 +653,10 @@ adb install -r ${app.slug}-v${app.version}.apk`}
               </ul>
             </div>
 
+            )}
+
             {/* Dedicated SHA-256 Checksum Section */}
+            {verifiedHash ? (
             <div className="pt-6 border-t border-slate-100 dark:border-slate-800">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
@@ -681,7 +691,7 @@ adb install -r ${app.slug}-v${app.version}.apk`}
                 para confirmar que o pacote corresponde integralmente à compilação original do desenvolvedor.
               </p>
               <div className="mt-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-xs text-slate-800 dark:text-slate-200 break-all select-all">
-                {app.sha256}
+                {verifiedHash.sha256}
               </div>
               <div className="mt-3 p-3.5 rounded-xl bg-slate-50/70 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800/80 text-xs text-slate-600 dark:text-slate-400 space-y-1.5">
                 <div className="font-semibold text-slate-800 dark:text-slate-200">
@@ -695,6 +705,11 @@ adb install -r ${app.slug}-v${app.version}.apk`}
                 </div>
               </div>
             </div>
+            ) : (
+              <div className="pt-6 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                {chrome.hashFallback}
+              </div>
+            )}
           </section>
 
           {/* Versões Anteriores (Expandable Accordion) */}
@@ -836,10 +851,10 @@ adb install -r ${app.slug}-v${app.version}.apk`}
               </div>
               <div>
                 <div className="text-sm font-bold text-slate-900 dark:text-white">
-                  Equipe Editorial MyAPK4U — Especialistas em Android &amp; TV Box
+                  {chrome.editorTitle}
                 </div>
                 <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Ficha técnica revisada e testada em hardware Android, TV Box e Fire TV Stick em{' '}
+                  {chrome.reviewedOn}{' '}
                   <time dateTime={app.dateModified || app.lastUpdated}>
                     {formatIsoDate(app.dateModified || app.lastUpdated, 'pt-BR')}
                   </time>
@@ -851,7 +866,7 @@ adb install -r ${app.slug}-v${app.version}.apk`}
               to="/sobre"
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline whitespace-nowrap shrink-0"
             >
-              <span>Conheça nossa metodologia</span>
+              <span>{chrome.methodology}</span>
               <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </section>
@@ -879,11 +894,9 @@ adb install -r ${app.slug}-v${app.version}.apk`}
                   mono: true,
                 },
                 { label: t.appDetail.specLicense, value: app.license[lang], mono: false },
-                {
-                  label: t.appDetail.specSha256,
-                  value: `${app.sha256.slice(0, 16)}…`,
-                  mono: true,
-                },
+                ...(verifiedHash
+                  ? [{ label: t.appDetail.specSha256, value: `${verifiedHash.sha256.slice(0, 16)}…`, mono: true }]
+                  : []),
               ].map((row) => (
                 <div key={row.label} className="px-6 py-3.5 flex flex-col gap-0.5">
                   <dt className="text-xs text-slate-500 dark:text-slate-400">{row.label}</dt>
@@ -913,12 +926,12 @@ adb install -r ${app.slug}-v${app.version}.apk`}
             <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
               <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/80">
                 <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                  Fontes Oficiais e Repositórios
+                  {chrome.sourcesTitle}
                 </h2>
               </div>
               <div className="p-5 space-y-2.5">
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Obtenha o {app.name} diretamente nos canais oficiais mantidos por {app.developer}. O MyAPK4U não hospeda binários proprietários com direitos autorais.
+                  {chrome.sourcesText(app.name, app.developer)}
                 </p>
                 <ul className="space-y-2 pt-1">
                   {app.officialLinks.map((source) => (
@@ -946,6 +959,7 @@ adb install -r ${app.slug}-v${app.version}.apk`}
         aria-labelledby="related-guides-alternatives-heading"
         className="mt-14 pt-10 border-t border-slate-200 dark:border-slate-800/80 space-y-8"
       >
+        {lang === 'pt-BR' && (
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <h2
@@ -967,8 +981,9 @@ adb install -r ${app.slug}-v${app.version}.apk`}
             <span>Todos os guias técnicos</span>
           </Link>
         </div>
+        )}
 
-        {/* 2 Relevant Technical Guides */}
+        {lang === 'pt-BR' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {getGuidesForApp(app, 2).map((relGuide) => (
             <Link
@@ -1000,11 +1015,12 @@ adb install -r ${app.slug}-v${app.version}.apk`}
             </Link>
           ))}
         </div>
+        )}
 
         {/* 3 Complementary Apps in the Same Category */}
         <div>
           <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3.5">
-            Aplicativos Complementares em {category?.label[lang] || 'MyAPK4U'}
+            {chrome.relatedApps} {category?.label[lang] || 'MyAPK4U'}
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {getComplementaryCategoryApps(app, 3).map((rel) => (

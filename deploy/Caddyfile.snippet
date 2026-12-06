@@ -1,0 +1,30 @@
+# Paste inside your myapk4u.com { ... } block, ABOVE the file_server / reverse_proxy lines.
+# Mirrors src/utils/legacy.ts (which the Node server already applies).
+
+# 1) Old modded / unofficial app pages -> 410 Gone
+@gone path_regexp gone ^(/es)?/(app|download)/(spotify-premium-apk|unitv-apk|youcine-apk|tv-express-apk|redplay-apk|my-family-cinema-mfc-apk|eppi-cinema-apk|futemax-tv-apk|magis-tv-apk|xuper-tv-apk)/?$
+handle @gone {
+    header X-Robots-Tag "noindex"
+    respond "410 Gone" 410
+}
+
+# 2) Old ?categoria= listing URLs -> new category pages (301)
+@cat1 query categoria=streaming-tv
+redir @cat1 /categoria/streaming-oficial/ 301
+@cat2 query categoria=musica-audio
+redir @cat2 /categoria/players-de-midia/ 301
+@cat3 query categoria=tvbox-smarttv
+redir @cat3 /categoria/tv-box-fire-stick/ 301
+@cat4 query categoria=ferramentas
+redir @cat4 /categoria/codigo-aberto/ 301
+
+# 3) Old ?lang= URLs -> real language URLs (301)
+@langes_home { path / ; query lang=es }
+redir @langes_home /es/ 301
+@langes_app { path_regexp ^/app/([^/]+)$ ; query lang=es }
+redir @langes_app /es/app/{re.1} 301
+@langother { query lang=* }
+redir @langother {path} 301
+
+# 4) /es -> /es/
+redir /es /es/ 301

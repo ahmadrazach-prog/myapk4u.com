@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
+import { Link } from '../components/LocLink.tsx';
 import { ArrowRight, BookOpen, CheckCircle2, Clock, Cpu, Download, Hash, Tv, X } from 'lucide-react';
 import { APPS, CATEGORIES, getCategoryById } from '../data/apps.ts';
 import { GUIDES } from '../data/guides.ts';
@@ -68,7 +69,7 @@ export function HomePage() {
     title: HOME_SEO_TITLE,
     description: HOME_SEO_DESCRIPTION,
     path: '/',
-    lang: 'pt-BR',
+    lang,
     jsonLd: seoJsonLd,
   });
 
@@ -407,7 +408,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Guias de Instalação & Solução de Problemas */}
+      {/* Install guides: Portuguese only until translated */}
+      {lang === 'pt-BR' && (
       <section
         id="guias-instalacao"
         aria-labelledby="home-guides-heading"
@@ -481,6 +483,7 @@ export function HomePage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Dedicated Downloader Codes Quick-Copy Table */}
       <DownloaderCodesTable />

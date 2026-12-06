@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '../components/LocLink.tsx';
 import { ChevronRight, Cpu, Download, Hash, Tv } from 'lucide-react';
 import { APPS, CATEGORIES, getCategoryById } from '../data/apps.ts';
 import type { DeviceType } from '../types/app.ts';

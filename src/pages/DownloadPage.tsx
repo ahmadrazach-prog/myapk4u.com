@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { useParams, useSearchParams } from 'react-router-dom';
+import { Link } from '../components/LocLink.tsx';
 import {
   ArrowLeft,
   Check,
@@ -14,6 +15,7 @@ import {
   ShieldCheck,
   Store,
 } from 'lucide-react';
+import { getVerifiedHash } from '../data/verifiedHashes.ts';
 import { getAppBySlug, getCategoryById } from '../data/apps.ts';
 import { useAppContext } from '../context/AppContext.tsx';
 import type { Language, OfficialSourceLink } from '../types/app.ts';
@@ -98,6 +100,7 @@ export function DownloadPage() {
   const { lang: globalLang, getTranslationsFor } = useAppContext();
 
   const app = slug ? getAppBySlug(slug) : undefined;
+  const verifiedHash = app ? getVerifiedHash(app) : undefined;
   const lang: Language =
     (app?.language || app?.primaryLanguage) === 'es' ? 'es' : globalLang;
   const t = getTranslationsFor(lang);
@@ -418,6 +421,7 @@ export function DownloadPage() {
           </section>
 
           {/* SHA-256 Reference Card */}
+          {verifiedHash && (
           <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2">
@@ -428,7 +432,7 @@ export function DownloadPage() {
               </div>
               <button
                 type="button"
-                onClick={() => void copyText(app.sha256, setCopiedHash)}
+                onClick={() => void copyText(verifiedHash.sha256, setCopiedHash)}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {copiedHash ? (
@@ -456,9 +460,10 @@ export function DownloadPage() {
               .
             </p>
             <div className="mt-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-xs text-slate-700 dark:text-slate-300 break-all select-all">
-              {app.sha256}
+              {verifiedHash.sha256}
             </div>
           </section>
+          )}
 
           <div>
             <Link

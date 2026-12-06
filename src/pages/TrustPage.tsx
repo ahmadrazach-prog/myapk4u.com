@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LocLink.tsx';
 import {
   BookOpen,
   CheckCircle2,

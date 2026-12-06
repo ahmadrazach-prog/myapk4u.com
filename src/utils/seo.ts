@@ -7,6 +7,7 @@ import { getTrustPageBySlug } from '../data/trustPages.ts';
 import { getCurrentMonthYear, TRANSLATIONS } from '../data/translations.ts';
 
 import { MYAPK4U_MOBILE_APP } from '../data/mobileApp.ts';
+import { hreflangAlternates, langFromPath, localizePath, ogLocale, stripLangPrefix } from './lang.ts';
 
 export const SITE_NAME = 'MyAPK4U';
 export const SITE_DOMAIN = 'myapk4u.com';
@@ -15,6 +16,9 @@ export const HOME_VERIFIED_LASTMOD = '2026-11-28';
 export const HOME_SEO_TITLE = 'MyAPK4U — Baixar APK Grátis para Android, TV Box e Fire TV';
 export const HOME_SEO_DESCRIPTION =
   'Encontre aplicativos Android gratuitos para TV Box e Fire TV Stick, consulte fontes oficiais de download e siga nossos guias de instalação em português.';
+export const HOME_SEO_TITLE_ES = 'MyAPK4U — Descargar APK gratis para Android, TV Box y Fire TV';
+export const HOME_SEO_DESCRIPTION_ES =
+  'Encuentra aplicaciones Android gratuitas para TV Box y Fire TV Stick, consulta las fuentes oficiales de descarga y sigue nuestras guías de instalación.';
 export const GUIDES_HUB_TITLE = 'Guias Técnicos de APK, TV Box e Fire TV Stick | MyAPK4U';
 export const GUIDES_HUB_DESCRIPTION =
   'Tutoriais práticos em português para instalar APKs no Fire TV Stick e TV Box sem Play Store, conferir hash SHA-256, resolver erro ao analisar pacote e atualizar apps open-source.';
@@ -71,6 +75,8 @@ function escapeJsonLd(obj: Record<string, unknown>): string {
 export function normalizeCanonicalPath(rawPath: string): string {
   const pathOnly = (rawPath.split('?')[0] || '/').trim() || '/';
   if (pathOnly === '/') return '/';
+  if (/^\/es\/?$/.test(pathOnly)) return '/es/';
+  if (pathOnly.startsWith('/es/')) return `/es${normalizeCanonicalPath(pathOnly.slice(3))}`;
   const withoutTrailing = pathOnly.replace(/\/+$/, '') || '/';
   if (withoutTrailing === '/guias') {
     return '/guias/';
@@ -90,12 +96,14 @@ export function normalizeCanonicalPath(rawPath: string): string {
 export function useSEO(config: SEOConfig) {
   useEffect(() => {
     const origin = SITE_URL;
-    const canonicalPath = normalizeCanonicalPath(config.path);
+    const effLang: Language = config.lang ?? 'pt-BR';
+    const basePath = normalizeCanonicalPath(stripLangPrefix(config.path));
+    const canonicalPath = localizePath(basePath, effLang);
     const canonicalUrl = `${origin}${canonicalPath}`;
     const ogImageUrl = `${origin}/images/og-banner.jpg`;
 
     document.title = config.title;
-    document.documentElement.lang = 'pt-BR';
+    document.documentElement.lang = effLang;
 
     upsertMeta('meta[name="description"]', { name: 'description', content: config.description });
     upsertMeta('meta[name="robots"]', {
@@ -111,7 +119,7 @@ export function useSEO(config: SEOConfig) {
     });
     upsertMeta('meta[property="og:type"]', { property: 'og:type', content: config.ogType || 'website' });
     upsertMeta('meta[property="og:url"]', { property: 'og:url', content: canonicalUrl });
-    upsertMeta('meta[property="og:locale"]', { property: 'og:locale', content: 'pt_BR' });
+    upsertMeta('meta[property="og:locale"]', { property: 'og:locale', content: ogLocale(effLang) });
     upsertMeta('meta[property="og:site_name"]', { property: 'og:site_name', content: SITE_NAME });
     upsertMeta('meta[property="og:image"]', { property: 'og:image', content: ogImageUrl });
 
@@ -130,10 +138,17 @@ export function useSEO(config: SEOConfig) {
     // Self-referencing canonical URL (skip on 404/noindex error routes if needed)
     upsertLink('link[rel="canonical"]', { rel: 'canonical', href: canonicalUrl });
 
-    // Ensure zero stale hreflang tags remain in DOM
+    // hreflang: only pages that exist in both languages get a cluster
     document.head
       .querySelectorAll('link[rel="alternate"][hreflang]')
       .forEach((node) => node.remove());
+    hreflangAlternates(origin, basePath).forEach(({ hreflang, href }) => {
+      const link = document.createElement('link');
+      link.setAttribute('rel', 'alternate');
+      link.setAttribute('hreflang', hreflang);
+      link.setAttribute('href', href);
+      document.head.appendChild(link);
+    });
 
     // Replace dynamically managed JSON-LD scripts
     document.head
@@ -157,14 +172,7 @@ export function useSEO(config: SEOConfig) {
  * Document <html lang="pt-BR"> is always enforced across all pre-rendered pages.
  */
 export function resolveDefaultLangForRoute(rawUrl: string): Language {
-  const pathname = (rawUrl.split('?')[0] || '/').replace(/\/+$/, '') || '/';
-  if (pathname.startsWith('/app/') || pathname.startsWith('/download/')) {
-    const slug = decodeURIComponent(pathname.replace(/^\/(app|download)\//, ''));
-    const app = getAppBySlug(slug);
-    const appLang = app?.language || app?.primaryLanguage;
-    if (appLang) return appLang;
-  }
-  return 'pt-BR';
+  return langFromPath(rawUrl.split('?')[0] || '/');
 }
 
 /**
@@ -193,7 +201,8 @@ export function buildSoftwareAppSchema(
     softwareVersion: app.version,
     ...(app.dateModified ? { dateModified: app.dateModified } : {}),
     fileSize: app.size,
-    url: `${origin}/app/${app.slug}`,
+    url: `${origin}${localizePath(`/app/${app.slug}`, lang)}`,
+    inLanguage: lang,
     description: app.metaDescription?.[lang] || app.summary[lang],
     offers: {
       '@type': 'Offer',
@@ -393,8 +402,10 @@ export function buildHeadMarkupForRoute(
 ): string {
   const cleanOrigin = baseUrl.replace(/\/+$/, '');
   const canonicalPath = normalizeCanonicalPath(rawUrl);
-  const pathNoTrailing = canonicalPath === '/' ? '/' : canonicalPath.replace(/\/+$/, '');
   const lang: Language = explicitLang ?? resolveDefaultLangForRoute(rawUrl);
+  const basePath = stripLangPrefix(canonicalPath);
+  const pathNoTrailing = basePath === '/' ? '/' : basePath.replace(/\/+$/, '');
+  const loc = (p: string) => `${cleanOrigin}${localizePath(p, lang)}`;
   const t = TRANSLATIONS[lang];
   const { month, year } = getCurrentMonthYear(lang);
 
@@ -405,8 +416,8 @@ export function buildHeadMarkupForRoute(
   let schemas: Record<string, unknown>[] = [];
 
   if (pathNoTrailing === '/') {
-    title = HOME_SEO_TITLE;
-    description = HOME_SEO_DESCRIPTION;
+    title = lang === 'es' ? HOME_SEO_TITLE_ES : HOME_SEO_TITLE;
+    description = lang === 'es' ? HOME_SEO_DESCRIPTION_ES : HOME_SEO_DESCRIPTION;
     schemas = [
       buildOrganizationSchema(cleanOrigin),
       buildWebsiteSchema(cleanOrigin, description),
@@ -419,7 +430,7 @@ export function buildHeadMarkupForRoute(
       description = category.metaDescription;
       schemas = [
         buildBreadcrumbSchema([
-          { name: 'Início', url: `${cleanOrigin}/` },
+          { name: 'Início', url: loc('/') },
           { name: category.label['pt-BR'], url: `${cleanOrigin}/categoria/${category.slug}/` },
         ]),
       ];
@@ -438,7 +449,7 @@ export function buildHeadMarkupForRoute(
       description = app.metaDescription?.[lang] || app.summary[lang];
       ogType = 'article';
       const breadcrumbs = [
-        { name: t.appDetail.breadcrumbHome, url: `${cleanOrigin}/` },
+        { name: t.appDetail.breadcrumbHome, url: loc('/') },
         ...(category
           ? [
               {
@@ -447,7 +458,7 @@ export function buildHeadMarkupForRoute(
               },
             ]
           : []),
-        { name: app.name, url: `${cleanOrigin}/app/${app.slug}` },
+        { name: app.name, url: loc(`/app/${app.slug}`) },
       ];
       schemas = [
         buildSoftwareAppSchema(app, lang, cleanOrigin),
@@ -465,7 +476,7 @@ export function buildHeadMarkupForRoute(
     schemas = [
       buildGuidesHubSchema(cleanOrigin),
       buildBreadcrumbSchema([
-        { name: 'Início', url: `${cleanOrigin}/` },
+        { name: 'Início', url: loc('/') },
         { name: 'Guias Técnicos', url: `${cleanOrigin}/guias/` },
       ]),
     ];
@@ -480,7 +491,7 @@ export function buildHeadMarkupForRoute(
         buildHowToSchema(guide, cleanOrigin),
         buildGuideFAQSchema(guide),
         buildBreadcrumbSchema([
-          { name: 'Início', url: `${cleanOrigin}/` },
+          { name: 'Início', url: loc('/') },
           { name: 'Guias Técnicos', url: `${cleanOrigin}/guias/` },
           { name: guide.shortTitle, url: `${cleanOrigin}/guias/${guide.slug}` },
         ]),
@@ -499,11 +510,11 @@ export function buildHeadMarkupForRoute(
       title = `${t.downloadPage.breadcrumbDownload} ${app.name} v${app.version} | ${SITE_NAME}`;
       description = app.metaDescription?.[lang] || app.summary[lang];
       const breadcrumbs = [
-        { name: t.appDetail.breadcrumbHome, url: `${cleanOrigin}/` },
+        { name: t.appDetail.breadcrumbHome, url: loc('/') },
         ...(category
           ? [{ name: category.label[lang], url: `${cleanOrigin}/categoria/${category.slug}/` }]
           : []),
-        { name: app.name, url: `${cleanOrigin}/app/${app.slug}` },
+        { name: app.name, url: loc(`/app/${app.slug}`) },
         { name: t.downloadPage.breadcrumbDownload, url: `${cleanOrigin}/download/${app.slug}` },
       ];
       schemas = [buildBreadcrumbSchema(breadcrumbs)];
@@ -517,7 +528,7 @@ export function buildHeadMarkupForRoute(
     schemas = [
       buildMobileAppPageSchema(cleanOrigin),
       buildBreadcrumbSchema([
-        { name: 'Início', url: `${cleanOrigin}/` },
+        { name: 'Início', url: loc('/') },
         { name: 'Instalar Web App', url: `${cleanOrigin}/baixar-app` },
       ]),
     ];
@@ -529,7 +540,7 @@ export function buildHeadMarkupForRoute(
       description = trustPage.metaDescription;
       schemas = [
         buildBreadcrumbSchema([
-          { name: 'Início', url: `${cleanOrigin}/` },
+          { name: 'Início', url: loc('/') },
           { name: trustPage.breadcrumbLabel, url: `${cleanOrigin}${trustPage.path}` },
         ]),
       ];
@@ -542,6 +553,7 @@ export function buildHeadMarkupForRoute(
   }
 
   const canonicalUrl = `${cleanOrigin}${canonicalPath}`;
+  const alternates = hreflangAlternates(cleanOrigin, pathNoTrailing);
   const ogImageUrl = `${cleanOrigin}/images/og-banner.jpg`;
   const robotsValue = noIndex ? 'noindex, follow' : 'index, follow';
   const gscVerificationToken =
@@ -553,11 +565,14 @@ export function buildHeadMarkupForRoute(
     `<title>${escapeHtmlAttr(title)}</title>`,
     `<meta name="description" content="${escapeHtmlAttr(description)}" />`,
     `<meta name="robots" content="${robotsValue}" />`,
-    `<meta http-equiv="content-language" content="pt-BR" />`,
+    `<meta http-equiv="content-language" content="${lang}" />`,
     ...(gscVerificationToken
       ? [`<meta name="google-site-verification" content="${escapeHtmlAttr(gscVerificationToken)}" />`]
       : []),
     `<link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}" />`,
+    ...alternates.map(
+      (alt) => `<link rel="alternate" hreflang="${alt.hreflang}" href="${escapeHtmlAttr(alt.href)}" />`
+    ),
     ...(pathNoTrailing === '/'
       ? [
           `<link rel="preload" as="image" href="/images/hero-tvbox.webp" type="image/webp" fetchpriority="high" />`,
@@ -568,7 +583,7 @@ export function buildHeadMarkupForRoute(
     `<meta property="og:type" content="${ogType}" />`,
     `<meta property="og:url" content="${escapeHtmlAttr(canonicalUrl)}" />`,
     `<meta property="og:site_name" content="${SITE_NAME}" />`,
-    `<meta property="og:locale" content="pt_BR" />`,
+    `<meta property="og:locale" content="${ogLocale(lang)}" />`,
     `<meta property="og:image" content="${escapeHtmlAttr(ogImageUrl)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtmlAttr(title)}" />`,

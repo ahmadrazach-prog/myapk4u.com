@@ -1,7 +1,8 @@
-import { Link } from 'react-router-dom';
+import { Link } from './LocLink.tsx';
 import { Smartphone } from 'lucide-react';
 import { APPS, CATEGORIES } from '../data/apps.ts';
 import { TRUST_PAGE_LIST } from '../data/trustPages.ts';
+import { getChrome } from '../data/chrome.ts';
 import { useAppContext } from '../context/AppContext.tsx';
 
 export function Footer() {
@@ -28,6 +29,7 @@ export function Footer() {
             <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
               {t.footer.about}
             </p>
+            {lang === 'pt-BR' && (
             <div>
               <Link
                 to="/baixar-app"
@@ -37,6 +39,7 @@ export function Footer() {
                 <span>Baixar App (Android e iOS)</span>
               </Link>
             </div>
+            )}
           </div>
 
           {/* Categories */}
@@ -83,7 +86,8 @@ export function Footer() {
               {t.footer.resourcesTitle}
             </h3>
             <ul className="space-y-2.5 text-sm">
-              <li>
+              {lang === 'pt-BR' && (
+<li>
                 <Link
                   to="/baixar-app"
                   className="text-emerald-700 dark:text-emerald-400 hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors font-semibold"
@@ -91,7 +95,9 @@ export function Footer() {
                   Baixar App
                 </Link>
               </li>
-              <li>
+)}
+              {lang === 'pt-BR' && (
+<li>
                 <Link
                   to="/guias/"
                   className="text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors font-medium"
@@ -99,6 +105,7 @@ export function Footer() {
                   Guias e Tutoriais
                 </Link>
               </li>
+)}
               <li>
                 <a
                   href="/#codigos-downloader"
@@ -152,7 +159,7 @@ export function Footer() {
                     to={trustPage.path}
                     className="text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                   >
-                    {trustPage.navLabel}
+                    {getChrome(lang).legal[trustPage.slug] || trustPage.navLabel}
                   </Link>
                 </li>
               ))}

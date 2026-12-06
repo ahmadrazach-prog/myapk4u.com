@@ -1,4 +1,6 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { langFromPath, localizePath, stripLangPrefix } from '../utils/lang.ts';
 import type { Language } from '../types/app.ts';
 import {
   COMMON_TRANSLATIONS,
@@ -28,32 +30,20 @@ interface AppProviderProps {
   initialLang?: Language;
 }
 
-export function AppProvider({ children, initialLang = 'pt-BR' }: AppProviderProps) {
-  // Always start with initialLang during SSR and initial hydration pass
-  // to avoid hydration mismatches, then sync URL query / localStorage on mount.
-  const [lang, setLangState] = useState<Language>(initialLang);
+export function AppProvider({ children }: AppProviderProps) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  // The URL is the single source of truth for language: /es/... = Spanish, everything else = pt-BR.
+  const lang: Language = langFromPath(location.pathname);
   const [theme, setTheme] = useState<Theme>('light');
 
   useEffect(() => {
     try {
-      const params = new URLSearchParams(window.location.search);
-      const paramLang = params.get('lang');
-      if (paramLang === 'pt-BR' || paramLang === 'es' || paramLang === 'en') {
-        setLangState(paramLang);
-      } else {
-        const storedLang = localStorage.getItem('myapk4u_lang');
-        if (storedLang === 'pt-BR' || storedLang === 'es' || storedLang === 'en') {
-          setLangState(storedLang);
-        }
-      }
-
       if (document.documentElement.classList.contains('dark')) {
         setTheme('dark');
       } else {
         const storedTheme = localStorage.getItem('myapk4u_theme');
-        if (storedTheme === 'dark' || storedTheme === 'light') {
-          setTheme(storedTheme);
-        }
+        if (storedTheme === 'dark' || storedTheme === 'light') setTheme(storedTheme);
       }
     } catch {
       // Ignore storage access restrictions
@@ -61,12 +51,8 @@ export function AppProvider({ children, initialLang = 'pt-BR' }: AppProviderProp
   }, []);
 
   const setLang = (nextLang: Language) => {
-    setLangState(nextLang);
-    try {
-      localStorage.setItem('myapk4u_lang', nextLang);
-    } catch {
-      // Ignore storage access restrictions
-    }
+    const base = stripLangPrefix(location.pathname);
+    navigate(localizePath(`${base}${location.search}${location.hash}`, nextLang));
   };
 
   const toggleTheme = () => {
@@ -91,8 +77,8 @@ export function AppProvider({ children, initialLang = 'pt-BR' }: AppProviderProp
   }, [theme]);
 
   useEffect(() => {
-    document.documentElement.lang = 'pt-BR';
-  }, []);
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   const contextValue = useMemo<AppContextValue>(() => {
     const activeTranslations = getTranslations(lang);

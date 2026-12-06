@@ -2,12 +2,14 @@ import express from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { APPS, CATEGORIES, getAppBySlug, getCategoryById } from './src/data/apps.ts';
-import { GUIDES, getGuideBySlug } from './src/data/guides.ts';
-import { TRUST_PAGE_LIST, getTrustPageBySlug } from './src/data/trustPages.ts';
-import { MYAPK4U_MOBILE_APP } from './src/data/mobileApp.ts';
-import { HOME_VERIFIED_LASTMOD, SITE_URL } from './src/utils/seo.ts';
+import { getAppBySlug, getCategoryById } from './src/data/apps.ts';
+import { getGuideBySlug } from './src/data/guides.ts';
+import { getTrustPageBySlug } from './src/data/trustPages.ts';
+import { SITE_URL } from './src/utils/seo.ts';
 import type { Language } from './src/types/app.ts';
+import { buildSitemapXml } from './src/utils/sitemap.ts';
+import { resolveLegacy } from './src/utils/legacy.ts';
+import { isTranslatedRoute, langFromPath, stripLangPrefix } from './src/utils/lang.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -20,42 +22,10 @@ function getBaseUrl(): string {
   return SITE_URL;
 }
 
-function resolveLang(req: express.Request): Language | undefined {
-  const q = req.query.lang;
-  if (q === 'pt-BR' || q === 'es' || q === 'en') {
-    return q;
-  }
-  return undefined;
-}
-
-function escapeXml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
-}
-
-function buildUrlEntry(
-  loc: string,
-  changefreq: string,
-  priority: string,
-  lastmod?: string
-): string {
-  const safeLoc = escapeXml(loc);
-  return [
-    '  <url>',
-    `    <loc>${safeLoc}</loc>`,
-    ...(lastmod ? [`    <lastmod>${escapeXml(lastmod)}</lastmod>`] : []),
-    `    <changefreq>${changefreq}</changefreq>`,
-    `    <priority>${priority}</priority>`,
-    '  </url>',
-  ].join('\n');
-}
-
 function isKnownHtmlRoute(rawPath: string): boolean {
-  const clean = (rawPath.split('?')[0] || '/').replace(/\/+$/, '') || '/';
+  const fullClean = (rawPath.split('?')[0] || '/').replace(/\/+$/, '') || '/';
+  if (langFromPath(fullClean) === 'es' && !isTranslatedRoute(stripLangPrefix(fullClean), 'es')) return false;
+  const clean = stripLangPrefix(fullClean);
   if (clean === '/') return true;
   if (clean.startsWith('/categoria/')) {
     const slug = decodeURIComponent(clean.slice('/categoria/'.length));
@@ -100,58 +70,26 @@ async function createServer() {
     res.send(content);
   });
 
-  // Clean /sitemap.xml emitting lastmod only for genuinely verified modification dates
+  // Legacy URLs: old modded-app pages -> 410 Gone; old ?categoria= and ?lang= URLs -> 301
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+    const result = resolveLegacy(req.path, new URLSearchParams(req.url.split('?')[1] || ''));
+    if (!result) return next();
+    if (result.status === 410) {
+      res.setHeader('X-Robots-Tag', 'noindex');
+      res.status(410).type('text/plain; charset=utf-8').send('410 Gone');
+      return;
+    }
+    res.redirect(301, result.location);
+  });
+
+  app.get('/es', (_req, res) => res.redirect(301, '/es/'));
+
+  // /sitemap.xml: shared builder (src/utils/sitemap.ts), same output as the build
   app.get('/sitemap.xml', (_req, res) => {
-    const baseUrl = getBaseUrl();
-
-    const urls: string[] = [
-      buildUrlEntry(`${baseUrl}/`, 'daily', '1.0', HOME_VERIFIED_LASTMOD),
-      ...CATEGORIES.map((cat) =>
-        buildUrlEntry(
-          `${baseUrl}/categoria/${encodeURIComponent(cat.slug)}/`,
-          'weekly',
-          '0.8',
-          cat.lastModified
-        )
-      ),
-      ...APPS.map((entry) =>
-        buildUrlEntry(
-          `${baseUrl}/app/${encodeURIComponent(entry.slug)}`,
-          'weekly',
-          '0.9',
-          entry.dateModified
-        )
-      ),
-      buildUrlEntry(`${baseUrl}/guias/`, 'weekly', '0.85'),
-      ...GUIDES.map((guide) =>
-        buildUrlEntry(
-          `${baseUrl}/guias/${encodeURIComponent(guide.slug)}`,
-          'monthly',
-          '0.85',
-          guide.verifiedLastModified
-        )
-      ),
-      buildUrlEntry(
-        `${baseUrl}/baixar-app`,
-        'monthly',
-        '0.8',
-        MYAPK4U_MOBILE_APP.verifiedLastModified
-      ),
-      ...TRUST_PAGE_LIST.map((page) =>
-        buildUrlEntry(`${baseUrl}${page.path}`, 'monthly', '0.5', page.verifiedLastModified)
-      ),
-    ];
-
-    const xml = [
-      '<?xml version="1.0" encoding="UTF-8"?>',
-      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-      ...urls,
-      '</urlset>',
-    ].join('\n');
-
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=3600');
-    res.send(xml);
+    res.send(buildSitemapXml(getBaseUrl()));
   });
 
   // Serve /llms.txt for AI search engines and crawler discovery
@@ -249,7 +187,7 @@ async function createServer() {
     if (p.length > 1 && p.endsWith('/')) {
       const stripped = p.replace(/\/+$/, '');
       const keepsTrailingSlash =
-        stripped === '/guias' || /^\/categoria\/[^/]+$/i.test(stripped);
+        stripped === '/guias' || stripped === '/es' || /^\/categoria\/[^/]+$/i.test(stripped);
       if (!keepsTrailingSlash && isKnownHtmlRoute(stripped)) {
         const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
         res.redirect(301, `${stripped}${qs}`);
@@ -272,7 +210,6 @@ async function createServer() {
       try {
         const url = req.originalUrl;
         const baseUrl = getBaseUrl();
-        const lang = resolveLang(req);
         const rawTemplate = fs.readFileSync(path.resolve(__dirname, 'index.html'), 'utf-8');
         const template = await vite.transformIndexHtml(url, rawTemplate);
 
@@ -282,11 +219,11 @@ async function createServer() {
             b: string,
             l?: Language
           ) => { appHtml: string; headMarkup: string; lang: Language };
-          injectPrerenderedHtml: (tpl: string, head: string, html: string) => string;
+          injectPrerenderedHtml: (tpl: string, head: string, html: string, l?: Language) => string;
         };
 
-        const { appHtml, headMarkup } = ssrModule.renderRoute(url, baseUrl, lang);
-        const html = ssrModule.injectPrerenderedHtml(template, headMarkup, appHtml);
+        const { appHtml, headMarkup, lang } = ssrModule.renderRoute(url, baseUrl);
+        const html = ssrModule.injectPrerenderedHtml(template, headMarkup, appHtml, lang);
         const status = isKnownHtmlRoute(url) ? 200 : 404;
 
         res.status(status).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(html);

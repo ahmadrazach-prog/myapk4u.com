@@ -4,7 +4,7 @@
 
 - Site Principal: https://myapk4u.com/
 - Idioma Editorial: pt-BR (Português do Brasil)
-- Última Atualização do Catálogo: 2026-11-25
+- Revisão P1 do Catálogo: 2026-11-28
 - Sitemap XML: https://myapk4u.com/sitemap.xml
 
 ## Categorias do Catálogo
@@ -43,13 +43,13 @@
 - [Erro ao Analisar o Pacote APK no Android e TV Box: 6 Soluções Reais](https://myapk4u.com/guias/erro-ao-analisar-o-pacote-apk-como-resolver) — Entenda por que o instalador do Android exibe "Houve um problema ao analisar o pacote" (Parse Error) e aplique 6 correções técnicas definitivas para smartphones, TV Boxes e Fire TV Stick.
 - [Como Atualizar Apps Open-Source no Android via F-Droid e Obtainium](https://myapk4u.com/guias/como-atualizar-apps-open-source-android-automaticamente) — Aprenda a automatizar atualizações de aplicativos open-source no Android sem depender da Google Play Store — combinando a curadoria auditável do F-Droid com a velocidade instantânea do Obtainium direto do GitHub.
 
-## Aplicativo Móvel Oficial (Android e iOS)
+## Web App Oficial (PWA para Android e iOS)
 
-- [Baixar App MyAPK4U (Android APK e iPhone/iOS)](https://myapk4u.com/baixar-app) — Aplicativo oficial MyAPK4U v1.0.0 para Android (APK direto com SHA-256) e instalação guiada via Safari no iPhone/iPad com guias offline.
+- [Instalar Web App MyAPK4U (Android e iOS via PWA)](https://myapk4u.com/baixar-app) — Instalação oficial via Progressive Web App (PWA) no Android (Chrome/Edge) e iPhone/iPad via Safari com guias em cache offline. Nenhum APK nativo próprio está publicado no momento.
 
 ## Transparência Editorial e Páginas Legais
 
-- [Sobre Nós](https://myapk4u.com/sobre) — Conheça o MyAPK4U, nossa metodologia independente de testes em celulares Android, TV Box e Fire TV Stick, e o compromisso editorial com transparência técnica.
+- [Sobre Nós](https://myapk4u.com/sobre) — Conheça o MyAPK4U, nossa metodologia editorial baseada em documentação oficial de desenvolvedores e o compromisso com transparência técnica.
 - [Contato](https://myapk4u.com/contato) — Entre em contato com a equipe do MyAPK4U para reportar versões desatualizadas, enviar sugestões de guias, tirar dúvidas técnicas ou tratar de assuntos editoriais.
 - [Política de Privacidade](https://myapk4u.com/privacidade) — Leia a Política de Privacidade do MyAPK4U (myapk4u.com): uso de cookies, preferências locais, métricas de audiência, anúncios e direitos previstos na LGPD.
 - [Termos de Uso](https://myapk4u.com/termos) — Consulte os Termos de Uso do MyAPK4U (myapk4u.com), incluindo a natureza informativa do portal, responsabilidade sobre pacotes de terceiros e propriedade intelectual.

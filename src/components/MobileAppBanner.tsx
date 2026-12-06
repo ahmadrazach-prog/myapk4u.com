@@ -1,5 +1,7 @@
+import { useAppContext } from '../context/AppContext.tsx';
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link } from './LocLink.tsx';
 import { Share, Smartphone, WifiOff, X } from 'lucide-react';
 import { usePWAInstall } from '../hooks/usePWAInstall.ts';
 import { IOSInstallModal } from './IOSInstallModal.tsx';
@@ -9,6 +11,7 @@ const DISMISS_DAYS = 7;
 
 export function MobileAppBanner() {
   const location = useLocation();
+  const { lang } = useAppContext();
   const { isInstallable, isInstalled, isIOS, isAndroid, promptPWAInstall } = usePWAInstall();
   const [mounted, setMounted] = useState(false);
   const [dismissed, setDismissed] = useState(true);
@@ -46,7 +49,7 @@ export function MobileAppBanner() {
     }
   };
 
-  if (!mounted) return null;
+  if (!mounted || lang !== 'pt-BR') return null;
 
   const isDownloadAppPage = location.pathname.replace(/\/+$/, '') === '/baixar-app';
   const showInstallBanner = !isInstalled && !dismissed && !isDownloadAppPage;

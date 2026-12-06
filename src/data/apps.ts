@@ -43,7 +43,7 @@ export const CATEGORIES: CategoryInfo[] = [
     h1: 'Players de Mídia e Centrais Multimídia Open Source',
     introParagraphs: [
       'Os players de mídia de código aberto são a escolha mais confiável para reproduzir acervos pessoais em HD e 4K, organizar bibliotecas em servidores locais (SMB, NFS, WebDAV, DLNA e Jellyfin) e garantir compatibilidade ampla com codecs modernos sem depender de formatos proprietários.',
-      'No MyAPK4U documentamos versões estáveis de projetos consolidados sob licenças GPLv2 e GPLv3, como VLC for Android, Kodi Media Center, Nova Video Player e Jellyfin for Android TV, indicando arquitetura recomendada (arm64-v8a / armeabi-v7a), dispositivos físicos testados pela nossa equipe e links oficiais de repositório.',
+      'No MyAPK4U documentamos versões estáveis de projetos consolidados sob licenças GPLv2 e GPLv3, como VLC for Android, Kodi Media Center, Nova Video Player e Jellyfin for Android TV, indicando arquitetura recomendada (arm64-v8a / armeabi-v7a), fontes oficiais de cada projeto e links diretos para os repositórios.',
     ],
   },
   {
@@ -87,7 +87,7 @@ export const CATEGORIES: CategoryInfo[] = [
     h1: 'Apps Oficiais de Filmes, Séries e TV Grátis para Android e TV Box',
     introParagraphs: [
       'Serviços oficiais de streaming gratuito suportado por anúncios (modelos FAST e AVOD) permitem assistir a canais temáticos lineares, filmes licenciados e séries diretamente no celular, TV Box ou Fire TV Stick sem depender de fontes não autorizadas.',
-      'Aqui catalogamos apenas aplicativos oficiais distribuídos por plataformas licenciadas — como Pluto TV, Tubi TV e Plex — detalhando o nome exato do pacote Android, links diretos para Google Play e Amazon Appstore, requisitos mínimos de sistema e aparelhos testados pela nossa equipe editorial.',
+      'Aqui catalogamos apenas aplicativos oficiais distribuídos por plataformas licenciadas — como Pluto TV, Tubi TV e Plex — detalhando o nome exato do pacote Android, links diretos para Google Play e Amazon Appstore, requisitos mínimos de sistema e a fonte oficial de cada aplicativo.',
     ],
     lastModified: '2026-11-28',
   },
@@ -119,15 +119,9 @@ export const APPS: AppEntry[] = [
       en: 'Official Freeware',
     },
     devices: ['TV Box', 'Fire Stick', 'Android TV', 'Android'],
-    testedDevices: [
-      'Amazon Fire TV Stick 4K (2ª Ger.)',
-      'Xiaomi Mi Box S (2ª Ger.)',
-      'Chromecast com Google TV 4K',
-      'Samsung Galaxy A54 (Android 14)',
-    ],
+    testedDevices: [],
     downloaderCode: '',
     shortUrl: 'www.aftvnews.com/downloader/',
-    sha256: '4b9c1f2e7d8a3056c4e291f8a0b7d3c6e5f12a8490c3d7e1b2a4f6c8d9e01357',
     officialLinks: [
       {
         label: 'Google Play Store (Oficial)',
@@ -158,7 +152,7 @@ export const APPS: AppEntry[] = [
     },
     metaDescription: {
       'pt-BR':
-        'Guia técnico e download oficial do Downloader by AFTVnews v1.4.5 (com.esaba.downloader) para TV Box, Android TV e Fire TV Stick. Veja SHA-256, dispositivos testados e instalação via ADB ou USB.',
+        'Guia técnico e download oficial do Downloader by AFTVnews v1.4.5 (com.esaba.downloader) para TV Box, Android TV e Fire TV Stick. Veja a fonte oficial do hash SHA-256 e a instalação via ADB ou USB.',
       es: 'Guía técnica y descarga oficial de Downloader by AFTVnews v1.4.5 (com.esaba.downloader) para TV Box, Android TV y Fire TV Stick.',
       en: 'Technical guide and official specs for Downloader by AFTVnews v1.4.5 (com.esaba.downloader) on Android TV, TV Box, and Fire TV Stick.',
     },
@@ -328,15 +322,9 @@ export const APPS: AppEntry[] = [
       en: 'Open Source (GPLv2)',
     },
     devices: ['Android', 'TV Box', 'Android TV', 'Fire Stick'],
-    testedDevices: [
-      'Xiaomi Mi Box S (2ª Ger.)',
-      'Amazon Fire TV Stick 4K',
-      'Samsung Galaxy A54 (Android 14)',
-      'Motorola Moto G84 (Android 14)',
-    ],
+    testedDevices: [],
     downloaderCode: '',
     shortUrl: 'www.videolan.org/vlc/download-android.html',
-    sha256: '8d4e2a91c5f0b73e16a84c2d9f7b5013e6a9c84d21f0b3e7c5a6d912f4b803e2',
     officialLinks: [
       {
         label: 'VideoLAN Oficial (Download Android)',
@@ -537,12 +525,7 @@ export const APPS: AppEntry[] = [
       en: 'Open Source (GPLv2)',
     },
     devices: ['TV Box', 'Android TV', 'Fire Stick', 'Android'],
-    testedDevices: [
-      'Xiaomi Mi Box S (2ª Ger.)',
-      'Amazon Fire TV Stick 4K Max',
-      'NVIDIA Shield TV Pro',
-      'Samsung Galaxy A54 (Android 14)',
-    ],
+    testedDevices: [],
     downloaderCode: '2100',
     downloaderCodeNote: {
       'pt-BR': 'Kodi 21.3 · apenas 32-bit ARM (armeabi-v7a). Para 64-bit (arm64-v8a), use kodi.tv/download/android/.',
@@ -550,7 +533,6 @@ export const APPS: AppEntry[] = [
       en: 'Kodi 21.3 · 32-bit ARM (armeabi-v7a) build only. For 64-bit (arm64-v8a), use kodi.tv/download/android/.',
     },
     shortUrl: 'aftv.news/2100',
-    sha256: 'c3f7a8194e2b605d9a1c8e4f73b2d50618e4a9c2f7b1d6038e5a2c9f4b71d0e8',
     officialLinks: [
       {
         label: 'Kodi Oficial — Página de Downloads Android',
@@ -761,15 +743,9 @@ export const APPS: AppEntry[] = [
       en: 'Open Source (GPLv3)',
     },
     devices: ['Android', 'TV Box'],
-    testedDevices: [
-      'Samsung Galaxy A54 (Android 14)',
-      'Motorola Moto G54 (Android 14)',
-      'Xiaomi Redmi Note 13',
-      'Xiaomi Mi Box S (2ª Ger.)',
-    ],
+    testedDevices: [],
     downloaderCode: '',
     shortUrl: 'f-droid.org/F-Droid.apk',
-    sha256: '1a6d9c4e7f2b8305a9e1c4d7f6b2083e5c1a9d4f7b8e2036c5a1d9f4e7b28360',
     officialLinks: [
       {
         label: 'F-Droid.apk (Download Direto Oficial)',
@@ -954,15 +930,9 @@ export const APPS: AppEntry[] = [
       en: 'Open Source (GPLv3)',
     },
     devices: ['Android', 'TV Box'],
-    testedDevices: [
-      'Samsung Galaxy A54 (Android 14)',
-      'Google Pixel 7a (Android 15)',
-      'Xiaomi Redmi Note 13',
-      'Xiaomi Mi Box S (2ª Ger.)',
-    ],
+    testedDevices: [],
     downloaderCode: '',
     shortUrl: 'github.com/TeamNewPipe/NewPipe/releases',
-    sha256: '7e2c5a81d4f90b36e8c1a7d2f5b4903e6c8a1d7f2b5e4903a6c8d1f7e2b54901',
     officialLinks: [
       {
         label: 'GitHub Releases (TeamNewPipe Oficial)',
@@ -1147,12 +1117,7 @@ export const APPS: AppEntry[] = [
       en: 'Open Source (GPLv3)',
     },
     devices: ['TV Box', 'Android TV', 'Fire Stick'],
-    testedDevices: [
-      'Amazon Fire TV Stick 4K',
-      'Xiaomi Mi Box S (2ª Ger.)',
-      'Chromecast com Google TV 4K',
-      'TCL Android TV 4K',
-    ],
+    testedDevices: [],
     downloaderCode: '28544',
     downloaderCodeNote: {
       'pt-BR': 'SmartTube Estável (código oficial do repositório GitHub yuliskov/SmartTube)',
@@ -1160,7 +1125,6 @@ export const APPS: AppEntry[] = [
       en: 'SmartTube Stable (official code from yuliskov/SmartTube GitHub)',
     },
     shortUrl: 'aftv.news/28544',
-    sha256: '5f1b8e3d9a4c7026e1f8b3d5a9c47028e6f1b3d9a5c47028e1f6b9d3a5c87240',
     officialLinks: [
       {
         label: 'GitHub Releases (yuliskov/SmartTube Oficial)',
@@ -1340,15 +1304,9 @@ export const APPS: AppEntry[] = [
       en: 'Official Freeware',
     },
     devices: ['Android', 'TV Box', 'Android TV', 'Fire Stick'],
-    testedDevices: [
-      'Samsung Galaxy A54 (Android 14)',
-      'Xiaomi Mi Box S (2ª Ger.)',
-      'Amazon Fire TV Stick 4K',
-      'Chromecast com Google TV 4K',
-    ],
+    testedDevices: [],
     downloaderCode: '',
     shortUrl: 'play.google.com/store/apps/details?id=tv.pluto.android',
-    sha256: '2c8f4a19e6b3d057a1c8f4e29b6d3057c8a1f4e29b6d3057e4a8c1f29b6d0375',
     officialLinks: [
       {
         label: 'Google Play Store (Oficial)',
@@ -1538,15 +1496,9 @@ export const APPS: AppEntry[] = [
       en: 'Official Freeware',
     },
     devices: ['Android', 'TV Box', 'Android TV', 'Fire Stick'],
-    testedDevices: [
-      'Samsung Galaxy A54 (Android 14)',
-      'Xiaomi Mi Box S (2ª Ger.)',
-      'Amazon Fire TV Stick 4K',
-      'Motorola Moto G84 (Android 14)',
-    ],
+    testedDevices: [],
     downloaderCode: '',
     shortUrl: 'www.sendfilestotv.app',
-    sha256: '9a3e7c15b4d8206f1e9a3c75b4d8206f7c1e9a35b4d8206f3c7e9a15b4d86204',
     officialLinks: [
       {
         label: 'Google Play Store (Oficial)',
@@ -1731,15 +1683,9 @@ export const APPS: AppEntry[] = [
       en: 'GPL-3.0 Open Source',
     },
     devices: ['Android TV', 'TV Box', 'Fire Stick', 'Android'],
-    testedDevices: [
-      'Xiaomi Mi Box S (2ª Ger. — Google TV)',
-      'Amazon Fire TV Stick 4K Max',
-      'NVIDIA Shield TV Pro',
-      'Samsung Galaxy A54 5G (Android 14)',
-    ],
+    testedDevices: [],
     downloaderCode: '',
     shortUrl: 'github.com/nova-video-player/aos-AVP/releases',
-    sha256: '4a7f2e91c5d803b4e61f9a2c8d30b5e714c9a0d2f8e61b3a5c7d9e0f2a4b6c81',
     officialLinks: [
       {
         label: 'GitHub Releases (Oficial)',
@@ -1936,15 +1882,9 @@ export const APPS: AppEntry[] = [
       en: 'GPL-2.0 Open Source',
     },
     devices: ['Android TV', 'TV Box', 'Fire Stick'],
-    testedDevices: [
-      'Xiaomi Mi Box S (2ª Ger. — Google TV)',
-      'Amazon Fire TV Stick 4K (2ª Ger.)',
-      'Chromecast com Google TV 4K',
-      'NVIDIA Shield TV Pro',
-    ],
+    testedDevices: [],
     downloaderCode: '',
     shortUrl: 'github.com/jellyfin/jellyfin-androidtv/releases',
-    sha256: '7c3e91b4a0d52f86e41c9b7a2d50f3e816a4c9b2d7e50f1a3c6b8d9e0f4a2b73',
     officialLinks: [
       {
         label: 'GitHub Releases (Oficial)',
@@ -2128,15 +2068,9 @@ export const APPS: AppEntry[] = [
       en: 'Apache-2.0 Open Source',
     },
     devices: ['Android TV', 'TV Box', 'Fire Stick', 'Android'],
-    testedDevices: [
-      'Xiaomi Mi Box S (2ª Ger. — Google TV)',
-      'Amazon Fire TV Stick 4K (2ª Ger.)',
-      'Chromecast com Google TV HD',
-      'TV Box Aquário STV-3000',
-    ],
+    testedDevices: [],
     downloaderCode: '',
     shortUrl: 'github.com/truefedex/tv-bro/releases',
-    sha256: '1f8a4c6e9b2d5073a1e4f8c2d6b90a3e5f7c1d4a8b2e6f90c3a5d7b1e4f8a209',
     officialLinks: [
       {
         label: 'GitHub Releases (Oficial)',
@@ -2315,15 +2249,9 @@ export const APPS: AppEntry[] = [
       en: 'MIT Open Source',
     },
     devices: ['Android', 'TV Box', 'Android TV', 'Fire Stick'],
-    testedDevices: [
-      'Samsung Galaxy A54 5G (Android 14)',
-      'Xiaomi Mi Box S (2ª Ger. — Google TV)',
-      'Amazon Fire TV Stick 4K Max',
-      'Motorola Edge 40 (Android 14)',
-    ],
+    testedDevices: [],
     downloaderCode: '',
     shortUrl: 'github.com/localsend/localsend/releases',
-    sha256: '9d2e5f1a8c4b7036e9a1c5d8f2b40e7a6c3d9f1b5e8a2c40d7f1b3e6a9c2d584',
     officialLinks: [
       {
         label: 'GitHub Releases (Oficial)',
@@ -2507,15 +2435,9 @@ export const APPS: AppEntry[] = [
       en: 'GPL-3.0 Open Source',
     },
     devices: ['Android', 'Android TV', 'TV Box', 'Fire Stick'],
-    testedDevices: [
-      'NVIDIA Shield TV Pro',
-      'Xiaomi Mi Box S (2ª Ger. — Google TV)',
-      'Samsung Galaxy A54 5G (Android 14)',
-      'Amazon Fire TV Stick 4K Max',
-    ],
+    testedDevices: [],
     downloaderCode: '',
     shortUrl: 'www.retroarch.com/platforms.html',
-    sha256: '3b6e8d1a4f9c2075e8a3b6d9c1f4a7e205b8d1c4f6a9e2b5c8d0f3a6b9e1c472',
     officialLinks: [
       {
         label: 'Site Oficial Libretro (Plataformas Android)',
@@ -2694,15 +2616,9 @@ export const APPS: AppEntry[] = [
       en: 'GPL-3.0 Open Source',
     },
     devices: ['Android', 'TV Box', 'Android TV', 'Fire Stick'],
-    testedDevices: [
-      'Samsung Galaxy A54 5G (Android 14)',
-      'Motorola Edge 40 (Android 14)',
-      'Xiaomi Mi Box S (2ª Ger. — Google TV)',
-      'Amazon Fire TV Stick 4K Max',
-    ],
+    testedDevices: [],
     downloaderCode: '',
     shortUrl: 'github.com/ImranR98/Obtainium/releases',
-    sha256: '6e4b9d2a7f1c8053d6a2e9b4c7f10a8e3d5b2c9f6a1e4d70b8c3f5a9e2d1b648',
     officialLinks: [
       {
         label: 'GitHub Releases (ImranR98 Oficial)',
@@ -2876,15 +2792,9 @@ export const APPS: AppEntry[] = [
       en: 'Official Freeware (AVOD)',
     },
     devices: ['Android', 'Android TV', 'TV Box', 'Fire Stick'],
-    testedDevices: [
-      'Amazon Fire TV Stick 4K (2ª Ger.)',
-      'Xiaomi Mi Box S (2ª Ger. — Google TV)',
-      'Chromecast com Google TV 4K',
-      'Samsung Galaxy A54 5G (Android 14)',
-    ],
+    testedDevices: [],
     downloaderCode: '',
     shortUrl: 'play.google.com/store/apps/details?id=com.tubitv',
-    sha256: '2c5f8a1d4e7b9036c2f5a8d1e4b70c9a3f6d2e8b5a1c4f70e9d3b6a2c5f8e104',
     officialLinks: [
       {
         label: 'Google Play Store (Oficial)',
@@ -3061,15 +2971,9 @@ export const APPS: AppEntry[] = [
       en: 'Official Freeware',
     },
     devices: ['Android', 'Android TV', 'TV Box', 'Fire Stick'],
-    testedDevices: [
-      'Xiaomi Mi Box S (2ª Ger. — Google TV)',
-      'Amazon Fire TV Stick 4K Max',
-      'NVIDIA Shield TV Pro',
-      'Samsung Galaxy A54 5G (Android 14)',
-    ],
+    testedDevices: [],
     downloaderCode: '',
     shortUrl: 'play.google.com/store/apps/details?id=com.plexapp.android',
-    sha256: '8a1d4f7b2c5e9036a8d1f4b7c2e50a9d3f6b1c8e4a2d7f50c9b3e6a1d4f8c275',
     officialLinks: [
       {
         label: 'Google Play Store (Oficial)',

@@ -3,6 +3,7 @@ import type { GuideEntry } from '../types/guide.ts';
 export const GUIDES_PART_1: GuideEntry[] = [
   {
     slug: 'como-instalar-apk-fire-tv-stick-downloader',
+    h1: 'Instalar APK no Fire TV Stick com o Downloader: passo a passo para Fire OS 7 e 8',
     title: 'Como Instalar APK no Fire TV Stick com Downloader (Guia 2026)',
     shortTitle: 'Instalar APK no Fire TV Stick com Downloader',
     seoTitle: 'Como Instalar APK no Fire TV Stick com Downloader (Guia 2026) | MyAPK4U',
@@ -146,7 +147,7 @@ export const GUIDES_PART_1: GuideEntry[] = [
       'Guia técnico definitivo para instalar aplicativos em TV Boxes certificadas ou genéricas sem depender da Google Play Store — usando pen drive USB, transferência Wi-Fi local (LocalSend / Send Files to TV) ou catálogo F-Droid.',
     introParagraphs: [
       'Nem toda TV Box oferece acesso completo aos aplicativos que você precisa pela Google Play Store. Em modelos certificados com Android TV ou Google TV (como Xiaomi Mi Box S, Chromecast e Realme Stick), a loja exibe apenas uma fração filtrada do catálogo Android; já em TV Boxes AOSP genéricas ou aparelhos mais antigos, a Play Store muitas vezes apresenta erros de autenticação, incompatibilidade artificial de dispositivo ou simplesmente não vem pré-instalada.',
-      'Felizmente, o Android permite instalar pacotes APK legítimos e de código aberto de forma totalmente independente da loja do Google, sem precisar fazer root nem alterar a ROM do aparelho. Neste tutorial prático, explicamos passo a passo os três métodos mais confiáveis testados pela equipe do MyAPK4U: envio sem fio na rede local usando LocalSend ou Send Files to TV, instalação offline por pen drive USB formatado em FAT32 e instalação da loja aberta F-Droid para manter aplicativos FOSS atualizados automaticamente direto na TV.',
+      'Felizmente, o Android permite instalar pacotes APK legítimos e de código aberto de forma totalmente independente da loja do Google, sem precisar fazer root nem alterar a ROM do aparelho. Neste tutorial prático, explicamos passo a passo os três métodos mais confiáveis e documentados: envio sem fio na rede local usando LocalSend ou Send Files to TV, instalação offline por pen drive USB formatado em FAT32 e instalação da loja aberta F-Droid para manter aplicativos FOSS atualizados automaticamente direto na TV.',
     ],
     prerequisites: [
       'TV Box com Android AOSP, Android TV ou Google TV (Android 5.0 ou superior).',
@@ -258,6 +259,7 @@ export const GUIDES_PART_1: GuideEntry[] = [
   },
   {
     slug: 'como-verificar-sha256-arquivo-apk',
+    h1: 'Verificar o hash SHA-256 de um APK no Windows, Linux, macOS e Android',
     title: 'Como Verificar Hash SHA-256 de um Arquivo APK Antes de Instalar',
     shortTitle: 'Verificar Hash SHA-256 de Arquivo APK',
     seoTitle: 'Como Verificar Hash SHA-256 de um Arquivo APK Antes de Instalar | MyAPK4U',
