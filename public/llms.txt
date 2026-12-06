@@ -19,7 +19,7 @@
 - [Downloader by AFTVnews](https://myapk4u.com/app/downloader-apk) — Package: `com.esaba.downloader` | Developer: AFTVnews.com (Elias Saba) | License: Freeware Oficial | Version: v1.4.5 | Category: tv-box-fire-stick
 - [VLC for Android](https://myapk4u.com/app/vlc-for-android-apk) — Package: `org.videolan.vlc` | Developer: VideoLAN | License: Open Source (GPLv2) | Version: v3.5.7 | Category: players-de-midia
 - [Kodi Media Center](https://myapk4u.com/app/kodi-apk) — Package: `org.xbmc.kodi` | Developer: XBMC Foundation | License: Open Source (GPLv2) | Version: v21.1 | Category: players-de-midia
-- [F-Droid](https://myapk4u.com/app/f-droid-apk) — Package: `org.fdroid.fdroid` | Developer: F-Droid Limited | License: Open Source (GPLv3) | Version: v1.20.0 | Category: codigo-aberto
+- [F-Droid](https://myapk4u.com/app/f-droid-apk) — Package: `org.fdroid.fdroid` | Developer: F-Droid Limited | License: Open Source (GPLv3) | Version: v2.0.3 | Category: codigo-aberto
 - [NewPipe](https://myapk4u.com/app/newpipe-apk) — Package: `org.schabi.newpipe` | Developer: Team NewPipe | License: Open Source (GPLv3) | Version: v0.27.4 | Category: codigo-aberto
 - [SmartTube](https://myapk4u.com/app/smarttube-apk) — Package: `com.teamsmart.videomanager.tv` | Developer: Yuriy Lyskov (SmartTube Open Source) | License: Open Source (GPLv3) | Version: v24.16 | Category: tv-box-fire-stick
 - [Pluto TV](https://myapk4u.com/app/pluto-tv-apk) — Package: `tv.pluto.android` | Developer: Pluto Inc. (Paramount Global) | License: Freeware Oficial | Version: v5.42.1 | Category: streaming-oficial

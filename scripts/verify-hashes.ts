@@ -14,7 +14,7 @@ import { APPS } from '../src/data/apps.ts';
 
 // slug -> direct URL of the exact APK matching app.version in src/data/apps.ts
 const OFFICIAL_FILES: Record<string, string> = {
-  // 'f-droid-apk': 'https://f-droid.org/F-Droid.apk',
+  'f-droid-apk': 'https://f-droid.org/F-Droid.apk',
 };
 
 const OUT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src/data/verifiedHashes.ts');

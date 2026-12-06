@@ -6,6 +6,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { LEGACY_GONE_SLUGS } from '../src/utils/legacy.ts';
+import { VERIFIED_HASHES } from '../src/data/verifiedHashes.ts';
 
 const DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const ORIGIN = 'https://myapk4u.com';
@@ -55,7 +56,10 @@ for (const file of walk(DIST)) {
     if (!alts.some(([l]) => l === 'x-default')) errors.push(`${url}: hreflang missing x-default`);
   }
   if (/aggregateRating/.test(html)) errors.push(`${url}: aggregateRating present`);
-  if (/\b[a-f0-9]{64}\b/.test(text(html))) errors.push(`${url}: a 64-hex SHA-256 is printed (must come from verifiedHashes.ts)`);
+  const allowed = new Set(Object.values(VERIFIED_HASHES).map((v) => v.sha256));
+  for (const h of text(html).match(/\b[a-f0-9]{64}\b/g) ?? []) {
+    if (!allowed.has(h)) errors.push(`${url}: printed SHA-256 ${h.slice(0, 12)}… is not in verifiedHashes.ts`);
+  }
   if (/testad[ao]s? (em|pela|pelo)|probad[ao]s? en/i.test(text(html))) warnings.push(`${url}: "tested on" wording`);
 }
 
