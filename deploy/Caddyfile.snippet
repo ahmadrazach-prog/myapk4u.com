@@ -1,11 +1,11 @@
-# Paste inside your myapk4u.com { ... } block, ABOVE the file_server / reverse_proxy lines.
+# Paste inside your myapk4u.com { ... } block, ABOVE the file_server / root lines.
 # Mirrors src/utils/legacy.ts (which the Node server already applies).
 
 # 1) Old modded / unofficial app pages -> 410 Gone
 @gone path_regexp gone ^(/es)?/(app|download)/(spotify-premium-apk|unitv-apk|youcine-apk|tv-express-apk|redplay-apk|my-family-cinema-mfc-apk|eppi-cinema-apk|futemax-tv-apk|magis-tv-apk|xuper-tv-apk)/?$
 handle @gone {
-    header X-Robots-Tag "noindex"
-    respond "410 Gone" 410
+	header X-Robots-Tag "noindex"
+	respond "410 Gone" 410
 }
 
 # 2) Old ?categoria= listing URLs -> new category pages (301)
@@ -18,12 +18,21 @@ redir @cat3 /categoria/tv-box-fire-stick/ 301
 @cat4 query categoria=ferramentas
 redir @cat4 /categoria/codigo-aberto/ 301
 
-# 3) Old ?lang= URLs -> real language URLs (301)
-@langes_home { path / ; query lang=es }
+# 3) Old ?lang=es URLs -> real Spanish URLs (301)
+@langes_home {
+	path /
+	query lang=es
+}
 redir @langes_home /es/ 301
-@langes_app { path_regexp ^/app/([^/]+)$ ; query lang=es }
-redir @langes_app /es/app/{re.1} 301
-@langother { query lang=* }
+
+@langes_app {
+	path_regexp langapp ^/app/([^/]+)$
+	query lang=es
+}
+redir @langes_app /es/app/{re.langapp.1} 301
+
+# Any other ?lang=... -> same path without the parameter
+@langother query lang=*
 redir @langother {path} 301
 
 # 4) /es -> /es/
