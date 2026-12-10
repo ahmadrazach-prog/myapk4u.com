@@ -21,15 +21,15 @@
 - [Kodi Media Center](https://myapk4u.com/app/kodi-apk) — Package: `org.xbmc.kodi` | Developer: XBMC Foundation | License: Open Source (GPLv2) | Version: v21.3 | Category: players-de-midia
 - [F-Droid](https://myapk4u.com/app/f-droid-apk) — Package: `org.fdroid.fdroid` | Developer: F-Droid Limited | License: Open Source (GPLv3) | Version: v2.0.3 | Category: codigo-aberto
 - [NewPipe](https://myapk4u.com/app/newpipe-apk) — Package: `org.schabi.newpipe` | Developer: Team NewPipe | License: Open Source (GPLv3) | Version: v0.29.3 | Category: codigo-aberto
-- [SmartTube](https://myapk4u.com/app/smarttube-apk) — Package: `com.teamsmart.videomanager.tv` | Developer: Yuriy Lyskov (SmartTube Open Source) | License: Open Source (GPLv3) | Version: v24.16 | Category: tv-box-fire-stick
+- [SmartTube](https://myapk4u.com/app/smarttube-apk) — Package: `org.smarttube.stable` | Developer: Yuriy Lyskov (SmartTube Open Source) | License: Open Source (GPLv3) | Version: v32.80 | Category: tv-box-fire-stick
 - [Pluto TV](https://myapk4u.com/app/pluto-tv-apk) — Package: `tv.pluto.android` | Developer: Pluto Inc. (Paramount Global) | License: Freeware Oficial | Version: v5.42.1 | Category: streaming-oficial
 - [Send Files to TV](https://myapk4u.com/app/send-files-to-tv-apk) — Package: `com.yablio.sendfilestotv` | Developer: Yablio | License: Freeware Oficial | Version: v1.3.4 | Category: tv-box-fire-stick
-- [Nova Video Player](https://myapk4u.com/app/nova-video-player-apk) — Package: `org.courville.nova` | Developer: Courville Software | License: GPL-3.0 Open Source | Version: v6.3.14 | Category: players-de-midia
+- [Nova Video Player](https://myapk4u.com/app/nova-video-player-apk) — Package: `org.courville.nova` | Developer: Courville Software | License: GPL-3.0 Open Source | Version: v6.6.12 | Category: players-de-midia
 - [Jellyfin for Android TV](https://myapk4u.com/app/jellyfin-android-tv-apk) — Package: `org.jellyfin.androidtv` | Developer: The Jellyfin Project | License: GPL-2.0 Open Source | Version: v0.20.1 | Category: players-de-midia
-- [TV Bro](https://myapk4u.com/app/tv-bro-apk) — Package: `com.phlox.tvwebbrowser` | Developer: True Fedex | License: Apache-2.0 Open Source | Version: v2.0.3 | Category: tv-box-fire-stick
-- [LocalSend](https://myapk4u.com/app/localsend-apk) — Package: `org.localsend.localsend_app` | Developer: Tien Do Nam | License: MIT Open Source | Version: v1.16.1 | Category: tv-box-fire-stick
+- [TV Bro](https://myapk4u.com/app/tv-bro-apk) — Package: `com.phlox.tvwebbrowser` | Developer: True Fedex | License: Apache-2.0 Open Source | Version: v3.1.1 | Category: tv-box-fire-stick
+- [LocalSend](https://myapk4u.com/app/localsend-apk) — Package: `org.localsend.localsend_app` | Developer: Tien Do Nam | License: MIT Open Source | Version: v1.19.0 | Category: tv-box-fire-stick
 - [RetroArch](https://myapk4u.com/app/retroarch-apk) — Package: `com.retroarch` | Developer: Libretro | License: GPL-3.0 Open Source | Version: v1.19.1 | Category: codigo-aberto
-- [Obtainium](https://myapk4u.com/app/obtainium-apk) — Package: `dev.imranr.obtainium` | Developer: ImranR98 | License: GPL-3.0 Open Source | Version: v1.1.32 | Category: codigo-aberto
+- [Obtainium](https://myapk4u.com/app/obtainium-apk) — Package: `dev.imranr.obtainium` | Developer: ImranR98 | License: GPL-3.0 Open Source | Version: v1.7.5 | Category: codigo-aberto
 - [Tubi TV](https://myapk4u.com/app/tubi-tv-apk) — Package: `com.tubitv` | Developer: Tubi, Inc. | License: Official Freeware (AVOD) | Version: v8.42.0 | Category: streaming-oficial
 - [Plex](https://myapk4u.com/app/plex-apk) — Package: `com.plexapp.android` | Developer: Plex, Inc. | License: Official Freeware | Version: v10.24.0 | Category: streaming-oficial
 

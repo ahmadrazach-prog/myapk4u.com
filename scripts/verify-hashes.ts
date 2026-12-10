@@ -15,6 +15,11 @@ import { APPS } from '../src/data/apps.ts';
 // slug -> direct URL of the exact APK matching app.version in src/data/apps.ts
 const OFFICIAL_FILES: Record<string, string> = {
   'f-droid-apk': 'https://f-droid.org/F-Droid.apk',
+  'smarttube-apk': 'https://github.com/yuliskov/SmartTube/releases/download/32.80s/SmartTube_stable_32.80_universal.apk',
+  'nova-video-player-apk': 'https://github.com/nova-video-player/aos-AVP/releases/download/v6.6.12/org.courville.nova-2677366-6.6.12-20261209.1911-universal-release.apk',
+  'tv-bro-apk': 'https://github.com/truefedex/tv-bro/releases/download/v3.1.1/tvbro-3.1.1-generic-geckoExcluded.apk',
+  'localsend-apk': 'https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-android-arm64v8.apk',
+  'obtainium-apk': 'https://github.com/ImranR98/Obtainium/releases/download/v1.7.5/app-release.apk',
   'newpipe-apk': 'https://github.com/TeamNewPipe/NewPipe/releases/download/v0.29.3/NewPipe_v0.29.3.apk',
   'jellyfin-android-tv-apk': 'https://github.com/jellyfin/jellyfin-androidtv/releases/download/v0.20.1/jellyfin-androidtv-v0.20.1-release.apk',
   'kodi-apk': 'https://mirrors.kodi.tv/releases/android/arm64-v8a/kodi-21.3-Omega-arm64-v8a.apk',

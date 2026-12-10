@@ -122,7 +122,7 @@ export const GUIDES_PART_3: GuideEntry[] = [
       'Este guia mostra o caminho mais seguro: baixar sempre da página oficial de releases, escolher a variante compatível com o processador e instalar uma versão estável. No fim há uma tabela com os erros mais comuns e como resolvê-los. Uma observação importante sobre o uso de clientes não oficiais está nas perguntas frequentes.',
     ],
     prerequisites: [
-      'TV Box, Android TV ou Fire Stick com Android 4.3 ou superior (ou Fire OS equivalente).',
+      'TV Box, Android TV ou Fire Stick com Android 4.2 ou superior (ou Fire OS equivalente).',
       'Conexão à internet e cerca de 200 MB livres.',
       'Permissão para instalar apps de fontes desconhecidas (veja os guias de instalação por Downloader ou por pen drive).',
       'Saber se o aparelho roda em 32 ou 64 bits.',
@@ -131,7 +131,7 @@ export const GUIDES_PART_3: GuideEntry[] = [
     steps: [
       {
         name: 'Confira a compatibilidade do aparelho',
-        text: 'A ficha do SmartTube no MyAPK4U indica Android 4.3 ou superior (Android TV / Fire OS) e variantes arm64-v8a e armeabi-v7a. Veja a versão do sistema em Configurações > Sobre antes de baixar qualquer arquivo.',
+        text: 'A ficha do SmartTube no MyAPK4U indica Android 4.2 ou superior (Android TV / Fire OS) e variantes arm64-v8a e armeabi-v7a. Veja a versão do sistema em Configurações > Sobre antes de baixar qualquer arquivo.',
       },
       {
         name: 'Libere a instalação de fontes desconhecidas',
@@ -148,7 +148,7 @@ export const GUIDES_PART_3: GuideEntry[] = [
       },
       {
         name: 'Instale e abra o aplicativo',
-        text: 'Baixe o arquivo, toque em Instalar, confira o nome do pacote (com.teamsmart.videomanager.tv) e as permissões e conclua a instalação. Depois apague o APK para liberar espaço na memória do aparelho.',
+        text: 'Baixe o arquivo, toque em Instalar, confira o nome do pacote (org.smarttube.stable) e as permissões e conclua a instalação. Depois apague o APK para liberar espaço na memória do aparelho.',
       },
       {
         name: 'Configure e mantenha atualizado',
@@ -157,7 +157,7 @@ export const GUIDES_PART_3: GuideEntry[] = [
     ],
     deepDiveHeading: 'Por que baixar o SmartTube apenas do GitHub oficial',
     deepDiveParagraphs: [
-      'Como o SmartTube não depende de uma loja, páginas de terceiros costumam hospedar cópias do APK. Elas podem estar desatualizadas ou alteradas. O endereço do repositório e o nome do pacote são as duas coisas mais fáceis de conferir: o repositório é github.com/yuliskov/SmartTube e o pacote instalado deve ser com.teamsmart.videomanager.tv.',
+      'Como o SmartTube não depende de uma loja, páginas de terceiros costumam hospedar cópias do APK. Elas podem estar desatualizadas ou alteradas. O endereço do repositório e o nome do pacote são as duas coisas mais fáceis de conferir: o repositório é github.com/yuliskov/SmartTube e o pacote instalado deve ser org.smarttube.stable.',
       'Se o arquivo que você baixou tiver um hash publicado pelo desenvolvedor, compare com o valor do seu arquivo; o guia de SHA-256 mostra como fazer. Ainda não publicamos o hash do SmartTube no MyAPK4U porque não conferimos esse arquivo por conta própria, e só exibimos hashes que verificamos.',
     ],
     table: {
