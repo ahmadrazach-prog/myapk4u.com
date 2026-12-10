@@ -146,14 +146,14 @@ export const APPS: AppEntry[] = [
       glyph: 'downloader',
     },
     seoTitle: {
-      'pt-BR': 'Baixar Downloader APK 1.4.5 | MyAPK4U',
-      es: 'Descargar Downloader APK 1.4.5 | MyAPK4U',
+      'pt-BR': 'Baixar Downloader APK para Fire Stick e TV Box | MyAPK4U',
+      es: 'Descargar Downloader APK para Fire Stick y TV Box | MyAPK4U',
       en: 'Downloader by AFTVnews APK v1.4.5 — Official Guide & Specs | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Baixe o Downloader by AFTVnews 1.4.5, app para instalar APK no Fire TV Stick e TV Box usando só o controle remoto. Fonte oficial e passo a passo.',
-      es: 'Descarga Downloader by AFTVnews 1.4.5, app para instalar APK en Fire TV Stick y TV Box solo con el control remoto. Fuente oficial y guía paso a paso.',
+        'Baixe o Downloader by AFTVnews, app para instalar APK no Fire TV Stick e TV Box usando só o controle remoto. Fonte oficial e passo a passo.',
+      es: 'Descarga Downloader by AFTVnews, app para instalar APK en Fire TV Stick y TV Box solo con el control remoto. Fuente oficial y guía paso a paso.',
       en: 'Technical guide and official specs for Downloader by AFTVnews v1.4.5 (com.esaba.downloader) on Android TV, TV Box, and Fire TV Stick.',
     },
     relatedSlugs: ['send-files-to-tv-apk', 'smarttube-apk', 'f-droid-apk', 'kodi-apk'],
@@ -1139,14 +1139,14 @@ export const APPS: AppEntry[] = [
       glyph: 'smarttube',
     },
     seoTitle: {
-      'pt-BR': 'Baixar SmartTube APK 24.16 | MyAPK4U',
-      es: 'Descargar SmartTube APK 24.16 | MyAPK4U',
+      'pt-BR': 'Baixar SmartTube APK para TV Box e Fire Stick | MyAPK4U',
+      es: 'Descargar SmartTube APK para TV Box y Fire Stick | MyAPK4U',
       en: 'SmartTube APK v24.16 (GPLv3) — Open-Source Android TV Player | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Baixe o SmartTube 24.16 (GPLv3), player de vídeo feito para Android TV, TV Box e Fire Stick. Fonte oficial no GitHub e guia de instalação.',
-      es: 'Descarga SmartTube 24.16 (GPLv3), reproductor de vídeo para Android TV, TV Box y Fire Stick. Fuente oficial en GitHub y guía de instalación.',
+        'Baixe o SmartTube (GPLv3), player de vídeo feito para Android TV, TV Box e Fire Stick. Fonte oficial no GitHub e guia de instalação.',
+      es: 'Descarga SmartTube (GPLv3), reproductor de vídeo para Android TV, TV Box y Fire Stick. Fuente oficial en GitHub y guía de instalación.',
       en: 'Specs and setup guide for SmartTube v24.16 (com.teamsmart.videomanager.tv), the GPLv3 open-source player for Android TV and Fire TV Stick.',
     },
     relatedSlugs: ['downloader-apk', 'send-files-to-tv-apk', 'kodi-apk', 'newpipe-apk'],
@@ -1331,14 +1331,14 @@ export const APPS: AppEntry[] = [
       glyph: 'plutotv',
     },
     seoTitle: {
-      'pt-BR': 'Baixar Pluto TV APK 5.42.1 (Oficial) | MyAPK4U',
-      es: 'Descargar Pluto TV APK 5.42.1 (Oficial) | MyAPK4U',
+      'pt-BR': 'Baixar Pluto TV APK (Oficial) | MyAPK4U',
+      es: 'Descargar Pluto TV APK (Oficial) | MyAPK4U',
       en: 'Pluto TV APK v5.42.1 Official — Free Ad-Supported TV Guide | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Baixe o Pluto TV 5.42.1, serviço oficial de TV grátis com canais ao vivo e filmes. Links oficiais para Android, TV Box e Fire Stick.',
-      es: 'Descarga Pluto TV 5.42.1, servicio oficial de TV gratis con canales en vivo y películas. Enlaces oficiales para Android, TV Box y Fire Stick.',
+        'Baixe o Pluto TV, serviço oficial de TV grátis com canais ao vivo e filmes. Links oficiais para Android, TV Box e Fire Stick.',
+      es: 'Descarga Pluto TV, servicio oficial de TV gratis con canales en vivo y películas. Enlaces oficiales para Android, TV Box y Fire Stick.',
       en: 'Official specs and setup guide for Pluto TV v5.42.1 (tv.pluto.android), Paramount Global’s free ad-supported streaming TV service for Android and TV Box.',
     },
     relatedSlugs: ['downloader-apk', 'kodi-apk', 'vlc-for-android-apk', 'send-files-to-tv-apk'],
@@ -1518,14 +1518,14 @@ export const APPS: AppEntry[] = [
       glyph: 'sendfiles',
     },
     seoTitle: {
-      'pt-BR': 'Baixar Send Files to TV APK 1.3.4 por Wi-Fi | MyAPK4U',
-      es: 'Descargar Send Files to TV APK 1.3.4 por Wi-Fi | MyAPK4U',
+      'pt-BR': 'Baixar Send Files to TV APK por Wi-Fi | MyAPK4U',
+      es: 'Descargar Send Files to TV APK por Wi-Fi | MyAPK4U',
       en: 'Send Files to TV APK v1.3.4 — Local Wi-Fi File Transfer Utility | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Baixe o Send Files to TV 1.3.4 e envie vídeos, fotos e APK do celular para a TV Box ou Fire Stick por Wi-Fi. Fonte oficial e guia de uso.',
-      es: 'Descarga Send Files to TV 1.3.4 y envía vídeos, fotos y APK del móvil a la TV Box o Fire Stick por Wi-Fi. Fuente oficial y guía de uso.',
+        'Baixe o Send Files to TV e envie vídeos, fotos e APK do celular para a TV Box ou Fire Stick por Wi-Fi. Fonte oficial e guia de uso.',
+      es: 'Descarga Send Files to TV y envía vídeos, fotos y APK del móvil a la TV Box o Fire Stick por Wi-Fi. Fuente oficial y guía de uso.',
       en: 'Specs and guide for Send Files to TV v1.3.4 (com.yablio.sendfilestotv) for fast local Wi-Fi file transfers to Android TV, TV Box, and Fire TV Stick.',
     },
     relatedSlugs: ['downloader-apk', 'vlc-for-android-apk', 'kodi-apk', 'smarttube-apk'],
@@ -1705,14 +1705,14 @@ export const APPS: AppEntry[] = [
     ],
     relatedSlugs: ['vlc-for-android-apk', 'kodi-apk', 'jellyfin-android-tv-apk', 'localsend-apk'],
     seoTitle: {
-      'pt-BR': 'Baixar Nova Video Player APK 6.3.14 | MyAPK4U',
-      es: 'Descargar Nova Video Player APK 6.3.14 | MyAPK4U',
+      'pt-BR': 'Baixar Nova Video Player APK para Android TV | MyAPK4U',
+      es: 'Descargar Nova Video Player APK para Android TV | MyAPK4U',
       en: 'Nova Video Player APK v6.3.14 (Open Source) for Android TV & TV Box | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Baixe o Nova Video Player 6.3.14 (GPL-3.0) para organizar filmes e séries no Android TV e TV Box. Fonte oficial e guia de instalação.',
-      es: 'Descarga Nova Video Player 6.3.14 (GPL-3.0) para organizar películas y series en Android TV y TV Box. Fuente oficial y guía de instalación.',
+        'Baixe o Nova Video Player (GPL-3.0) para organizar filmes e séries no Android TV e TV Box. Fonte oficial e guia de instalação.',
+      es: 'Descarga Nova Video Player (GPL-3.0) para organizar películas y series en Android TV y TV Box. Fuente oficial y guía de instalación.',
       en: 'Technical guide for Nova Video Player (org.courville.nova, GPL-3.0) with SMB/UPnP scraping, subtitles, and 4K hardware decoding.',
     },
     iconStyle: {
@@ -2085,14 +2085,14 @@ export const APPS: AppEntry[] = [
     ],
     relatedSlugs: ['downloader-apk', 'localsend-apk', 'send-files-to-tv-apk', 'smarttube-apk'],
     seoTitle: {
-      'pt-BR': 'Baixar TV Bro APK 2.0.3 navegador para TV | MyAPK4U',
-      es: 'Descargar TV Bro APK 2.0.3 navegador para TV | MyAPK4U',
+      'pt-BR': 'Baixar TV Bro APK navegador para TV | MyAPK4U',
+      es: 'Descargar TV Bro APK navegador para TV | MyAPK4U',
       en: 'TV Bro APK v2.0.3 (Apache-2.0) — Web Browser for TV Box & Fire Stick | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Baixe o TV Bro 2.0.3 (Apache-2.0), navegador feito para controle remoto de TV Box, Android TV e Fire Stick. Fonte oficial e guia de instalação.',
-      es: 'Descarga TV Bro 2.0.3 (Apache-2.0), navegador hecho para el control remoto de TV Box, Android TV y Fire Stick. Fuente oficial y guía.',
+        'Baixe o TV Bro (Apache-2.0), navegador feito para controle remoto de TV Box, Android TV e Fire Stick. Fonte oficial e guia de instalação.',
+      es: 'Descarga TV Bro (Apache-2.0), navegador hecho para el control remoto de TV Box, Android TV y Fire Stick. Fuente oficial y guía.',
       en: 'Technical guide for TV Bro (com.phlox.tvwebbrowser, Apache-2.0), an open-source web browser built for Android TV and Fire TV Stick remotes.',
     },
     iconStyle: {
@@ -2271,14 +2271,14 @@ export const APPS: AppEntry[] = [
     ],
     relatedSlugs: ['send-files-to-tv-apk', 'downloader-apk', 'tv-bro-apk', 'obtainium-apk'],
     seoTitle: {
-      'pt-BR': 'Baixar LocalSend APK 1.16.1 enviar arquivos | MyAPK4U',
-      es: 'Descargar LocalSend APK 1.16.1 enviar archivos | MyAPK4U',
+      'pt-BR': 'Baixar LocalSend APK enviar arquivos | MyAPK4U',
+      es: 'Descargar LocalSend APK enviar archivos | MyAPK4U',
       en: 'LocalSend APK v1.16.1 (MIT Open Source) — Cross-Platform Local File Sharing | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Baixe o LocalSend 1.16.1 (MIT), alternativa livre ao AirDrop para enviar arquivos entre celular, PC e TV Box pelo Wi-Fi. Fonte oficial.',
-      es: 'Descarga LocalSend 1.16.1 (MIT), alternativa libre a AirDrop para enviar archivos entre móvil, PC y TV Box por Wi-Fi. Fuente oficial.',
+        'Baixe o LocalSend (MIT), alternativa livre ao AirDrop para enviar arquivos entre celular, PC e TV Box pelo Wi-Fi. Fonte oficial.',
+      es: 'Descarga LocalSend (MIT), alternativa libre a AirDrop para enviar archivos entre móvil, PC y TV Box por Wi-Fi. Fuente oficial.',
       en: 'Technical guide for LocalSend (org.localsend.localsend_app, MIT Open Source) — encrypted local Wi-Fi file sharing across Android, TV Box, Windows, macOS, and Linux.',
     },
     iconStyle: {
@@ -2452,14 +2452,14 @@ export const APPS: AppEntry[] = [
     ],
     relatedSlugs: ['f-droid-apk', 'obtainium-apk', 'kodi-apk', 'localsend-apk'],
     seoTitle: {
-      'pt-BR': 'Baixar RetroArch APK 1.19.1 jogos retrô | MyAPK4U',
-      es: 'Descargar RetroArch APK 1.19.1 juegos retro | MyAPK4U',
+      'pt-BR': 'Baixar RetroArch APK jogos retrô | MyAPK4U',
+      es: 'Descargar RetroArch APK juegos retro | MyAPK4U',
       en: 'RetroArch APK v1.19.1 (GPL-3.0) Official Libretro for Android & TV Box | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Baixe o RetroArch 1.19.1 (GPL-3.0), frontend da Libretro para jogos retrô no Android e TV Box. Fonte oficial e guia de instalação.',
-      es: 'Descarga RetroArch 1.19.1 (GPL-3.0), frontend de Libretro para juegos retro en Android y TV Box. Fuente oficial y guía de instalación.',
+        'Baixe o RetroArch (GPL-3.0), frontend da Libretro para jogos retrô no Android e TV Box. Fonte oficial e guia de instalação.',
+      es: 'Descarga RetroArch (GPL-3.0), frontend de Libretro para juegos retro en Android y TV Box. Fuente oficial y guía de instalación.',
       en: 'Technical guide for RetroArch (com.retroarch, GPL-3.0) by Libretro — open-source multi-system frontend with Vulkan/OpenGL shaders and Bluetooth controller support.',
     },
     iconStyle: {
@@ -2628,14 +2628,14 @@ export const APPS: AppEntry[] = [
     ],
     relatedSlugs: ['f-droid-apk', 'newpipe-apk', 'localsend-apk', 'retroarch-apk'],
     seoTitle: {
-      'pt-BR': 'Baixar Obtainium APK 1.1.32 atualize apps | MyAPK4U',
-      es: 'Descargar Obtainium APK 1.1.32 actualiza apps | MyAPK4U',
+      'pt-BR': 'Baixar Obtainium APK atualize apps | MyAPK4U',
+      es: 'Descargar Obtainium APK actualiza apps | MyAPK4U',
       en: 'Obtainium APK v1.1.32 (GPL-3.0) — Direct GitHub & F-Droid App Updater | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Baixe o Obtainium 1.1.32 (GPL-3.0) e atualize seus apps direto do GitHub e F-Droid. Fonte oficial e guia para Android e TV Box.',
-      es: 'Descarga Obtainium 1.1.32 (GPL-3.0) y actualiza tus apps directo desde GitHub y F-Droid. Fuente oficial y guía para Android y TV Box.',
+        'Baixe o Obtainium (GPL-3.0) e atualize seus apps direto do GitHub e F-Droid. Fonte oficial e guia para Android e TV Box.',
+      es: 'Descarga Obtainium (GPL-3.0) y actualiza tus apps directo desde GitHub y F-Droid. Fuente oficial y guía para Android y TV Box.',
       en: 'Technical guide for Obtainium (dev.imranr.obtainium, GPL-3.0) — track and install Android APK updates directly from GitHub, GitLab, Codeberg, and F-Droid releases.',
     },
     iconStyle: {
@@ -2809,14 +2809,14 @@ export const APPS: AppEntry[] = [
     ],
     relatedSlugs: ['pluto-tv-apk', 'plex-apk', 'smarttube-apk', 'downloader-apk'],
     seoTitle: {
-      'pt-BR': 'Baixar Tubi TV APK 8.42.0 (Oficial) | MyAPK4U',
-      es: 'Descargar Tubi TV APK 8.42.0 (Oficial) | MyAPK4U',
+      'pt-BR': 'Baixar Tubi TV APK (Oficial) | MyAPK4U',
+      es: 'Descargar Tubi TV APK (Oficial) | MyAPK4U',
       en: 'Tubi TV APK v8.42.0 (Official AVOD) for Android, TV Box & Fire Stick | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Baixe o Tubi TV 8.42.0, streaming grátis com anúncios e catálogo de filmes e séries. Links oficiais para Android, TV Box e Fire Stick.',
-      es: 'Descarga Tubi TV 8.42.0, streaming gratis con anuncios y catálogo de películas y series. Enlaces oficiales para Android, TV Box y Fire Stick.',
+        'Baixe o Tubi TV, streaming grátis com anúncios e catálogo de filmes e séries. Links oficiais para Android, TV Box e Fire Stick.',
+      es: 'Descarga Tubi TV, streaming gratis con anuncios y catálogo de películas y series. Enlaces oficiales para Android, TV Box y Fire Stick.',
       en: 'Official technical guide for Tubi TV (com.tubitv) — free ad-supported video on demand (AVOD) streaming app for Android, TV Box, and Fire TV Stick.',
     },
     iconStyle: {
@@ -2988,14 +2988,14 @@ export const APPS: AppEntry[] = [
     ],
     relatedSlugs: ['pluto-tv-apk', 'tubi-tv-apk', 'jellyfin-android-tv-apk', 'kodi-apk'],
     seoTitle: {
-      'pt-BR': 'Baixar Plex APK 10.24.0 (Oficial) | MyAPK4U',
-      es: 'Descargar Plex APK 10.24.0 (Oficial) | MyAPK4U',
+      'pt-BR': 'Baixar Plex APK (Oficial) | MyAPK4U',
+      es: 'Descargar Plex APK (Oficial) | MyAPK4U',
       en: 'Plex APK v10.24.0 (Official) — Free Streaming & Personal Media Client | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Baixe o Plex 10.24.0, app oficial com canais grátis e acesso ao seu servidor de mídia. Links oficiais para Android, TV Box e Fire Stick.',
-      es: 'Descarga Plex 10.24.0, app oficial con canales gratis y acceso a tu servidor de medios. Enlaces oficiales para Android, TV Box y Fire Stick.',
+        'Baixe o Plex, app oficial com canais grátis e acesso ao seu servidor de mídia. Links oficiais para Android, TV Box e Fire Stick.',
+      es: 'Descarga Plex, app oficial con canales gratis y acceso a tu servidor de medios. Enlaces oficiales para Android, TV Box y Fire Stick.',
       en: 'Official technical guide for Plex (com.plexapp.android) — combines free licensed FAST TV channels, on-demand movies, and personal Plex Media Server streaming.',
     },
     iconStyle: {

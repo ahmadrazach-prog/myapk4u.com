@@ -126,6 +126,8 @@ export const GUIDES_PART_1: GuideEntry[] = [
     ],
     relatedAppSlugs: ['downloader-apk', 'smarttube-apk', 'kodi-apk'],
     relatedGuideSlugs: [
+      'como-instalar-smarttube-tv-box-fire-stick',
+      'como-instalar-kodi-tv-box-fire-stick',
       'como-instalar-apk-tv-box-sem-play-store',
       'erro-ao-analisar-o-pacote-apk-como-resolver',
       'como-verificar-sha256-arquivo-apk',
@@ -251,6 +253,7 @@ export const GUIDES_PART_1: GuideEntry[] = [
     ],
     relatedAppSlugs: ['send-files-to-tv-apk', 'localsend-apk', 'f-droid-apk'],
     relatedGuideSlugs: [
+      'melhores-aplicativos-gratis-tv-box',
       'como-instalar-apk-fire-tv-stick-downloader',
       'como-atualizar-apps-open-source-android-automaticamente',
       'erro-ao-analisar-o-pacote-apk-como-resolver',

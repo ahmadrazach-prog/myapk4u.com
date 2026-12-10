@@ -134,6 +134,7 @@ export const GUIDES_PART_2: GuideEntry[] = [
       'jellyfin-android-tv-apk',
     ],
     relatedGuideSlugs: [
+      'como-instalar-kodi-tv-box-fire-stick',
       'como-instalar-apk-tv-box-sem-play-store',
       'como-instalar-apk-fire-tv-stick-downloader',
       'erro-ao-analisar-o-pacote-apk-como-resolver',

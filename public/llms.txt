@@ -33,9 +33,12 @@
 - [Tubi TV](https://myapk4u.com/app/tubi-tv-apk) — Package: `com.tubitv` | Developer: Tubi, Inc. | License: Official Freeware (AVOD) | Version: v8.42.0 | Category: streaming-oficial
 - [Plex](https://myapk4u.com/app/plex-apk) — Package: `com.plexapp.android` | Developer: Plex, Inc. | License: Official Freeware | Version: v10.24.0 | Category: streaming-oficial
 
-## Central de Guias Técnicos e Solução de Problemas (6 tutoriais)
+## Central de Guias Técnicos e Solução de Problemas (9 tutoriais)
 
 - [Central de Guias Técnicos](https://myapk4u.com/guias/) — Todos os tutoriais de instalação APK, verificação SHA-256, comparação de players e correção de erros no Android, TV Box e Fire TV Stick.
+- [Melhores Aplicativos Grátis e Legais para TV Box em 2026](https://myapk4u.com/guias/melhores-aplicativos-gratis-tv-box) — Seleção de aplicativos gratuitos e legais para TV Box, Android TV e Fire Stick, separados por finalidade, com a fonte oficial de download de cada um e dicas para escolher a versão certa.
+- [Como Instalar o SmartTube na TV Box e no Fire Stick](https://myapk4u.com/guias/como-instalar-smarttube-tv-box-fire-stick) — Guia para baixar o SmartTube pela fonte oficial no GitHub, escolher a variante do processador, instalar na TV Box, Android TV ou Fire Stick e manter o app atualizado.
+- [Como Instalar o Kodi na TV Box e no Fire Stick](https://myapk4u.com/guias/como-instalar-kodi-tv-box-fire-stick) — Como baixar o Kodi 21.3 no site oficial, escolher entre 32 e 64 bits, instalar na TV Box ou no Fire Stick, configurar o idioma em português e adicionar a sua biblioteca de mídia.
 - [Como Instalar APK no Fire TV Stick com Downloader (Guia 2026)](https://myapk4u.com/guias/como-instalar-apk-fire-tv-stick-downloader) — Passo a passo atualizado para ativar as Opções de Desenvolvedor no Fire OS 7 e 8, configurar o Downloader by AFTVnews e instalar aplicativos oficiais e open-source como SmartTube e Kodi com segurança.
 - [Como Instalar APK na TV Box sem Play Store via Pen Drive ou Wi-Fi](https://myapk4u.com/guias/como-instalar-apk-tv-box-sem-play-store) — Guia técnico definitivo para instalar aplicativos em TV Boxes certificadas ou genéricas sem depender da Google Play Store — usando pen drive USB, transferência Wi-Fi local (LocalSend / Send Files to TV) ou catálogo F-Droid.
 - [Como Verificar Hash SHA-256 de um Arquivo APK Antes de Instalar](https://myapk4u.com/guias/como-verificar-sha256-arquivo-apk) — Entenda o que é o checksum SHA-256, por que ele garante que um APK não foi corrompido nem adulterado e como executar a validação em segundos no Windows, Linux, macOS ou direto no Android.

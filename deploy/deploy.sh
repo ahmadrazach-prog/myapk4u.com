@@ -59,6 +59,6 @@ t /es/app/kodi-apk 200
 t "/?categoria=musica-audio" 301
 t /categoria/codigo-aberto 301
 printf 'sitemap URLs: '; curl -s https://myapk4u.com/sitemap.xml | grep -c '<loc>' || true
-echo "(expected 51)"
+echo "(expected 54)"
 echo
 echo "Done. Backup is in $BK"

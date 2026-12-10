@@ -3,8 +3,9 @@ import type { GuideEntry } from '../types/guide.ts';
 import { APPS } from './apps.ts';
 import { GUIDES_PART_1 } from './guidesPart1.ts';
 import { GUIDES_PART_2 } from './guidesPart2.ts';
+import { GUIDES_PART_3 } from './guidesPart3.ts';
 
-export const GUIDES: GuideEntry[] = [...GUIDES_PART_1, ...GUIDES_PART_2];
+export const GUIDES: GuideEntry[] = [...GUIDES_PART_3, ...GUIDES_PART_1, ...GUIDES_PART_2];
 
 export function getGuideBySlug(slug: string): GuideEntry | undefined {
   return GUIDES.find((guide) => guide.slug === slug);
