@@ -66,7 +66,7 @@ export const TRUST_PAGES: Record<TrustPageSlug, TrustPageDefinition> = {
     breadcrumbLabel: 'Contato',
     seoTitle: 'Contato — Suporte Editorial e Sugestões | MyAPK4U',
     metaDescription:
-      'Entre em contato com a equipe do MyAPK4U para reportar versões desatualizadas, enviar sugestões de guias, tirar dúvidas técnicas ou tratar de assuntos editoriais.',
+      'Fale com a equipe do MyAPK4U: reporte versões desatualizadas, envie sugestões de guias, tire dúvidas técnicas ou trate de assuntos editoriais.',
     h1: 'Contato',
     subtitle:
       'Fale diretamente com a equipe editorial do MyAPK4U para reportar problemas técnicos, sugerir novos guias ou enviar solicitações formais.',
@@ -142,7 +142,7 @@ export const TRUST_PAGES: Record<TrustPageSlug, TrustPageDefinition> = {
     breadcrumbLabel: 'Termos de Uso',
     seoTitle: 'Termos de Uso — Regras e Responsabilidades | MyAPK4U',
     metaDescription:
-      'Consulte os Termos de Uso do MyAPK4U (myapk4u.com), incluindo a natureza informativa do portal, responsabilidade sobre pacotes de terceiros e propriedade intelectual.',
+      'Termos de Uso do MyAPK4U: natureza informativa do portal, responsabilidade sobre pacotes de terceiros e propriedade intelectual.',
     h1: 'Termos de Uso',
     subtitle:
       'Condições gerais de acesso e utilização do portal informativo MyAPK4U (myapk4u.com).',
@@ -184,7 +184,7 @@ export const TRUST_PAGES: Record<TrustPageSlug, TrustPageDefinition> = {
     breadcrumbLabel: 'DMCA e Remoção de Conteúdo',
     seoTitle: 'DMCA e Remoção de Conteúdo — Direitos Autorais | MyAPK4U',
     metaDescription:
-      'Saiba como enviar uma notificação DMCA ou pedido de remoção de conteúdo protegido por direitos autorais no MyAPK4U (myapk4u.com) com atendimento em até 48 horas.',
+      'Como enviar uma notificação DMCA ou pedido de remoção de conteúdo protegido por direitos autorais no MyAPK4U, com resposta em até 48 horas.',
     h1: 'DMCA e Remoção de Conteúdo',
     subtitle:
       'Política de respeito aos direitos autorais e procedimento objetivo para solicitação de remoção de páginas ou referências no MyAPK4U.',

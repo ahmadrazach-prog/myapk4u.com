@@ -40,6 +40,11 @@ for (const file of walk(DIST)) {
   const lang = pick(html, /<html lang="([^"]*)"/);
   const expected = ORIGIN + (url === '/' ? '/' : url);
   if (!title) errors.push(`${url}: missing <title>`);
+  const metaDesc = pick(html, /<meta name="description" content="([^"]*)"/) || '';
+  if (title && [...title].length > 60) errors.push(`${url}: title is ${[...title].length} chars (max 60): ${title}`);
+  if (!metaDesc) errors.push(`${url}: missing meta description`);
+  else if ([...metaDesc].length > 160) errors.push(`${url}: meta description is ${[...metaDesc].length} chars (max 160)`);
+  else if ([...metaDesc].length < 70) warnings.push(`${url}: meta description only ${[...metaDesc].length} chars`);
   if (h1s.length !== 1) errors.push(`${url}: expected 1 <h1>, found ${h1s.length}`);
   else if (title && h1s[0].toLowerCase() === title.replace(/\s*\|\s*MyAPK4U$/i, '').toLowerCase()) warnings.push(`${url}: H1 equals title`);
   if (h1s[0] && /\|\s*MyAPK4U/i.test(h1s[0])) errors.push(`${url}: brand suffix inside H1`);

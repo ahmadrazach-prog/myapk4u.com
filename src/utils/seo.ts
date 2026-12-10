@@ -16,15 +16,15 @@ export const HOME_VERIFIED_LASTMOD = '2026-11-28';
 export const HOME_SEO_TITLE = 'MyAPK4U — Baixar APK Grátis para Android, TV Box e Fire TV';
 export const HOME_SEO_DESCRIPTION =
   'Encontre aplicativos Android gratuitos para TV Box e Fire TV Stick, consulte fontes oficiais de download e siga nossos guias de instalação em português.';
-export const HOME_SEO_TITLE_ES = 'MyAPK4U — Descargar APK gratis para Android, TV Box y Fire TV';
+export const HOME_SEO_TITLE_ES = 'MyAPK4U — Descargar APK gratis para Android y TV Box';
 export const HOME_SEO_DESCRIPTION_ES =
   'Encuentra aplicaciones Android gratuitas para TV Box y Fire TV Stick, consulta las fuentes oficiales de descarga y sigue nuestras guías de instalación.';
 export const GUIDES_HUB_TITLE = 'Guias Técnicos de APK, TV Box e Fire TV Stick | MyAPK4U';
 export const GUIDES_HUB_DESCRIPTION =
-  'Tutoriais práticos em português para instalar APKs no Fire TV Stick e TV Box sem Play Store, conferir hash SHA-256, resolver erro ao analisar pacote e atualizar apps open-source.';
+  'Guias passo a passo para instalar APK oficial no Fire TV Stick e na TV Box, verificar hash SHA-256 e resolver erros de instalação.';
 export const MOBILE_APP_PAGE_TITLE = 'Instalar Web App MyAPK4U (Android e iOS via PWA) | MyAPK4U';
 export const MOBILE_APP_PAGE_DESCRIPTION =
-  'Instale o Web App oficial MyAPK4U (PWA) no Android (Chrome/Edge) ou no iPhone e iPad via Safari para consultar fontes oficiais de download, códigos Downloader e guias offline.';
+  'Instale o Web App MyAPK4U (PWA) no Android ou iPhone para consultar fontes oficiais de download e guias de instalação, inclusive offline.';
 
 export interface SEOConfig {
   title: string;

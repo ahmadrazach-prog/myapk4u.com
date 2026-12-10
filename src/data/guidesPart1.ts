@@ -6,9 +6,9 @@ export const GUIDES_PART_1: GuideEntry[] = [
     h1: 'Instalar APK no Fire TV Stick com o Downloader: passo a passo para Fire OS 7 e 8',
     title: 'Como Instalar APK no Fire TV Stick com Downloader (Guia 2026)',
     shortTitle: 'Instalar APK no Fire TV Stick com Downloader',
-    seoTitle: 'Como Instalar APK no Fire TV Stick com Downloader (Guia 2026) | MyAPK4U',
+    seoTitle: 'Instalar APK no Fire Stick com Downloader (2026) | MyAPK4U',
     metaDescription:
-      'Tutorial completo 2026 para instalar APKs oficiais e open-source no Amazon Fire TV Stick usando o Downloader by AFTVnews: Opções de Desenvolvedor, códigos e soluções de erro.',
+      'Passo a passo para instalar APK oficial no Fire TV Stick com o Downloader: Opções de Desenvolvedor, URL do GitHub e solução de erros.',
     categoryLabel: 'Fire TV Stick & Fire OS',
     readingTimeMinutes: 8,
     totalTimeIso: 'PT8M',
@@ -136,9 +136,9 @@ export const GUIDES_PART_1: GuideEntry[] = [
     slug: 'como-instalar-apk-tv-box-sem-play-store',
     title: 'Como Instalar APK na TV Box sem Play Store via Pen Drive ou Wi-Fi',
     shortTitle: 'Instalar APK na TV Box sem Play Store',
-    seoTitle: 'Como Instalar APK na TV Box sem Play Store (Pen Drive ou Wi-Fi) | MyAPK4U',
+    seoTitle: 'Instalar APK na TV Box sem Play Store | MyAPK4U',
     metaDescription:
-      'Aprenda 3 métodos confiáveis para instalar APKs em qualquer TV Box sem Google Play Store: via pen drive USB (FAT32), rede Wi-Fi com LocalSend/Send Files to TV ou loja FOSS F-Droid.',
+      'Como instalar APK na TV Box sem Play Store por pen drive ou Wi-Fi: ative fontes desconhecidas, escolha a arquitetura certa e evite erros.',
     categoryLabel: 'TV Box & Android TV',
     readingTimeMinutes: 9,
     totalTimeIso: 'PT10M',
@@ -262,7 +262,7 @@ export const GUIDES_PART_1: GuideEntry[] = [
     h1: 'Verificar o hash SHA-256 de um APK no Windows, Linux, macOS e Android',
     title: 'Como Verificar Hash SHA-256 de um Arquivo APK Antes de Instalar',
     shortTitle: 'Verificar Hash SHA-256 de Arquivo APK',
-    seoTitle: 'Como Verificar Hash SHA-256 de um Arquivo APK Antes de Instalar | MyAPK4U',
+    seoTitle: 'Verificar SHA-256 de um APK antes de Instalar | MyAPK4U',
     metaDescription:
       'Aprenda a conferir o checksum SHA-256 e a assinatura criptográfica de qualquer arquivo APK no Windows, Linux, macOS e Android antes da instalação.',
     categoryLabel: 'Segurança & Integridade',

@@ -16,11 +16,11 @@ export const CATEGORIES: CategoryInfo[] = [
     },
     seoTitle: 'Apps para TV Box, Android TV e Fire Stick (APK) | MyAPK4U',
     metaDescription:
-      'Lista de apps oficiais e open-source em APK para TV Box, Android TV e Fire TV Stick com fontes verificadas, códigos Downloader conferidos e guias de instalação.',
+      'Apps oficiais e open-source para TV Box, Android TV e Fire TV Stick: fonte oficial de cada APK e guias de instalação passo a passo.',
     h1: 'Apps e APK Grátis para TV Box, Android TV e Fire TV Stick',
     introParagraphs: [
       'Esta categoria reúne utilitários gratuitos oficiais e ferramentas open-source projetadas para facilitar a rotina em aparelhos Android TV, TV Box e Amazon Fire TV Stick. Cada página detalha a navegação por controle remoto (D-pad), requisitos mínimos do sistema operacional e o método mais prático de instalação.',
-      'Todos os aplicativos listados aqui são distribuídos legitimamente pelos seus respectivos desenvolvedores ou repositórios de código aberto, acompanhados de fontes oficiais verificadas, instruções de envio via rede Wi-Fi local, ADB ou pen drive USB e assinatura SHA-256 para conferência.',
+      'Todos os aplicativos listados aqui são distribuídos legitimamente pelos seus respectivos desenvolvedores ou repositórios de código aberto, acompanhados da fonte oficial de cada arquivo, instruções de envio via rede Wi-Fi local, ADB ou pen drive USB e, nos apps em que já conferimos o arquivo oficial, o hash SHA-256 para verificação.',
     ],
     lastModified: '2026-11-28',
   },
@@ -39,7 +39,7 @@ export const CATEGORIES: CategoryInfo[] = [
     },
     seoTitle: 'Players de Mídia Open Source para Android e TV Box | MyAPK4U',
     metaDescription:
-      'Conheça os melhores players de mídia de código aberto para Android, TV Box e Fire TV Stick, incluindo VLC, Kodi, Nova Video Player e Jellyfin, com guia de instalação e SHA-256.',
+      'Players de mídia open-source para Android, TV Box e Fire Stick: VLC, Kodi, Nova Video Player e Jellyfin, com fonte oficial e guia de instalação.',
     h1: 'Players de Mídia e Centrais Multimídia Open Source',
     introParagraphs: [
       'Os players de mídia de código aberto são a escolha mais confiável para reproduzir acervos pessoais em HD e 4K, organizar bibliotecas em servidores locais (SMB, NFS, WebDAV, DLNA e Jellyfin) e garantir compatibilidade ampla com codecs modernos sem depender de formatos proprietários.',
@@ -59,9 +59,9 @@ export const CATEGORIES: CategoryInfo[] = [
       es: 'Tiendas independientes, gestores de actualizaciones y apps FOSS bajo licencia GPLv3 centradas en transparencia y código auditable.',
       en: 'Independent FOSS repositories, release updaters, and GPLv3 Android applications focused on transparency and privacy.',
     },
-    seoTitle: 'Aplicativos Android de Código Aberto (FOSS / GPLv3) | MyAPK4U',
+    seoTitle: 'Apps Android de Código Aberto (FOSS) | MyAPK4U',
     metaDescription:
-      'Explore aplicativos Android open-source sob licença GPLv3, incluindo F-Droid, NewPipe, RetroArch e Obtainium, com fichas técnicas, pacotes oficiais, hash SHA-256 e guias de instalação.',
+      'Apps Android open-source como F-Droid, NewPipe, RetroArch e Obtainium: fonte oficial, ficha técnica e guia de instalação.',
     h1: 'Aplicativos de Código Aberto (FOSS) para Android',
     introParagraphs: [
       'O ecossistema de software livre e código aberto (FOSS) oferece alternativas auditáveis, leves e livres de rastreadores para usuários de smartphones Android e dispositivos TV Box. Como o código-fonte é público, qualquer desenvolvedor pode inspecionar permissões e compilações.',
@@ -146,14 +146,14 @@ export const APPS: AppEntry[] = [
       glyph: 'downloader',
     },
     seoTitle: {
-      'pt-BR': 'Downloader by AFTVnews APK v1.4.5 — Guia e Download Oficial | MyAPK4U',
-      es: 'Descargar Downloader by AFTVnews APK v1.4.5 Oficial | MyAPK4U',
+      'pt-BR': 'Baixar Downloader APK 1.4.5 | MyAPK4U',
+      es: 'Descargar Downloader APK 1.4.5 | MyAPK4U',
       en: 'Downloader by AFTVnews APK v1.4.5 — Official Guide & Specs | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Guia técnico e download oficial do Downloader by AFTVnews v1.4.5 (com.esaba.downloader) para TV Box, Android TV e Fire TV Stick. Veja a fonte oficial do hash SHA-256 e a instalação via ADB ou USB.',
-      es: 'Guía técnica y descarga oficial de Downloader by AFTVnews v1.4.5 (com.esaba.downloader) para TV Box, Android TV y Fire TV Stick.',
+        'Baixe o Downloader by AFTVnews 1.4.5, app para instalar APK no Fire TV Stick e TV Box usando só o controle remoto. Fonte oficial e passo a passo.',
+      es: 'Descarga Downloader by AFTVnews 1.4.5, app para instalar APK en Fire TV Stick y TV Box solo con el control remoto. Fuente oficial y guía paso a paso.',
       en: 'Technical guide and official specs for Downloader by AFTVnews v1.4.5 (com.esaba.downloader) on Android TV, TV Box, and Fire TV Stick.',
     },
     relatedSlugs: ['send-files-to-tv-apk', 'smarttube-apk', 'f-droid-apk', 'kodi-apk'],
@@ -349,14 +349,14 @@ export const APPS: AppEntry[] = [
       glyph: 'vlc',
     },
     seoTitle: {
-      'pt-BR': 'VLC for Android APK v3.7.1 (GPLv2) — Download e Guia | MyAPK4U',
-      es: 'Descargar VLC for Android APK v3.7.1 (GPLv2) | MyAPK4U',
+      'pt-BR': 'Baixar VLC APK 3.7.1 para Android e TV Box | MyAPK4U',
+      es: 'Descargar VLC APK 3.7.1 para Android y TV Box | MyAPK4U',
       en: 'VLC for Android APK v3.7.1 (GPLv2) — Official Guide & Specs | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Baixe o VLC for Android v3.7.1 (org.videolan.vlc), player open-source sob licença GPLv2 da VideoLAN. Compatível com MKV, H.265/HEVC, legendas SRT/ASS, SMB e Android TV.',
-      es: 'Descarga VLC for Android v3.7.1 (org.videolan.vlc), reproductor de código abierto GPLv2 compatible con MKV, HEVC, subtítulos y Android TV.',
+        'Baixe o VLC for Android 3.7.1 (GPLv2), player que abre quase todo formato de vídeo e áudio. Link oficial, hash SHA-256 verificado e guia para TV Box.',
+      es: 'Descarga VLC for Android 3.7.1 (GPLv2), reproductor que abre casi todo formato de vídeo y audio. Enlace oficial, hash SHA-256 verificado y guía para TV Box.',
       en: 'Specs and setup guide for VLC for Android v3.7.1 (org.videolan.vlc), the GPLv2 open-source media player by VideoLAN.',
     },
     relatedSlugs: ['kodi-apk', 'send-files-to-tv-apk', 'downloader-apk', 'f-droid-apk'],
@@ -567,14 +567,14 @@ export const APPS: AppEntry[] = [
       glyph: 'kodi',
     },
     seoTitle: {
-      'pt-BR': 'Kodi Media Center APK v21.3 Omega (GPLv2) — Guia TV Box | MyAPK4U',
-      es: 'Descargar Kodi Media Center APK v21.3 Omega (GPLv2) | MyAPK4U',
+      'pt-BR': 'Baixar Kodi APK 21.3 para TV Box e Fire Stick | MyAPK4U',
+      es: 'Descargar Kodi APK 21.3 para TV Box y Fire Stick | MyAPK4U',
       en: 'Kodi Media Center APK v21.3 Omega (GPLv2) — Specs & Guide | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Ficha técnica e guia de instalação do Kodi Media Center v21.3 Omega (org.xbmc.kodi), central multimídia open-source GPLv2 para Android TV, TV Box, Fire TV Stick e smartphones.',
-      es: 'Ficha técnica y guía de instalación de Kodi Media Center v21.3 Omega (org.xbmc.kodi) de código abierto GPLv2 para Android TV y Fire Stick.',
+        'Baixe o Kodi 21.3 Omega (GPLv2) para TV Box, Android TV e Fire Stick. Links oficiais, hash SHA-256 verificado e guia de instalação passo a passo.',
+      es: 'Descarga Kodi 21.3 Omega (GPLv2) para TV Box, Android TV y Fire Stick. Enlaces oficiales, hash SHA-256 verificado y guía de instalación paso a paso.',
       en: 'Technical specs and installation guide for Kodi Media Center v21.3 Omega (org.xbmc.kodi), GPLv2 open-source home theater software.',
     },
     relatedSlugs: ['vlc-for-android-apk', 'downloader-apk', 'send-files-to-tv-apk', 'smarttube-apk'],
@@ -765,14 +765,14 @@ export const APPS: AppEntry[] = [
       glyph: 'fdroid',
     },
     seoTitle: {
-      'pt-BR': 'F-Droid APK v2.0.3 (GPLv3) — Loja Open Source Android | MyAPK4U',
-      es: 'Descargar F-Droid APK v2.0.3 (GPLv3) — Repositorio Open Source | MyAPK4U',
+      'pt-BR': 'Baixar F-Droid APK 2.0.3 loja open source | MyAPK4U',
+      es: 'Descargar F-Droid APK 2.0.3 tienda open source | MyAPK4U',
       en: 'F-Droid APK v2.0.3 (GPLv3) — Open-Source Android App Store | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Saiba como instalar o F-Droid v2.0.3 (org.fdroid.fdroid), catálogo oficial de aplicativos Android de código aberto (FOSS) compilados a partir do código-fonte com assinatura criptográfica.',
-      es: 'Guía para instalar F-Droid v2.0.3 (org.fdroid.fdroid), catálogo oficial de aplicaciones Android de código abierto (FOSS) bajo licencia GPLv3.',
+        'Baixe o F-Droid 2.0.3, loja de apps Android de código aberto. Link oficial, hash SHA-256 verificado e passo a passo de instalação no Android e TV Box.',
+      es: 'Descarga F-Droid 2.0.3, tienda de apps Android de código abierto. Enlace oficial, hash SHA-256 verificado y guía de instalación en Android y TV Box.',
       en: 'Technical guide to installing F-Droid v2.0.3 (org.fdroid.fdroid), the GPLv3 FOSS Android app repository.',
     },
     relatedSlugs: ['newpipe-apk', 'vlc-for-android-apk', 'downloader-apk', 'send-files-to-tv-apk'],
@@ -952,14 +952,14 @@ export const APPS: AppEntry[] = [
       glyph: 'newpipe',
     },
     seoTitle: {
-      'pt-BR': 'NewPipe APK v0.29.3 (GPLv3) — Player Leve Open Source | MyAPK4U',
-      es: 'Descargar NewPipe APK v0.29.3 (GPLv3) — Reproductor Ligero | MyAPK4U',
+      'pt-BR': 'Baixar NewPipe APK 0.29.3 player leve | MyAPK4U',
+      es: 'Descargar NewPipe APK 0.29.3 reproductor ligero | MyAPK4U',
       en: 'NewPipe APK v0.29.3 (GPLv3) — Lightweight Open-Source Player | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Confira o NewPipe v0.29.3 (org.schabi.newpipe), player leve de código aberto (GPLv3) que dispensa Google Play Services e salva assinaturas localmente no Android.',
-      es: 'Ficha técnica de NewPipe v0.29.3 (org.schabi.newpipe), reproductor ligero de código abierto GPLv3 sin dependencias de Google Play Services.',
+        'Baixe o NewPipe 0.29.3 (GPLv3), player leve de código aberto para Android. Fonte oficial, hash SHA-256 verificado e guia de instalação.',
+      es: 'Descarga NewPipe 0.29.3 (GPLv3), reproductor ligero de código abierto para Android. Fuente oficial, hash SHA-256 verificado y guía de instalación.',
       en: 'Technical details and setup guide for NewPipe v0.29.3 (org.schabi.newpipe), the GPLv3 lightweight privacy-focused media player for Android.',
     },
     relatedSlugs: ['f-droid-apk', 'smarttube-apk', 'vlc-for-android-apk', 'downloader-apk'],
@@ -1139,14 +1139,14 @@ export const APPS: AppEntry[] = [
       glyph: 'smarttube',
     },
     seoTitle: {
-      'pt-BR': 'SmartTube APK v24.16 (GPLv3) — Player Open Source Android TV | MyAPK4U',
-      es: 'Descargar SmartTube APK v24.16 (GPLv3) para Android TV y Fire Stick | MyAPK4U',
+      'pt-BR': 'Baixar SmartTube APK 24.16 | MyAPK4U',
+      es: 'Descargar SmartTube APK 24.16 | MyAPK4U',
       en: 'SmartTube APK v24.16 (GPLv3) — Open-Source Android TV Player | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Guia técnico e instalação do SmartTube v24.16 (com.teamsmart.videomanager.tv), player open-source sob licença GPLv3 feito para TV Box, Android TV e Fire TV Stick. Código Downloader 28544.',
-      es: 'Guía técnica de SmartTube v24.16 (com.teamsmart.videomanager.tv), reproductor de código abierto GPLv3 para Android TV y Fire TV Stick. Código Downloader 28544.',
+        'Baixe o SmartTube 24.16 (GPLv3), player de vídeo feito para Android TV, TV Box e Fire Stick. Fonte oficial no GitHub e guia de instalação.',
+      es: 'Descarga SmartTube 24.16 (GPLv3), reproductor de vídeo para Android TV, TV Box y Fire Stick. Fuente oficial en GitHub y guía de instalación.',
       en: 'Specs and setup guide for SmartTube v24.16 (com.teamsmart.videomanager.tv), the GPLv3 open-source player for Android TV and Fire TV Stick.',
     },
     relatedSlugs: ['downloader-apk', 'send-files-to-tv-apk', 'kodi-apk', 'newpipe-apk'],
@@ -1331,14 +1331,14 @@ export const APPS: AppEntry[] = [
       glyph: 'plutotv',
     },
     seoTitle: {
-      'pt-BR': 'Pluto TV APK v5.42.1 Oficial — TV Gratuita Licenciada | MyAPK4U',
-      es: 'Descargar Pluto TV APK v5.42.1 Oficial Gratis | MyAPK4U',
+      'pt-BR': 'Baixar Pluto TV APK 5.42.1 (Oficial) | MyAPK4U',
+      es: 'Descargar Pluto TV APK 5.42.1 (Oficial) | MyAPK4U',
       en: 'Pluto TV APK v5.42.1 Official — Free Ad-Supported TV Guide | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Guia técnico do Pluto TV v5.42.1 (tv.pluto.android), plataforma oficial gratuita (FAST) da Paramount Global com canais temáticos ao vivo e filmes sob demanda para Android e TV Box.',
-      es: 'Guía técnica de Pluto TV v5.42.1 (tv.pluto.android), plataforma oficial gratuita con canales en vivo y películas bajo demanda para Android y TV Box.',
+        'Baixe o Pluto TV 5.42.1, serviço oficial de TV grátis com canais ao vivo e filmes. Links oficiais para Android, TV Box e Fire Stick.',
+      es: 'Descarga Pluto TV 5.42.1, servicio oficial de TV gratis con canales en vivo y películas. Enlaces oficiales para Android, TV Box y Fire Stick.',
       en: 'Official specs and setup guide for Pluto TV v5.42.1 (tv.pluto.android), Paramount Global’s free ad-supported streaming TV service for Android and TV Box.',
     },
     relatedSlugs: ['downloader-apk', 'kodi-apk', 'vlc-for-android-apk', 'send-files-to-tv-apk'],
@@ -1518,14 +1518,14 @@ export const APPS: AppEntry[] = [
       glyph: 'sendfiles',
     },
     seoTitle: {
-      'pt-BR': 'Send Files to TV APK v1.3.4 — Transferir Arquivos por Wi-Fi | MyAPK4U',
-      es: 'Descargar Send Files to TV APK v1.3.4 — Transferencia Wi-Fi Local | MyAPK4U',
+      'pt-BR': 'Baixar Send Files to TV APK 1.3.4 por Wi-Fi | MyAPK4U',
+      es: 'Descargar Send Files to TV APK 1.3.4 por Wi-Fi | MyAPK4U',
       en: 'Send Files to TV APK v1.3.4 — Local Wi-Fi File Transfer Utility | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Guia técnico do Send Files to TV v1.3.4 (com.yablio.sendfilestotv): envie vídeos, fotos, legendas e pacotes APK do celular ou PC para Android TV, TV Box e Fire TV Stick pela rede Wi-Fi local.',
-      es: 'Guía técnica de Send Files to TV v1.3.4 (com.yablio.sendfilestotv): transfiere videos, fotos y archivos APK por Wi-Fi local a tu Android TV o Fire Stick.',
+        'Baixe o Send Files to TV 1.3.4 e envie vídeos, fotos e APK do celular para a TV Box ou Fire Stick por Wi-Fi. Fonte oficial e guia de uso.',
+      es: 'Descarga Send Files to TV 1.3.4 y envía vídeos, fotos y APK del móvil a la TV Box o Fire Stick por Wi-Fi. Fuente oficial y guía de uso.',
       en: 'Specs and guide for Send Files to TV v1.3.4 (com.yablio.sendfilestotv) for fast local Wi-Fi file transfers to Android TV, TV Box, and Fire TV Stick.',
     },
     relatedSlugs: ['downloader-apk', 'vlc-for-android-apk', 'kodi-apk', 'smarttube-apk'],
@@ -1705,14 +1705,14 @@ export const APPS: AppEntry[] = [
     ],
     relatedSlugs: ['vlc-for-android-apk', 'kodi-apk', 'jellyfin-android-tv-apk', 'localsend-apk'],
     seoTitle: {
-      'pt-BR': 'Nova Video Player APK v6.3.14 (Open Source) para Android TV e TV Box | MyAPK4U',
-      es: 'Nova Video Player APK v6.3.14 (Open Source) para Android TV y TV Box | MyAPK4U',
+      'pt-BR': 'Baixar Nova Video Player APK 6.3.14 | MyAPK4U',
+      es: 'Descargar Nova Video Player APK 6.3.14 | MyAPK4U',
       en: 'Nova Video Player APK v6.3.14 (Open Source) for Android TV & TV Box | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Ficha técnica do Nova Video Player (org.courville.nova) sob licença GPL-3.0: player de vídeo open-source com biblioteca SMB/UPnP, legendas e aceleração 4K para TV Box e Fire TV Stick.',
-      es: 'Ficha técnica de Nova Video Player (org.courville.nova) bajo licencia GPL-3.0 para Android TV, TV Box y Fire TV Stick.',
+        'Baixe o Nova Video Player 6.3.14 (GPL-3.0) para organizar filmes e séries no Android TV e TV Box. Fonte oficial e guia de instalação.',
+      es: 'Descarga Nova Video Player 6.3.14 (GPL-3.0) para organizar películas y series en Android TV y TV Box. Fuente oficial y guía de instalación.',
       en: 'Technical guide for Nova Video Player (org.courville.nova, GPL-3.0) with SMB/UPnP scraping, subtitles, and 4K hardware decoding.',
     },
     iconStyle: {
@@ -1904,14 +1904,14 @@ export const APPS: AppEntry[] = [
     ],
     relatedSlugs: ['kodi-apk', 'nova-video-player-apk', 'vlc-for-android-apk', 'plex-apk'],
     seoTitle: {
-      'pt-BR': 'Jellyfin for Android TV APK v0.20.1 (GPL-2.0) para TV Box e Fire Stick | MyAPK4U',
-      es: 'Jellyfin for Android TV APK v0.20.1 (GPL-2.0) para TV Box y Fire Stick | MyAPK4U',
+      'pt-BR': 'Baixar Jellyfin APK 0.20.1 para Android TV | MyAPK4U',
+      es: 'Descargar Jellyfin APK 0.20.1 para Android TV | MyAPK4U',
       en: 'Jellyfin for Android TV APK v0.20.1 (GPL-2.0) for TV Box & Fire Stick | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Baixe e configure o Jellyfin for Android TV (org.jellyfin.androidtv), cliente open-source gratuito para conectar sua TV Box ou Fire TV Stick ao seu servidor pessoal Jellyfin.',
-      es: 'Guía técnica de Jellyfin for Android TV (org.jellyfin.androidtv), cliente de código abierto para tu servidor multimedia personal.',
+        'Baixe o Jellyfin for Android TV 0.20.1 (GPL-2.0) e acesse seu servidor de mídia na TV Box ou Fire Stick. Fonte oficial, hash SHA-256 verificado e guia.',
+      es: 'Descarga Jellyfin for Android TV 0.20.1 (GPL-2.0) y accede a tu servidor de medios en TV Box o Fire Stick. Fuente oficial, hash SHA-256 verificado y guía.',
       en: 'Official technical guide for Jellyfin for Android TV (org.jellyfin.androidtv, GPL-2.0), the open-source TV client for your personal Jellyfin media server.',
     },
     iconStyle: {
@@ -2085,14 +2085,14 @@ export const APPS: AppEntry[] = [
     ],
     relatedSlugs: ['downloader-apk', 'localsend-apk', 'send-files-to-tv-apk', 'smarttube-apk'],
     seoTitle: {
-      'pt-BR': 'TV Bro APK v2.0.3 (Apache-2.0) — Navegador para TV Box e Fire Stick | MyAPK4U',
-      es: 'TV Bro APK v2.0.3 (Apache-2.0) — Navegador para TV Box y Fire Stick | MyAPK4U',
+      'pt-BR': 'Baixar TV Bro APK 2.0.3 navegador para TV | MyAPK4U',
+      es: 'Descargar TV Bro APK 2.0.3 navegador para TV | MyAPK4U',
       en: 'TV Bro APK v2.0.3 (Apache-2.0) — Web Browser for TV Box & Fire Stick | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Conheça o TV Bro (com.phlox.tvwebbrowser), navegador web open-source sob licença Apache-2.0 feito sob medida para controle remoto em Android TV, TV Box e Amazon Fire TV Stick.',
-      es: 'Ficha técnica de TV Bro (com.phlox.tvwebbrowser), navegador web de código abierto diseñado para el control remoto de Android TV y Fire TV Stick.',
+        'Baixe o TV Bro 2.0.3 (Apache-2.0), navegador feito para controle remoto de TV Box, Android TV e Fire Stick. Fonte oficial e guia de instalação.',
+      es: 'Descarga TV Bro 2.0.3 (Apache-2.0), navegador hecho para el control remoto de TV Box, Android TV y Fire Stick. Fuente oficial y guía.',
       en: 'Technical guide for TV Bro (com.phlox.tvwebbrowser, Apache-2.0), an open-source web browser built for Android TV and Fire TV Stick remotes.',
     },
     iconStyle: {
@@ -2271,14 +2271,14 @@ export const APPS: AppEntry[] = [
     ],
     relatedSlugs: ['send-files-to-tv-apk', 'downloader-apk', 'tv-bro-apk', 'obtainium-apk'],
     seoTitle: {
-      'pt-BR': 'LocalSend APK v1.16.1 (MIT Open Source) — Enviar Arquivos sem Internet | MyAPK4U',
-      es: 'LocalSend APK v1.16.1 (MIT Open Source) — Transferir Archivos por Wi-Fi | MyAPK4U',
+      'pt-BR': 'Baixar LocalSend APK 1.16.1 enviar arquivos | MyAPK4U',
+      es: 'Descargar LocalSend APK 1.16.1 enviar archivos | MyAPK4U',
       en: 'LocalSend APK v1.16.1 (MIT Open Source) — Cross-Platform Local File Sharing | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'LocalSend (org.localsend.localsend_app) sob licença MIT Open Source: transfira APKs, vídeos, fotos e textos entre celular, PC e TV Box pela rede Wi-Fi com criptografia TLS.',
-      es: 'Ficha técnica de LocalSend (org.localsend.localsend_app), alternativa libre tipo AirDrop para transferir archivos por Wi-Fi con cifrado TLS.',
+        'Baixe o LocalSend 1.16.1 (MIT), alternativa livre ao AirDrop para enviar arquivos entre celular, PC e TV Box pelo Wi-Fi. Fonte oficial.',
+      es: 'Descarga LocalSend 1.16.1 (MIT), alternativa libre a AirDrop para enviar archivos entre móvil, PC y TV Box por Wi-Fi. Fuente oficial.',
       en: 'Technical guide for LocalSend (org.localsend.localsend_app, MIT Open Source) — encrypted local Wi-Fi file sharing across Android, TV Box, Windows, macOS, and Linux.',
     },
     iconStyle: {
@@ -2452,14 +2452,14 @@ export const APPS: AppEntry[] = [
     ],
     relatedSlugs: ['f-droid-apk', 'obtainium-apk', 'kodi-apk', 'localsend-apk'],
     seoTitle: {
-      'pt-BR': 'RetroArch APK v1.19.1 (GPL-3.0) Oficial Libretro para Android e TV Box | MyAPK4U',
-      es: 'RetroArch APK v1.19.1 (GPL-3.0) Oficial Libretro para Android y TV Box | MyAPK4U',
+      'pt-BR': 'Baixar RetroArch APK 1.19.1 jogos retrô | MyAPK4U',
+      es: 'Descargar RetroArch APK 1.19.1 juegos retro | MyAPK4U',
       en: 'RetroArch APK v1.19.1 (GPL-3.0) Official Libretro for Android & TV Box | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Guia técnico do RetroArch (com.retroarch) sob licença GPL-3.0 da Libretro: frontend open-source para jogos homebrew e clássicos com suporte a gamepads Bluetooth em Android e TV Box.',
-      es: 'Ficha técnica de RetroArch (com.retroarch, GPL-3.0): frontend de código abierto de Libretro compatible con mandos Bluetooth en Android y TV Box.',
+        'Baixe o RetroArch 1.19.1 (GPL-3.0), frontend da Libretro para jogos retrô no Android e TV Box. Fonte oficial e guia de instalação.',
+      es: 'Descarga RetroArch 1.19.1 (GPL-3.0), frontend de Libretro para juegos retro en Android y TV Box. Fuente oficial y guía de instalación.',
       en: 'Technical guide for RetroArch (com.retroarch, GPL-3.0) by Libretro — open-source multi-system frontend with Vulkan/OpenGL shaders and Bluetooth controller support.',
     },
     iconStyle: {
@@ -2628,14 +2628,14 @@ export const APPS: AppEntry[] = [
     ],
     relatedSlugs: ['f-droid-apk', 'newpipe-apk', 'localsend-apk', 'retroarch-apk'],
     seoTitle: {
-      'pt-BR': 'Obtainium APK v1.1.32 (GPL-3.0) — Atualize Apps direto do GitHub | MyAPK4U',
-      es: 'Obtainium APK v1.1.32 (GPL-3.0) — Actualiza Apps directo desde GitHub | MyAPK4U',
+      'pt-BR': 'Baixar Obtainium APK 1.1.32 atualize apps | MyAPK4U',
+      es: 'Descargar Obtainium APK 1.1.32 actualiza apps | MyAPK4U',
       en: 'Obtainium APK v1.1.32 (GPL-3.0) — Direct GitHub & F-Droid App Updater | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Conheça o Obtainium (dev.imranr.obtainium), gerenciador open-source GPL-3.0 que baixa e atualiza aplicativos Android diretamente das páginas de Releases no GitHub, GitLab e F-Droid.',
-      es: 'Guía técnica de Obtainium (dev.imranr.obtainium, GPL-3.0) para descargar y actualizar aplicaciones directamente desde GitHub, GitLab y F-Droid.',
+        'Baixe o Obtainium 1.1.32 (GPL-3.0) e atualize seus apps direto do GitHub e F-Droid. Fonte oficial e guia para Android e TV Box.',
+      es: 'Descarga Obtainium 1.1.32 (GPL-3.0) y actualiza tus apps directo desde GitHub y F-Droid. Fuente oficial y guía para Android y TV Box.',
       en: 'Technical guide for Obtainium (dev.imranr.obtainium, GPL-3.0) — track and install Android APK updates directly from GitHub, GitLab, Codeberg, and F-Droid releases.',
     },
     iconStyle: {
@@ -2809,14 +2809,14 @@ export const APPS: AppEntry[] = [
     ],
     relatedSlugs: ['pluto-tv-apk', 'plex-apk', 'smarttube-apk', 'downloader-apk'],
     seoTitle: {
-      'pt-BR': 'Tubi TV APK v8.42.0 (Oficial AVOD) para Android, TV Box e Fire Stick | MyAPK4U',
-      es: 'Tubi TV APK v8.42.0 (Oficial AVOD) para Android, TV Box y Fire Stick | MyAPK4U',
+      'pt-BR': 'Baixar Tubi TV APK 8.42.0 (Oficial) | MyAPK4U',
+      es: 'Descargar Tubi TV APK 8.42.0 (Oficial) | MyAPK4U',
       en: 'Tubi TV APK v8.42.0 (Official AVOD) for Android, TV Box & Fire Stick | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Ficha técnica oficial do Tubi TV (com.tubitv): plataforma gratuita e licenciada (AVOD) com filmes, séries e canais sob demanda para Android, TV Box e Amazon Fire TV Stick.',
-      es: 'Guía técnica oficial de Tubi TV (com.tubitv), servicio gratuito y licenciado (AVOD) para Android, TV Box y Fire TV Stick.',
+        'Baixe o Tubi TV 8.42.0, streaming grátis com anúncios e catálogo de filmes e séries. Links oficiais para Android, TV Box e Fire Stick.',
+      es: 'Descarga Tubi TV 8.42.0, streaming gratis con anuncios y catálogo de películas y series. Enlaces oficiales para Android, TV Box y Fire Stick.',
       en: 'Official technical guide for Tubi TV (com.tubitv) — free ad-supported video on demand (AVOD) streaming app for Android, TV Box, and Fire TV Stick.',
     },
     iconStyle: {
@@ -2988,14 +2988,14 @@ export const APPS: AppEntry[] = [
     ],
     relatedSlugs: ['pluto-tv-apk', 'tubi-tv-apk', 'jellyfin-android-tv-apk', 'kodi-apk'],
     seoTitle: {
-      'pt-BR': 'Plex APK v10.24.0 (Oficial) — Streaming Gratuito e Mídia Pessoal | MyAPK4U',
-      es: 'Plex APK v10.24.0 (Oficial) — Streaming Gratuito y Servidor Personal | MyAPK4U',
+      'pt-BR': 'Baixar Plex APK 10.24.0 (Oficial) | MyAPK4U',
+      es: 'Descargar Plex APK 10.24.0 (Oficial) | MyAPK4U',
       en: 'Plex APK v10.24.0 (Official) — Free Streaming & Personal Media Client | MyAPK4U',
     },
     metaDescription: {
       'pt-BR':
-        'Ficha técnica do Plex (com.plexapp.android): aplicativo oficial gratuito que combina canais FAST licenciados, filmes sob demanda e acesso ao seu Plex Media Server em Android e TV Box.',
-      es: 'Guía técnica de Plex (com.plexapp.android): streaming oficial gratuito con anuncios y cliente para tu Plex Media Server en Android y TV Box.',
+        'Baixe o Plex 10.24.0, app oficial com canais grátis e acesso ao seu servidor de mídia. Links oficiais para Android, TV Box e Fire Stick.',
+      es: 'Descarga Plex 10.24.0, app oficial con canales gratis y acceso a tu servidor de medios. Enlaces oficiales para Android, TV Box y Fire Stick.',
       en: 'Official technical guide for Plex (com.plexapp.android) — combines free licensed FAST TV channels, on-demand movies, and personal Plex Media Server streaming.',
     },
     iconStyle: {

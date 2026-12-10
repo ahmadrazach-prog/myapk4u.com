@@ -50,7 +50,7 @@
 ## Transparência Editorial e Páginas Legais
 
 - [Sobre Nós](https://myapk4u.com/sobre) — Conheça o MyAPK4U, nossa metodologia editorial baseada em documentação oficial de desenvolvedores e o compromisso com transparência técnica.
-- [Contato](https://myapk4u.com/contato) — Entre em contato com a equipe do MyAPK4U para reportar versões desatualizadas, enviar sugestões de guias, tirar dúvidas técnicas ou tratar de assuntos editoriais.
+- [Contato](https://myapk4u.com/contato) — Fale com a equipe do MyAPK4U: reporte versões desatualizadas, envie sugestões de guias, tire dúvidas técnicas ou trate de assuntos editoriais.
 - [Política de Privacidade](https://myapk4u.com/privacidade) — Leia a Política de Privacidade do MyAPK4U (myapk4u.com): uso de cookies, preferências locais, métricas de audiência, anúncios e direitos previstos na LGPD.
-- [Termos de Uso](https://myapk4u.com/termos) — Consulte os Termos de Uso do MyAPK4U (myapk4u.com), incluindo a natureza informativa do portal, responsabilidade sobre pacotes de terceiros e propriedade intelectual.
-- [DMCA](https://myapk4u.com/dmca) — Saiba como enviar uma notificação DMCA ou pedido de remoção de conteúdo protegido por direitos autorais no MyAPK4U (myapk4u.com) com atendimento em até 48 horas.
+- [Termos de Uso](https://myapk4u.com/termos) — Termos de Uso do MyAPK4U: natureza informativa do portal, responsabilidade sobre pacotes de terceiros e propriedade intelectual.
+- [DMCA](https://myapk4u.com/dmca) — Como enviar uma notificação DMCA ou pedido de remoção de conteúdo protegido por direitos autorais no MyAPK4U, com resposta em até 48 horas.
