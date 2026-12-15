@@ -164,6 +164,30 @@ export function AppDetailPage() {
     : t.appDetail.notFoundTitle;
 
   // H1 is intentionally different from the <title>: app name + what the page offers.
+  const n = app?.name ?? '';
+  const sectionHeadings = {
+    'pt-BR': {
+      about: `Sobre o ${n}`,
+      install: `Como instalar o ${n} passo a passo`,
+      faq: `Perguntas frequentes sobre o ${n}`,
+      specs: `Especificações técnicas do ${n}`,
+      sources: `Fontes oficiais do ${n}`,
+    },
+    es: {
+      about: `Sobre ${n}`,
+      install: `Cómo instalar ${n} paso a paso`,
+      faq: `Preguntas frecuentes sobre ${n}`,
+      specs: `Especificaciones técnicas de ${n}`,
+      sources: `Fuentes oficiales de ${n}`,
+    },
+    en: {
+      about: `About ${n}`,
+      install: `How to install ${n} step by step`,
+      faq: `${n} FAQ`,
+      specs: `${n} technical specifications`,
+      sources: `Official sources for ${n}`,
+    },
+  }[lang];
   const dynamicH1 = app ? `${app.name}: ${t.appDetail.h1Tagline}` : t.appDetail.notFoundTitle;
 
   const seoTitle = app
@@ -460,7 +484,7 @@ export function AppDetailPage() {
           <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6">
             <div>
               <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-                {t.appDetail.aboutTitle}
+                {sectionHeadings.about}
               </h2>
               <div className="mt-3 space-y-4">
                 {app.description[lang].split('\n\n').map((paragraph, pIdx) => (
@@ -546,7 +570,7 @@ export function AppDetailPage() {
               id="install-guide-heading"
               className="text-xl font-bold text-slate-900 dark:text-white"
             >
-              {t.appDetail.installTitle}
+              {sectionHeadings.install}
             </h2>
             <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
               {t.appDetail.installSubtitle}
@@ -803,7 +827,7 @@ adb install -r ${app.slug}-v${app.version}.apk`}
             className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8"
           >
             <h2 id="faq-heading" className="text-xl font-bold text-slate-900 dark:text-white mb-5">
-              {t.appDetail.faqTitle}
+              {sectionHeadings.faq}
             </h2>
             <div className="divide-y divide-slate-200 dark:divide-slate-800">
               {app.faqs.map((faq, idx) => {
@@ -877,7 +901,7 @@ adb install -r ${app.slug}-v${app.version}.apk`}
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
             <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/80">
               <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                {t.appDetail.specsTitle}
+                {sectionHeadings.specs}
               </h2>
             </div>
 
@@ -926,7 +950,7 @@ adb install -r ${app.slug}-v${app.version}.apk`}
             <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
               <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/80">
                 <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                  {chrome.sourcesTitle}
+                  {sectionHeadings.sources}
                 </h2>
               </div>
               <div className="p-5 space-y-2.5">
