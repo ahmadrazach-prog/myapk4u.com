@@ -23,7 +23,7 @@ import { DownloaderCodesTable } from '../components/DownloaderCodesTable.tsx';
 const TRENDING_TAGS = [
   { label: 'Downloader APK', type: 'app' as const, target: '/app/downloader-apk' },
   { label: 'VLC for Android', type: 'app' as const, target: '/app/vlc-for-android-apk' },
-  { label: 'Kodi 21.1', type: 'app' as const, target: '/app/kodi-apk' },
+  { label: 'Kodi', type: 'app' as const, target: '/app/kodi-apk' },
   { label: 'SmartTube TV', type: 'app' as const, target: '/app/smarttube-apk' },
   { label: 'F-Droid', type: 'app' as const, target: '/app/f-droid-apk' },
   { label: 'Código Downloader', type: 'anchor' as const, target: 'codigos-downloader' },
