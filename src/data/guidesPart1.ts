@@ -254,6 +254,7 @@ export const GUIDES_PART_1: GuideEntry[] = [
     relatedAppSlugs: ['send-files-to-tv-apk', 'localsend-apk', 'f-droid-apk'],
     relatedGuideSlugs: [
       'melhores-aplicativos-gratis-tv-box',
+      'aplicativos-tv-box-mxq-pro-4k-5g',
       'como-instalar-apk-fire-tv-stick-downloader',
       'como-atualizar-apps-open-source-android-automaticamente',
       'erro-ao-analisar-o-pacote-apk-como-resolver',

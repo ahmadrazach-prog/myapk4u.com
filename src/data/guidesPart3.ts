@@ -100,6 +100,7 @@ export const GUIDES_PART_3: GuideEntry[] = [
       'como-instalar-apk-tv-box-sem-play-store',
       'como-instalar-apk-fire-tv-stick-downloader',
       'como-verificar-sha256-arquivo-apk',
+      'aplicativos-tv-box-mxq-pro-4k-5g',
     ],
     devices: ['TV Box', 'Android TV', 'Fire Stick'],
   },
@@ -299,5 +300,106 @@ export const GUIDES_PART_3: GuideEntry[] = [
       'melhores-aplicativos-gratis-tv-box',
     ],
     devices: ['TV Box', 'Android TV', 'Fire Stick'],
+  },
+  {
+    slug: 'aplicativos-tv-box-mxq-pro-4k-5g',
+    h1: 'Aplicativos para TV Box MXQ Pro 4K 5G e outras TV Box genéricas: o que instalar',
+    title: 'Aplicativos para TV Box MXQ Pro 4K 5G: o que Instalar',
+    shortTitle: 'Aplicativos para TV Box MXQ Pro 4K 5G',
+    seoTitle: 'Aplicativos para TV Box MXQ Pro 4K 5G | MyAPK4U',
+    metaDescription:
+      'Quais aplicativos instalar na TV Box MXQ Pro 4K 5G e outras genéricas: como ver a versão do Android, escolher o arquivo certo e baixar da fonte oficial.',
+    categoryLabel: 'TV Box & Android TV',
+    readingTimeMinutes: 7,
+    totalTimeIso: 'PT7M',
+    lastUpdated: '2026-12-25',
+    summary:
+      'Guia para quem tem uma TV Box genérica, como a MXQ Pro 4K 5G: como descobrir a versão do Android e o tipo de processador, quais aplicativos oficiais funcionam em aparelhos mais simples e onde baixar cada um.',
+    introParagraphs: [
+      'A MXQ Pro 4K 5G é um dos nomes mais comuns entre as TV Box genéricas vendidas em lojas online. Esses aparelhos parecem iguais por fora, mas as especificações mudam de lote para lote: o que vem escrito na caixa nem sempre corresponde ao Android e ao processador que estão dentro. Por isso, antes de baixar qualquer aplicativo, vale conferir o que o seu aparelho realmente tem.',
+      'Neste guia você descobre a versão do Android e o tipo de arquivo que o seu aparelho aceita, vê quais aplicativos gratuitos e oficiais costumam funcionar em TV Box mais simples e aprende a baixá-los da fonte do desenvolvedor. Não indicamos aplicativos modificados (MOD) nem listas de IPTV pirata, que são o principal motivo de problemas e de malware nesse tipo de aparelho.',
+    ],
+    prerequisites: [
+      'TV Box genérica (MXQ Pro 4K 5G ou similar) ligada à TV e conectada à internet.',
+      'Controle remoto ou um mouse USB para navegar nas configurações.',
+      'Permissão para instalar aplicativos de fontes desconhecidas, caso a TV Box não tenha a Play Store.',
+      'Cerca de 300 MB livres para instalar um ou dois aplicativos de cada vez.',
+    ],
+    stepsHeading: 'Como escolher e instalar aplicativos na sua TV Box genérica',
+    steps: [
+      {
+        name: 'Veja a versão do Android do aparelho',
+        text: 'Abra Configurações > Sobre (ou Informações do dispositivo) e anote a versão do Android. Ela decide quais aplicativos você consegue instalar, porque cada app exige uma versão mínima. Desconfie do número anunciado na embalagem: confira sempre o que o próprio aparelho mostra.',
+        tip: 'O "5G" no nome de muitas dessas TV Box costuma se referir ao Wi-Fi de 5 GHz, não à rede móvel.',
+      },
+      {
+        name: 'Descubra se o aparelho é de 32 ou 64 bits',
+        text: 'Muitas TV Box baratas usam sistema de 32 bits (armeabi-v7a), mesmo com processador capaz de 64 bits. Para saber, instale um aplicativo de informações do sistema ou use a tela de informações do Kodi depois de instalado. Essa informação decide qual versão do arquivo você deve baixar.',
+        tip: 'Quando o desenvolvedor oferece uma versão universal, ela serve nos dois casos. Na dúvida, prefira a universal ou a armeabi-v7a.',
+      },
+      {
+        name: 'Escolha apps compatíveis com a sua versão do Android',
+        text: 'Compare o Android do seu aparelho com a tabela abaixo. O SmartTube e o VLC rodam desde o Android 4.2, o Kodi e o Downloader desde o 5.0, e o Nova Video Player e o Jellyfin desde o 6.0. Se o seu aparelho for mais antigo do que o mínimo do app, o arquivo não instala.',
+      },
+      {
+        name: 'Baixe da fonte do desenvolvedor',
+        text: 'Use o site oficial, o GitHub Releases, o F-Droid ou a loja que o aparelho tiver. Cada ficha do MyAPK4U indica a fonte oficial do aplicativo. Evite sites que renomeiam o arquivo, pedem para desativar proteções ou oferecem a versão "premium liberada".',
+      },
+      {
+        name: 'Permita a instalação de fontes desconhecidas e instale',
+        text: 'Se a TV Box não tem a Play Store, ative a instalação de fontes desconhecidas para o navegador ou para o Downloader em Configurações > Segurança. Abra o arquivo, confira o nome do aplicativo e as permissões e conclua a instalação. Instale um aplicativo de cada vez para saber qual causou o problema, se algo falhar.',
+      },
+      {
+        name: 'Não use aplicativos que já vieram na caixa sem conferir',
+        text: 'Algumas TV Box genéricas chegam com lojas e aplicativos de origem desconhecida pré-instalados, muitos deles de IPTV pirata. Não são oficiais, ninguém garante o que fazem e podem pôr os seus dados em risco. Prefira instalar apenas os aplicativos de fonte conhecida listados neste guia.',
+      },
+    ],
+    deepDiveHeading: 'Por que as TV Box genéricas dão mais problemas com aplicativos',
+    deepDiveParagraphs: [
+      'Nas TV Box de marca, a versão do Android e o hardware são documentados e atualizados. Nas genéricas, o mesmo nome pode corresponder a modelos diferentes, com pouca memória e sem atualizações de sistema. Isso explica por que um aplicativo funciona em uma MXQ Pro e trava em outra com a mesma aparência.',
+      'Ao escolher um aplicativo, dê preferência aos mais leves e que aceitam versões antigas do Android, como o VLC e o SmartTube, e evite instalar vários ao mesmo tempo. Se o aplicativo travar, feche os outros, libere espaço e reinicie a caixa antes de reinstalar.',
+    ],
+    table: {
+      title: 'Aplicativos oficiais que costumam funcionar em TV Box genérica',
+      subtitle: 'Versão mínima do Android e que arquivo baixar. Confira sempre a versão do seu aparelho.',
+      headers: ['Aplicativo', 'Android mínimo', 'Para que serve', 'Qual arquivo baixar'],
+      rows: [
+        ['SmartTube', 'Android 4.2+', 'Player de vídeo feito para telas de TV', 'Versão universal'],
+        ['VLC for Android', 'Android 4.2+', 'Abre quase todos os formatos de vídeo e áudio', 'Escolha armeabi-v7a (32 bits) ou arm64-v8a (64 bits)'],
+        ['Kodi', 'Android 5.0+', 'Central multimídia para HD externo e rede', 'Escolha ARMV7A (32 bits) ou ARMV8A (64 bits)'],
+        ['Downloader', 'Android 5.0+', 'Baixa e instala APK pelo controle remoto', 'Pela loja do aparelho ou pelo site oficial'],
+        ['Nova Video Player', 'Android 6.0+', 'Organiza filmes e séries de HD ou rede local', 'Versão universal'],
+        ['Jellyfin for Android TV', 'Android 6.0+', 'Cliente para o seu servidor doméstico', 'Siga a ficha do aplicativo'],
+      ],
+    },
+    faqs: [
+      {
+        question: 'Quais aplicativos posso instalar na TV Box MXQ Pro 4K 5G?',
+        answer:
+          'Depende da versão do Android do seu aparelho. Aplicativos oficiais como SmartTube, VLC, Kodi, Downloader, Nova Video Player e Jellyfin funcionam em muitos modelos, desde que a versão mínima do Android seja atendida. Veja a tabela acima e confira em Configurações > Sobre.',
+      },
+      {
+        question: 'Por que o aplicativo não instala na minha TV Box?',
+        answer:
+          'Os motivos mais comuns são o Android do aparelho ser mais antigo do que o mínimo do aplicativo, o arquivo ser de outra arquitetura (64 bits em um sistema de 32 bits) ou faltar espaço. Baixe a versão armeabi-v7a ou a universal e confira a memória livre.',
+      },
+      {
+        question: 'A TV Box vem com aplicativos de filmes e canais. Posso usar?',
+        answer:
+          'Não recomendamos. Aplicativos que já vêm na caixa e prometem filmes, séries ou canais pagos de graça costumam ser de IPTV pirata e de origem desconhecida. Prefira aplicativos oficiais ou de código aberto, com fonte de download conhecida.',
+      },
+      {
+        question: 'Preciso da Play Store na TV Box para instalar esses aplicativos?',
+        answer:
+          'Não. Basta permitir a instalação de fontes desconhecidas e instalar o arquivo oficial do desenvolvedor. O guia de instalação sem Play Store explica o passo a passo.',
+      },
+    ],
+    relatedAppSlugs: ['smarttube-apk', 'vlc-for-android-apk', 'kodi-apk', 'downloader-apk', 'nova-video-player-apk', 'jellyfin-android-tv-apk'],
+    relatedGuideSlugs: [
+      'como-instalar-apk-tv-box-sem-play-store',
+      'melhores-aplicativos-gratis-tv-box',
+      'como-verificar-sha256-arquivo-apk',
+    ],
+    devices: ['TV Box', 'Android TV'],
   },
 ];
